@@ -1,0 +1,129 @@
+# Architecture
+
+Status: proposed. The layers and the error model are the plan. The ADRs in
+`docs/adr/` hold the decisions.
+
+## Shape of the app
+
+The app is one page: a Vite + React 19 single-page app. It has no server of its own. In development and
+in tests, Mock Service Worker (MSW) answers `GET /api/payments`. The browser uses `src/mocks/browser.ts`,
+and Vitest uses `src/mocks/node.ts`. Both load the same handlers from `src/mocks/handlers.ts`.
+
+```mermaid
+flowchart LR
+	UI[PaymentsPage and its components] --> Hook[usePayments hook]
+	Hook --> Client[payments API client]
+	Client -->|GET /api/payments| MSW[(MSW handlers)]
+	Client -.->|events| Obs[observability module]
+	UI -.->|render errors| Obs
+```
+
+## Layers
+
+Each layer imports only from the layers below it.
+
+| Layer          | Folder                                   | Owns                                                                 |
+| -------------- | ---------------------------------------- | -------------------------------------------------------------------- |
+| Page           | `src/components/PaymentsPage.tsx`        | Composes the feature. `src/App.tsx` imports it. No fetch logic.      |
+| Components     | `src/features/payments/components/`      | Table, filters, pagination, status badge, message box. Props in, events out. |
+| State and data | `src/features/payments/api/use-payments.ts`, `src/features/payments/lib/use-filters.ts` | The filter state and the fetch state.          |
+| API client     | `src/features/payments/api/payments-client.ts` | Builds the request, maps the HTTP status to a result, validates the body. |
+| Pure logic     | `src/features/payments/lib/`             | `formatAmount`, `formatDate`, `toQueryParams`, page math.            |
+| Domain types   | `src/types/payment.ts`                   | `Payment`, `PaymentSearchResponse`. The mock data imports from here. |
+| Observability  | `src/observability/`                     | Logger, error boundary, Web Vitals. See `docs/observability.md`.     |
+| Contract       | `src/constants/`, `src/mocks/`, `src/App.test.tsx` | Fixed by the challenge. Never edit.                          |
+
+## Module layout
+
+```
+src/
+	App.tsx                          QueryClientProvider + layout
+	components/PaymentsPage.tsx      composition only
+	features/payments/
+		config.ts                        PAGE_SIZE = 5
+		api/payments-client.ts           fetchPayments(filters, signal) → PaymentsResult, throws PaymentsError
+		api/use-payments.ts              usePayments(filters) → FetchState
+		lib/format.ts                    formatAmount, formatDate
+		lib/query.ts                     toQueryParams(filters)
+		lib/use-filters.ts               submitted filters and page in the URL (ADR 0004); draft search
+		components/PaymentsTable.tsx
+		components/PaymentFilters.tsx
+		components/Pagination.tsx
+		components/StatusBadge.tsx
+		components/MessageBox.tsx
+	observability/
+		logger.ts
+		ErrorBoundary.tsx
+	types/payment.ts
+```
+
+## API contract (client side)
+
+The mock is the API. The client treats it like a real service.
+
+**Request:** `GET /api/payments?search=<term>&currency=<code>&page=<n>&pageSize=5`
+
+- `toQueryParams` leaves out empty values, so the URL has no `search=` with no value.
+- The client always sends `pageSize`. The mock defaults to 10 when it is missing, and the README says 5.
+
+**Response 200:** `{ payments: Payment[], total: number, page: number, pageSize: number }`
+
+**Result type.** The client returns an answer or throws a failure (ADR 0011). A 404 is an answer: the API
+uses it for a search with no match. Components never see HTTP.
+
+```ts
+type PaymentsResult =
+	| { kind: "ok"; payments: Payment[]; total: number; page: number; pageSize: number }
+	| { kind: "notFound" };                      // 404
+
+class PaymentsError extends Error {
+	status: number | null;                        // 5xx, 401, other 4xx; null for a network error or invalid body
+}
+
+type FetchState =                               // what usePayments returns
+	| { kind: "loading" }
+	| PaymentsResult
+	| { kind: "error"; status: number | null };
+```
+
+**Fetch state** in the hook adds `loading`, and turns a thrown `PaymentsError` into `error`. The view maps each state to one screen:
+
+| Fetch state                     | Screen                                     | Text                                |
+| ------------------------------- | ------------------------------------------ | ----------------------------------- |
+| `loading` (first load)          | table area with `aria-busy`, spinner       | none                                |
+| `ok` with rows                  | table and pagination                       | data                                |
+| `ok` with no rows               | empty box                                  | `I18N.NO_PAYMENTS_FOUND`            |
+| `notFound`                      | message box in place of the table          | `I18N.PAYMENT_NOT_FOUND`            |
+| `error` with status 500         | message box in place of the table          | `I18N.INTERNAL_SERVER_ERROR`        |
+| `error`, other status           | message box in place of the table          | `I18N.SOMETHING_WENT_WRONG`         |
+
+On a page change, the old rows stay visible until the new page arrives, so the table does not jump. On a
+filter change they do not stay, because they would not match the filter on screen.
+
+## Mock API facts
+
+The README and the handler disagree in places. The handler is what the tests run against.
+
+| Fact                                                                          | Source                          |
+| ----------------------------------------------------------------------------- | ------------------------------- |
+| A search or filter with no match returns **404**, not 200 with an empty list. | `handlers.ts`                   |
+| 200 with an empty list happens only for a page past the end.                  | `handlers.ts` (slice)           |
+| `search` matches `id`, `status` and `currency`. It does not match `customerName` (the README says it does). | `handlers.ts` |
+| `search` is lower-cased before the match.                                     | `handlers.ts`                   |
+| `search=pay_404` → 404. `search=pay_500` → 500. `search=401` → 401.           | `handlers.ts`                   |
+| `pageSize` defaults to **10** when missing (the README says 5).               | `handlers.ts`                   |
+| 77 payments in all, so 16 pages at size 5. The last page has 2 rows.          | `mockPaymentsData.ts`           |
+| No record has `clientId`, although the README example has it.                 | `mockPaymentsData.ts`           |
+| Statuses: `completed`, `pending`, `failed`, `refunded`.                       | `mockPaymentsData.ts`           |
+| Currencies in the data include `JPY` and `CZK`.                               | `mockPaymentsData.ts`           |
+| MSW starts only when `NODE_ENV` is `development`. A production build has no API. | `src/main.tsx`               |
+
+## Why the filtering runs in the API
+
+The server filters and pages. The client sends the filters and renders one page. The client never loads
+all payments to filter them. That is how a real payments API with millions of rows works, and the tests
+assert that both params reach the API (step 7).
+
+## Decisions still open
+
+See `docs/tech-stack.md` for the options and `docs/adr/` for each record.

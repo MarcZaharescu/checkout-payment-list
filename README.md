@@ -148,7 +148,7 @@ Good luck! 🚀
 - Display payments in a table with headers using i18n strings (see `src/constants/i18n.ts`)
 - Format amounts and dates as per the example in the screenshot
 
-![Payments Page](./docs/payments_page.png)
+![Payments Page](./docs/wireframes/payments_page.png)
 *The main payments interface showing the search form, filters, and payment table*
 
 **Test to pass**: `App - Step 1: Basic Payment List`
@@ -164,9 +164,9 @@ Good luck! 🚀
 - Implement search functionality that queries the API
 - Use the i18n strings for labels and placeholders (see `src/constants/i18n.ts`)
 
-![Search by Payment ID](./docs/search_by_payment_id.png)
+![Search by Payment ID](./docs/wireframes/search_by_payment_id.png)
 *Search input for payments by payment ID*
-![Search by Payment ID](./docs/search_by_payment_id_with_search.png)
+![Search by Payment ID](./docs/wireframes/search_by_payment_id_with_search.png)
 *Searching for payments by payment ID with results displayed in the table*
 
 **Test to pass**: `App - Step 2: Search by Payment ID`
@@ -181,7 +181,7 @@ Good luck! 🚀
 - Reset the search input to empty
 - Hide the clear button when no filters are active
 
-![Clear Filters](./docs/clear_filters.png)
+![Clear Filters](./docs/wireframes/clear_filters.png)
 *Clear Filters button*
 
 **Test to pass**: `App - Step 3: Clear Filters`
@@ -196,7 +196,7 @@ Good luck! 🚀
 - Display the error message from i18n constants
 - Show the error message in a user-friendly way
 
-![Payment Not Found](./docs/payment_not_found.png)
+![Payment Not Found](./docs/wireframes/payment_not_found.png)
 *Error message displayed when a payment is not found (404 error)*
 
 **Test to pass**: `App - Step 4: Handle Payment Not Found`
@@ -211,7 +211,7 @@ Good luck! 🚀
 - Display the appropriate error message from i18n
 - Ensure the error is clearly visible to users
 
-![Internal Server Error](./docs/internal_server_error.png)
+![Internal Server Error](./docs/wireframes/internal_server_error.png)
 *Error message displayed when a server error occurs (500 error)*
 
 **Test to pass**: `App - Step 5: Handle Server Error`
@@ -228,7 +228,7 @@ Good luck! 🚀
 - Include all currencies: USD, EUR, GBP, AUD, CAD, ZAR (see `src/constants/index.ts`)
 - Clear all filters clicked should clear the currency filter
 
-![Filter by Currency](./docs/filter_by_currency.png)
+![Filter by Currency](./docs/wireframes/filter_by_currency.png)
 *Filtering payments by currency using the dropdown selector*
 
 **Test to pass**: `App - Step 6: Currency Filter`
@@ -243,7 +243,7 @@ Good luck! 🚀
 - Ensure the API receives both filter parameters
 - Display results that match both criteria
 
-![Filter by Payment ID and Currency](./docs/filter_by_payment_id_and_currency.png)
+![Filter by Payment ID and Currency](./docs/wireframes/filter_by_payment_id_and_currency.png)
 *Filtering payments by payment ID and currency*
 
 **Test to pass**: `App - Step 7: Combined Currency and Payment ID Filter`
@@ -262,10 +262,10 @@ Good luck! 🚀
 - Allow navigation back to previous pages
 
 ### Pagination
-![Paginate Payments](./docs/paginate_payments_page_1.png)
+![Paginate Payments](./docs/wireframes/paginate_payments_page_1.png)
 *Pagination controls allowing navigation between pages of results*
 
-![Paginate Payments](./docs/paginate_payments_page_2.png)
+![Paginate Payments](./docs/wireframes/paginate_payments_page_2.png)
 *Pagination controls allowing navigation between pages of results*
 
 **Test to pass**: `App - Step 8: Pagination`

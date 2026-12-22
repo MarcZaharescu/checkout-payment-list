@@ -1,0 +1,50 @@
+# 008 Payment not found
+
+Status: To do
+Needs: 007
+ADRs: 0003, 0005, 0011
+
+## Goal
+
+A user who searches for an ID that does not exist sees "Payment not found." and can fix the search.
+
+## Context
+
+- Where: `payments-client.ts`, new `src/features/payments/components/MessageBox.tsx`, `PaymentsPage.tsx`
+- Pattern to copy: the error box values in `docs/design.md`; Tailwind as in task 005
+- Contract: README step 4; `src/App.test.tsx` "Step 4"; `npm run test:step4`; screenshot `docs/wireframes/payment_not_found.png`
+- Evidence: `search=pay_404` returns 404. Any search with no match also returns 404 (docs/architecture.md, "Mock API facts").
+- Decisions already made:
+  - The client maps 404 to `{ kind: "notFound" }`. The view shows `I18N.PAYMENT_NOT_FOUND` in place of the table and pagination.
+  - The message box has `role="alert"`.
+  - The filter row stays, with the user's input.
+
+## Constraints
+
+- Must: status mapping only in `payments-client.ts`
+- Ask first: any new dependency
+- Never: edit contract files; show the server's `message` field
+
+## Definition of Done
+
+- [ ] D1 Search `pay_404` → "Payment not found." (RTL + contract)
+- [ ] D2 Search `zzz` (no match) → "Payment not found." (RTL)
+- [ ] D3 The table and pagination are not shown; the input keeps `pay_404` (RTL)
+- [ ] D4 The client maps 404 to `notFound` (unit)
+- [ ] D5 keyboard and screen reader work (axe clean, WCAG 2.2 AA); the message is announced
+- [ ] D6 `npm run test:step1` to `test:step4` pass
+- [ ] D7 tests cover each item; `npm run check` passes
+- [ ] D8 the commit is on the current branch. Nobody pushes
+
+## Verification
+
+- Run: `npm run check`, `npm run test:step4`, `npm run test:e2e -- step4-not-found` - viewports 375 px and 1280 px
+- If a test seems wrong, stop and tell me.
+
+## Out of scope
+
+- 500 and other errors (009)
+
+## Report
+
+- What changed and why; files; each command with output; screenshots; open questions
