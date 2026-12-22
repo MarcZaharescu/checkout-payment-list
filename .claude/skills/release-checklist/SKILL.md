@@ -36,7 +36,7 @@ Until these are Accepted, steps marked ⛔ cannot run: stop and tell the user.
       `VITE_USE_MOCKS`. Docker is installed.
 - [ ] `.github/workflows/ci.yml` runs the check, the build and the browser checks (ADR 0013). Vercel
       Deployment Checks wait for it. Push a change that fails, and confirm that it does not go live.
-- [ ] `origin` is the owner's own private GitHub repo. Never push to the starter repo of Checkout.com.
+- [ ] Push only to the remote `github`, the owner's own private repo. Never push to `origin`, the starter repo.
 - [ ] The Vercel protection scope is "All Deployments" as soon as the project exists. The default leaves
       production domains open.
 
