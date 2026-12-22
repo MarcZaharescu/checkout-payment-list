@@ -1,0 +1,16 @@
+# Challenge contract: keep these files exactly as supplied.
+src/App.test.tsx
+src/constants/i18n.ts
+src/constants/index.ts
+src/mocks/
+
+# Generated
+public/
+dist/
+coverage/
+.verify/
+.task-runner/
+package-lock.json
+
+# Agent tooling: wide lines on purpose
+.claude/
