@@ -40,6 +40,7 @@ A user pages through all payments five at a time and always knows which page the
 - [ ] D8 `npm run test:step1` to `test:step8` pass
 - [ ] D9 tests cover each item; `npm run check` passes
 - [ ] D10 the commit is on the current branch. Nobody pushes
+- [ ] D13 CI runs `npm run check` in place of its four check steps, and the script `test:ci` is removed
 
 ## Verification
 

@@ -64,6 +64,7 @@ Gates:
 - [ ] D13 All unit, integration, contract and e2e tests of this task pass
 - [ ] D14 Typecheck, lint and format check pass. In `npm run check`, only step tests of later tasks fail
 - [ ] D15 The code stays uncommitted until the owner reviews it. Nobody pushes
+- [ ] D16 `npm run test:ci` also runs the contract test: add `&& vitest run -t "Step 1:"` to the script
 
 ## Verification
 

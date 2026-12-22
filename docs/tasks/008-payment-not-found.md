@@ -35,6 +35,7 @@ A user who searches for an ID that does not exist sees "Payment not found." and 
 - [ ] D6 `npm run test:step1` to `test:step4` pass
 - [ ] D7 tests cover each item; `npm run check` passes
 - [ ] D8 the commit is on the current branch. Nobody pushes
+- [ ] D9 `npm run test:ci` also runs step 4: change its last part to `-t "Step [1-4]:"`
 
 ## Verification
 

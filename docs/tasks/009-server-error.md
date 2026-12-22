@@ -37,6 +37,7 @@ When the server fails, the user sees a clear message, the failure is reported, a
 - [ ] D8 `npm run test:step1` to `test:step5` pass
 - [ ] D9 tests cover each item; `npm run check` passes
 - [ ] D10 the commit is on the current branch. Nobody pushes
+- [ ] D11 `npm run test:ci` also runs step 5: change its last part to `-t "Step [1-5]:"`
 
 ## Verification
 

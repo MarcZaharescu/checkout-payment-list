@@ -14,6 +14,8 @@ Standing facts for every task session. Correct or delete a line that is wrong. A
 - `npm test` runs `npm install` first. Use `npx vitest run` or `npm run check` in loops.
 - Never give `fetch` an `AbortSignal`: in jsdom every request then fails, and so do all step tests.
 - `npm run check` fails until task 012, because Vitest also runs the step tests of tasks that are not built.
+- CI (`.github/workflows/ci.yml`) runs `npm run test:ci`: our own tests, and the step tests of finished steps
+  only. Each feature task adds its step. See the result with `gh run list` and `gh run view <id> --log-failed`.
 - Vitest writes `junit.xml` in the root (ignored by git).
 - Node imports `.ts` files directly (type stripping), so scripts can import `src/constants/i18n.ts`.
 - Prettier formats each edited file (ADR 0006). `.prettierignore` lists the supplied files that it skips.

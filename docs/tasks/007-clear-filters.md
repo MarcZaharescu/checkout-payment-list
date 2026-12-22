@@ -37,6 +37,7 @@ A user who has searched can go back to the full list with one click.
 - [ ] D6 `npm run test:step1` to `test:step3` pass
 - [ ] D7 tests cover each item; `npm run check` passes
 - [ ] D8 the commit is on the current branch. Nobody pushes
+- [ ] D10 `npm run test:ci` also runs step 3: change its last part to `-t "Step [1-3]:"`
 
 ## Verification
 

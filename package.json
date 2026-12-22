@@ -23,6 +23,7 @@
     "test:step8": "vitest -t \"Step 8:\"",
     "score": "npm install && node scoring.js",
     "check": "npm run typecheck && npm run lint && npm run format:check && vitest run",
+    "test:ci": "vitest run --exclude src/App.test.* --passWithNoTests",
     "tests:lock": "node scripts/tests-lock.mjs lock",
     "tests:unlock": "node scripts/tests-lock.mjs unlock",
     "verify": "node .claude/skills/verify/scripts/verify.mjs"

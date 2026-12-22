@@ -35,6 +35,7 @@ A user narrows the list by payment ID and currency together, and each row matche
 - [ ] D7 `npm run test:step1` to `test:step7` pass
 - [ ] D8 tests cover each item; `npm run check` passes
 - [ ] D9 the commit is on the current branch. Nobody pushes
+- [ ] D10 `npm run test:ci` also runs step 7: change its last part to `-t "Step [1-7]:"`
 
 ## Verification
 
