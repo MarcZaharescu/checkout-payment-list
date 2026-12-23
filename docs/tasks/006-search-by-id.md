@@ -1,6 +1,6 @@
 # 006 Search by payment ID
 
-Status: To do
+Status: In progress
 Needs: 005
 ADRs: 0003, 0004, 0005, 0010
 
@@ -30,20 +30,20 @@ payments.
 
 ## Definition of Done
 
-- [ ] D1 Typing `pay_134_1` and clicking **Search** shows the row `pay_134_1` (RTL + contract)
-- [ ] D2 Enter in the input submits too (RTL)
-- [ ] D3 Typing without submit sends no request (RTL, request counter in an MSW listener)
-- [ ] D4 The request has `search=pay_134_1&page=1&pageSize=5` (unit, `toQueryParams`)
-- [ ] D5 A submit emits `ui.filter_changed` with `action: "search"` and no term value (unit)
-- [ ] D10 Opening `/?search=pay_134_1` shows that row and fills the input; back after a search restores the earlier list and input (RTL)
-- [ ] D11 Invalid `page` or a `search` over 100 characters falls back as in ADR 0004 (unit)
+- [x] D1 Typing `pay_134_1` and clicking **Search** shows the row `pay_134_1` (RTL + contract)
+- [x] D2 Enter in the input submits too (RTL)
+- [x] D3 Typing without submit sends no request (RTL, request counter in an MSW listener)
+- [x] D4 The request has `search=pay_134_1&page=1&pageSize=5` (unit, `toQueryParams`)
+- [x] D5 A submit emits `ui.filter_changed` with `action: "search"` and no term value (unit)
+- [x] D10 Opening `/?search=pay_134_1` shows that row and fills the input; back after a search restores the earlier list and input (RTL)
+- [x] D11 Invalid `page` or a `search` over 100 characters falls back as in ADR 0004 (unit)
 - [ ] D6 keyboard and screen reader work (axe clean, WCAG 2.2 AA)
-- [ ] D7 `npm run test:step1` and `npm run test:step2` pass
+- [x] D7 `npm run test:step1` and `npm run test:step2` pass
 - [ ] D8 tests cover each item; `npm run check` passes
 - [ ] D9 the commit is on the current branch. Nobody pushes
-- [ ] D12 `npm run test:ci` also runs step 2: change its last part to `-t "Step [1-2]:"`
-- [ ] D14 `payments.request` also has `hasSearch`, never the term (unit)
-- [ ] D13 The `test.fixme` mark is gone from `e2e/step2-search.spec.ts`, and the spec passes at both sizes (e2e)
+- [x] D12 `npm run test:ci` also runs step 2: change its last part to `-t "Step [1-2]:"`
+- [x] D14 `payments.request` also has `hasSearch`, never the term (unit)
+- [x] D13 The `test.fixme` mark is gone from `e2e/step2-search.spec.ts`, and the spec passes at both sizes (e2e)
 
 ## Verification
 

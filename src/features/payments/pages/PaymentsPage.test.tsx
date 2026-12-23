@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { delay, http } from "msw";
 import { afterAll, afterEach, beforeAll, expect, test } from "vitest";
 import { API_URL } from "@constants";
@@ -9,7 +10,11 @@ import { server } from "@mocks/node";
 import { PaymentsPage } from "./PaymentsPage";
 
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
-afterEach(() => server.resetHandlers());
+afterEach(() => {
+  server.resetHandlers();
+  server.events.removeAllListeners();
+  window.history.replaceState(null, "", "/");
+});
 afterAll(() => server.close());
 
 function renderPage() {
@@ -38,4 +43,64 @@ test("has aria-busy=true and no table while it loads, then aria-busy=false and 5
   await waitFor(() => expect(region).toHaveAttribute("aria-busy", "false"));
   expect(screen.getAllByRole("row")).toHaveLength(6);
   expect(screen.getByRole("cell", { name: "pay_134_1" })).toBeInTheDocument();
+});
+
+const searchBox = () =>
+  screen.getByRole("searchbox", { name: I18N.SEARCH_LABEL });
+const paymentIds = () =>
+  screen
+    .queryAllByRole("row")
+    .slice(1)
+    .map((row) => row.firstElementChild?.textContent);
+
+test.each([
+  [
+    "a click on Search",
+    () =>
+      userEvent.click(screen.getByRole("button", { name: I18N.SEARCH_BUTTON })),
+  ],
+  ["Enter in the input", () => userEvent.type(searchBox(), "{Enter}")],
+])("shows only pay_134_1 after %s", async (_name, submit) => {
+  renderPage();
+  await waitFor(() => expect(paymentIds()).toHaveLength(5));
+
+  await userEvent.type(searchBox(), "pay_134_1");
+  await submit();
+
+  await waitFor(() => expect(paymentIds()).toEqual(["pay_134_1"]));
+});
+
+test("sends no request while the user types", async () => {
+  let requests = 0;
+  server.events.on("request:start", () => {
+    requests += 1;
+  });
+  renderPage();
+  await waitFor(() => expect(paymentIds()).toHaveLength(5));
+
+  await userEvent.type(searchBox(), "pay_134_1");
+  await act(() => delay(50));
+
+  expect(requests).toBe(1);
+  expect(paymentIds()).toHaveLength(5);
+});
+
+test("opens /?search=pay_134_1 with that payment and the term in the input", async () => {
+  window.history.replaceState(null, "", "/?search=pay_134_1");
+  renderPage();
+
+  expect(searchBox()).toHaveValue("pay_134_1");
+  await waitFor(() => expect(paymentIds()).toEqual(["pay_134_1"]));
+});
+
+test("shows the full list and an empty input when the user goes back after a search", async () => {
+  renderPage();
+  await waitFor(() => expect(paymentIds()).toHaveLength(5));
+  await userEvent.type(searchBox(), "pay_134_1{Enter}");
+  await waitFor(() => expect(paymentIds()).toEqual(["pay_134_1"]));
+
+  act(() => window.history.back());
+
+  await waitFor(() => expect(paymentIds()).toHaveLength(5));
+  expect(searchBox()).toHaveValue("");
 });

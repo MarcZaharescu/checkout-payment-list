@@ -3,6 +3,8 @@ import { type LogEntry, setLogSink } from "@observability/logger";
 import { createRequestLogger } from "./request-logger";
 
 let entries: LogEntry[] = [];
+const requestIdOf = (entry: LogEntry) =>
+  "requestId" in entry.fields ? entry.fields.requestId : undefined;
 
 beforeEach(() => {
   entries = [];
@@ -23,14 +25,17 @@ test("logs a request and its success with one ID and the duration", () => {
   const now = vi.spyOn(performance, "now").mockReturnValue(1000);
   const { logRequest, logSuccess } = createRequestLogger();
 
-  logRequest(2, 5);
+  logRequest({ hasSearch: true, page: 2, pageSize: 5 });
   now.mockReturnValue(1250.4);
   logSuccess(200, 5);
 
-  const { requestId } = entries[0].fields;
-  expect(requestId).not.toBe("");
+  const requestId = requestIdOf(entries[0]);
+  expect(requestId).toBeTruthy();
   expect(entries).toEqual([
-    { name: "payments.request", fields: { requestId, page: 2, pageSize: 5 } },
+    {
+      name: "payments.request",
+      fields: { requestId, hasSearch: true, page: 2, pageSize: 5 },
+    },
     {
       name: "payments.response",
       fields: {
@@ -69,5 +74,13 @@ test("gives each request its own ID and start time", () => {
     { fields: { durationMs: 300 } },
     { fields: { durationMs: 200 } },
   ]);
-  expect(entries[0].fields.requestId).not.toBe(entries[1].fields.requestId);
+  expect(requestIdOf(entries[0])).not.toBe(requestIdOf(entries[1]));
+});
+
+test("does not log a field that is not part of the request event", () => {
+  const request = { hasSearch: true, page: 1, pageSize: 5, search: "pay_1" };
+
+  createRequestLogger().logRequest(request);
+
+  expect(JSON.stringify(entries)).not.toContain("pay_1");
 });

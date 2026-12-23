@@ -1,4 +1,8 @@
-import { logEvent, type RequestOutcome } from "@observability/logger";
+import {
+  logEvent,
+  type LogEvents,
+  type RequestOutcome,
+} from "@observability/logger";
 
 /** Creates the log functions for one request. They share its ID and start time. */
 export function createRequestLogger() {
@@ -13,10 +17,15 @@ export function createRequestLogger() {
   };
 
   return {
-    logRequest: (page: number, pageSize: number) =>
+    // Names each field, so that an extra one, such as a search term, is never logged.
+    logRequest: ({
+      hasSearch,
+      page,
+      pageSize,
+    }: Omit<LogEvents["payments.request"], "requestId">) =>
       logEvent({
         name: "payments.request",
-        fields: { requestId, page, pageSize },
+        fields: { requestId, hasSearch, page, pageSize },
       }),
     logSuccess: (status: number, rowCount: number) =>
       logResponse({ resultKind: "ok", status, rowCount }),

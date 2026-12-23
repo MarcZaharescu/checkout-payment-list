@@ -13,7 +13,10 @@ import { server } from "@mocks/node";
 import { type LogEntry, setLogSink } from "@observability/logger";
 import { fetchPayments } from "./payments-client";
 
+const FIRST_PAGE = { search: "", page: 1 };
 let entries: LogEntry[] = [];
+const requestId = (entry: LogEntry) =>
+  "requestId" in entry.fields ? entry.fields.requestId : undefined;
 
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 beforeEach(() => {
@@ -30,7 +33,7 @@ describe("fetchPayments", () => {
       url = request.url;
     });
 
-    const result = await fetchPayments(1);
+    const result = await fetchPayments(FIRST_PAGE);
 
     server.events.removeAllListeners();
     expect(new URL(url).search).toBe("?page=1&pageSize=5");
@@ -43,7 +46,7 @@ describe("fetchPayments", () => {
       http.get(`*${API_URL}`, () => new HttpResponse(null, { status })),
     );
 
-    await expect(fetchPayments(1)).rejects.toMatchObject({
+    await expect(fetchPayments(FIRST_PAGE)).rejects.toMatchObject({
       name: "PaymentsError",
       status,
     });
@@ -56,7 +59,7 @@ describe("fetchPayments", () => {
   test("throws with no status for a network error", async () => {
     server.use(http.get(`*${API_URL}`, () => HttpResponse.error()));
 
-    await expect(fetchPayments(1)).rejects.toMatchObject({
+    await expect(fetchPayments(FIRST_PAGE)).rejects.toMatchObject({
       name: "PaymentsError",
       status: null,
     });
@@ -69,7 +72,7 @@ describe("fetchPayments", () => {
   test("throws with the HTTP status when the body is not JSON", async () => {
     server.use(http.get(`*${API_URL}`, () => HttpResponse.text("<html>")));
 
-    await expect(fetchPayments(1)).rejects.toMatchObject({
+    await expect(fetchPayments(FIRST_PAGE)).rejects.toMatchObject({
       name: "PaymentsError",
       status: 200,
     });
@@ -82,24 +85,29 @@ describe("fetchPayments", () => {
 
 describe("telemetry", () => {
   test("logs payments.request and payments.response with the same requestId", async () => {
-    await fetchPayments(1);
+    await fetchPayments(FIRST_PAGE);
 
     expect(entries).toMatchObject([
-      { name: "payments.request", fields: { page: 1, pageSize: 5 } },
+      {
+        name: "payments.request",
+        fields: { hasSearch: false, page: 1, pageSize: 5 },
+      },
       {
         name: "payments.response",
         fields: { status: 200, resultKind: "ok", rowCount: 5 },
       },
     ]);
-    expect(entries[0].fields.requestId).toBe(entries[1].fields.requestId);
-    expect(entries[0].fields.requestId).not.toBe("");
+    expect(requestId(entries[0])).toBe(requestId(entries[1]));
+    expect(requestId(entries[0])).toBeTruthy();
   });
 
-  test("logs no customer name or address", async () => {
-    await fetchPayments(1);
+  test("logs that there is a search, and no term, customer name or address", async () => {
+    await fetchPayments({ search: "pay_134_1", page: 1 });
 
     const log = JSON.stringify(entries);
     expect(entries).toHaveLength(2);
+    expect(entries[0].fields).toMatchObject({ hasSearch: true });
+    expect(log).not.toContain("pay_134_1");
     expect(log).not.toContain("Alice");
     expect(log).not.toContain("Green St");
   });
