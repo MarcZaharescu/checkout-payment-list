@@ -8,8 +8,6 @@ export type RequestOutcome =
 export interface LogEvents {
   "payments.request": {
     requestId: string;
-    hasSearch: boolean;
-    currency: string;
     page: number;
     pageSize: number;
   };

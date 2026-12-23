@@ -24,10 +24,10 @@ Each layer imports only from the layers below it.
 
 | Layer          | Folder                                   | Owns                                                                 |
 | -------------- | ---------------------------------------- | -------------------------------------------------------------------- |
-| Page           | `src/components/PaymentsPage.tsx`        | Composes the feature. `src/App.tsx` imports it. No fetch logic.      |
+| Page           | `src/features/payments/pages/PaymentsPage.tsx` | Composes the feature. `src/App.tsx` imports it. No fetch logic.      |
 | Components     | `src/features/payments/components/`      | Table, filters, pagination, status badge, message box. Props in, events out. |
 | State and data | `src/features/payments/api/use-payments.ts`, `src/features/payments/lib/use-filters.ts` | The filter state and the fetch state.          |
-| API client     | `src/features/payments/api/payments-client.ts` | Builds the request, maps the HTTP status to a result, validates the body. |
+| API client     | `src/features/payments/api/payments-client.ts` | Builds the request, maps the HTTP status to a result, types the body. |
 | Pure logic     | `src/features/payments/lib/`             | `formatAmount`, `formatDate`, `toQueryParams`, page math.            |
 | Domain types   | `src/types/payment.ts`                   | `Payment`, `PaymentSearchResponse`. The mock data imports from here. |
 | Observability  | `src/observability/`                     | Logger, error boundary, Web Vitals. See `docs/observability.md`.     |
@@ -38,7 +38,6 @@ Each layer imports only from the layers below it.
 ```
 src/
 	App.tsx                          QueryClientProvider + layout
-	components/PaymentsPage.tsx      composition only
 	features/payments/
 		config.ts                        PAGE_SIZE = 5
 		api/payments-client.ts           fetchPayments(filters, signal) → PaymentsResult, throws PaymentsError
@@ -46,13 +45,15 @@ src/
 		lib/format.ts                    formatAmount, formatDate
 		lib/query.ts                     toQueryParams(filters)
 		lib/use-filters.ts               submitted filters and page in the URL (ADR 0004); draft search
-		components/PaymentsTable.tsx
-		components/PaymentFilters.tsx
-		components/Pagination.tsx
-		components/StatusBadge.tsx
-		components/MessageBox.tsx
+		pages/PaymentsPage.tsx  composition only
+		components/PaymentsTable/index.tsx
+		components/PaymentFilters/index.tsx
+		components/Pagination/index.tsx
+		components/StatusBadge/index.tsx
+		components/MessageBox/index.tsx
 	observability/
 		logger.ts
+		utils/request-logger.ts         createRequestLogger() → logRequest, logSuccess, logError
 		ErrorBoundary.tsx
 	types/payment.ts
 ```
@@ -77,7 +78,7 @@ type PaymentsResult =
 	| { kind: "notFound" };                      // 404
 
 class PaymentsError extends Error {
-	status: number | null;                        // 5xx, 401, other 4xx; null for a network error or invalid body
+	status: number | null;                        // 5xx, 401, other 4xx; null when no response arrived
 }
 
 type FetchState =                               // what usePayments returns

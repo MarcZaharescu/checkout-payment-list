@@ -10,8 +10,8 @@ A user who has searched can go back to the full list with one click.
 
 ## Context
 
-- Where: `PaymentFilters.tsx`, `use-filters.ts`
-- Pattern to copy: the **Search** button in `PaymentFilters.tsx`
+- Where: `PaymentFilters/index.tsx`, `use-filters.ts`
+- Pattern to copy: the **Search** button in `PaymentFilters/index.tsx`
 - Contract: README step 3; `src/App.test.tsx` "Step 3"; `npm run test:step3`; screenshot `docs/wireframes/clear_filters.png`
 - Evidence: the test searches `pay_134_1`, clicks the button named `I18N.CLEAR_FILTERS`, and expects the input value `""`.
 - Decisions already made:

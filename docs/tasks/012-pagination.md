@@ -10,7 +10,7 @@ A user pages through all payments five at a time and always knows which page the
 
 ## Context
 
-- Where: new `src/features/payments/components/Pagination.tsx`, new `src/features/payments/lib/pages.ts`, `use-filters.ts`
+- Where: new `src/features/payments/components/Pagination/index.tsx`, new `src/features/payments/lib/pages.ts`, `use-filters.ts`
 - Pattern to copy: the pagination values in `docs/design.md`; Tailwind as in task 005
 - Contract: README step 8; `src/App.test.tsx` "Step 8"; `npm run test:step8`; screenshots `docs/wireframes/paginate_payments_page_1.png`, `docs/wireframes/paginate_payments_page_2.png`
 - Evidence: the test checks buttons named `I18N.PREVIOUS_BUTTON` and `I18N.NEXT_BUTTON`, and that Previous is disabled on page 1. 77 payments → 16 pages; page 16 has 2 rows.

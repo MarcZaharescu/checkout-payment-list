@@ -13,9 +13,9 @@ dates and statuses. Tests in a real browser prove it on a phone and on a desktop
 
 - Where, existing code to start from. It is uncommitted, and commit `f643e2c` (local branch `backup/before-clean`) has the same version.
   Task 003 can have changed `logger.ts` and `main.tsx`: keep its changes. Compare it with the Definition of Done and correct the gaps:
-  - `src/types/payment.ts`, `src/components/PaymentsPage.tsx`, `src/observability/logger.ts`, `src/main.tsx` (log sink)
+  - `src/types/payment.ts`, `src/features/payments/pages/PaymentsPage.tsx`, `src/observability/logger.ts`, `src/main.tsx` (log sink)
   - `src/features/payments/`: `config.ts`, `api/payments-client.ts`, `api/use-payments.ts`, `lib/format.ts`,
-    `lib/parse.ts`, `lib/query.ts`, `components/PaymentsTable.tsx`, `components/StatusBadge.tsx`, `components/Spinner.tsx`
+    `lib/query.ts`, `components/PaymentsTable/index.tsx`, `components/StatusBadge/index.tsx`, `components/Spinner/index.tsx`
   - Tests: `PaymentsPage.test.tsx`, and the `*.test.ts(x)` files next to the code above
 - Where, still to change: the browser test `e2e/step1-list.spec.ts` (task 004 creates it)
 - Not part of this task: the search code. It is not in the working tree. Task 006 adds it.
@@ -43,33 +43,33 @@ dates and statuses. Tests in a real browser prove it on a phone and on a desktop
 
 Behaviour:
 
-- [ ] D1 On load, the client requests `page=1&pageSize=5`, and the table shows 5 rows (unit, RTL + MSW, contract)
-- [ ] D2 Columns in order: Payment ID, Date, Amount, Customer, Currency, Status, with `I18N` headers (RTL)
-- [ ] D3 `formatAmount(250)` → `250.00`; `formatDate` gives `dd/MM/yyyy, HH:mm:ss` (unit)
-- [ ] D4 The status badge shows its text; `refunded` is grey and an unknown status still shows (RTL)
-- [ ] D5 While the first request waits, the table region has `aria-busy="true"` and a spinner (RTL + MSW, slow handler)
-- [ ] D6 A missing customer or currency shows `I18N.EMPTY_CUSTOMER` or `I18N.EMPTY_CURRENCY` (RTL)
-- [ ] D7 Each request emits `payments.request` and `payments.response` with one `requestId`; no customer data in any event (unit, memory sink)
+- [x] D1 On load, the client requests `page=1&pageSize=5`, and the table shows 5 rows (unit, RTL + MSW, contract)
+- [x] D2 Columns in order: Payment ID, Date, Amount, Customer, Currency, Status, with `I18N` headers (RTL)
+- [x] D3 `formatAmount(250)` → `250.00`; `formatDate` gives `dd/MM/yyyy, HH:mm:ss` (unit)
+- [x] D4 The status badge shows its text; `refunded` is grey and an unknown status still shows (RTL)
+- [x] D5 While the first request waits, the table region has `aria-busy="true"` and a spinner (RTL + MSW, slow handler)
+- [x] D6 A missing customer or currency shows `I18N.EMPTY_CUSTOMER` or `I18N.EMPTY_CURRENCY` (RTL)
+- [x] D7 Each request emits `payments.request` and `payments.response` with one `requestId`; no customer data in any event (unit, memory sink)
 
 E2E, `e2e/step1-list.spec.ts`, in Chromium at 375 px and 1280 px:
 
-- [ ] D8 The browser sends `GET /api/payments` with `page=1` and `pageSize=5`
-- [ ] D9 The table has 5 rows, and the six headers are in the order of D2
-- [ ] D10 Each amount matches `^\d+\.\d{2}$`, each date matches `^\d{2}/\d{2}/\d{4}, \d{2}:\d{2}:\d{2}$`, and each status cell has text
-- [ ] D11 At 375 px the page has no horizontal scroll. The table scrolls in its own container, which takes keyboard focus
-- [ ] D12 axe finds zero WCAG 2.2 AA violations; each header is `<th scope="col">`; the browser console has no errors
+- [x] D8 The browser sends `GET /api/payments` with `page=1` and `pageSize=5`
+- [x] D9 The table has 5 rows, and the six headers are in the order of D2
+- [x] D10 Each amount matches `^\d+\.\d{2}$`, each date matches `^\d{2}/\d{2}/\d{4}, \d{2}:\d{2}:\d{2}$`, and each status cell has text
+- [x] D11 At 375 px the page has no horizontal scroll. The table scrolls in its own container, which takes keyboard focus
+- [x] D12 axe finds zero WCAG 2.2 AA violations; each header is `<th scope="col">`; the browser console has no errors
 
 Gates:
 
-- [ ] D13 All unit, integration, contract and e2e tests of this task pass
-- [ ] D14 Typecheck, lint and format check pass. In `npm run check`, only step tests of later tasks fail
+- [x] D13 All unit, integration, contract and e2e tests of this task pass
+- [x] D14 Typecheck, lint and format check pass. In `npm run check`, only step tests of later tasks fail
 - [ ] D15 The code stays uncommitted until the owner reviews it. Nobody pushes
-- [ ] D16 `npm run test:ci` also runs the contract test: add `&& vitest run -t "Step 1:"` to the script
-- [ ] D17 The `test.fixme` mark is gone from `e2e/step1-list.spec.ts`, and the spec passes at both sizes (e2e)
+- [x] D16 `npm run test:ci` also runs the contract test: add `&& vitest run -t "Step 1:"` to the script
+- [x] D17 The `test.fixme` mark is gone from `e2e/step1-list.spec.ts`, and the spec passes at both sizes (e2e)
 
 ## Verification
 
-1. Unit and integration: `npx vitest run src/features src/components src/observability` → all tests pass
+1. Unit and integration: `npx vitest run src/features src/observability` → all tests pass
 2. Contract: `npx vitest run -t "Step 1:"` → the Step 1 test passes
 3. E2E: `npm run test:e2e -- step1-list` → passes at 375 px and 1280 px
 4. Static: `npm run typecheck`, `npm run lint`, `npm run format:check` → no errors

@@ -17,10 +17,8 @@ Read `docs/design.md` (screens, states, colours) and `docs/architecture.md` (lay
 
 ## 1. Reuse before you build
 
-1. Look in `src/features/payments/components/` and `src/components/` first.
-2. `src/components/components.tsx` is the starter's styled-components set (Table, SearchInput, Select,
-   StatusBadge, ErrorBox, PaginationRow, …). ADR 0005 picks Tailwind: task 005 replaces
-   them and deletes the file. Do not import from it.
+1. Look in `src/features/payments/components/` first.
+2. The starter's styled-components set is gone (ADR 0005). `docs/design.md` has the values to keep from it.
 3. No UI library unless the owner approves it (AGENTS.md rule 5).
 
 List, in your plan: the components you reuse, the new components, and each new prop and type.
@@ -35,12 +33,14 @@ List, in your plan: the components you reuse, the new components, and each new p
 ## 3. File layout
 
 ```
-src/features/payments/components/PaymentsTable.tsx       named export `PaymentsTable`, one component
-src/features/payments/components/PaymentsTable.test.tsx  RTL + MSW (see frontend-test-strategy). Required.
+src/features/payments/components/PaymentsTable/index.tsx       named export `PaymentsTable`, one component
+src/features/payments/components/PaymentsTable/index.test.tsx  RTL + MSW (see frontend-test-strategy). Required.
 ```
 
-- `src/components/PaymentsPage.tsx` stays: `src/App.tsx` imports it. It composes the feature; it holds no
+- `src/features/payments/pages/PaymentsPage.tsx` is the page: `src/App.tsx` imports it. It composes the feature; it holds no
   fetch logic.
+- Each component has its own folder: `index.tsx`, and its test in `index.test.tsx`. Import the folder.
+- A page is one file in `pages/`, with no folder of its own: `PaymentsPage.tsx`, and its test in `PaymentsPage.test.tsx`.
 - Props interface is exported as `PaymentsTableProps`. Domain types come from `src/types/payment.ts`
   (the mock data imports `Payment` from there), never re-declared.
 

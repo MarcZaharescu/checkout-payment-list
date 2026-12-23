@@ -28,8 +28,8 @@ Each event is one structured object, not a free-text string.
 
 Each event in Sentry also carries `release`: the git SHA of the Vercel build, or `local` for other builds.
 
-A request ends as `ok` or `error`. A 404 is `ok` with `status: 404`. An `error` is a 4xx or 5xx other than 404, an
-invalid body, or no response (`status: null`).
+A request ends as `ok` or `error`. A 404 is `ok` with `status: 404`. An `error` is a 4xx or 5xx other than 404, a
+body that is not JSON, or no response (`status: null`).
 
 In Sentry, a `payments.response` with `resultKind: "error"` is an error.
 Every other event is a breadcrumb, the short history that Sentry shows with an error. A 404 is not an error (ADR 0011).
@@ -64,8 +64,10 @@ flowchart LR
 - `logger.ts` has one function for the app: `logEvent({ name, fields })`. `LogEvents` lists each event and its fields.
 - React gives render errors to Sentry through the `createRoot` options that `startSentry` returns.
 - The sink is injected at start-up in `src/main.tsx`. Tests use a memory sink and assert the events.
-- The API client creates the `requestId` and sends it as the `X-Request-Id` header. A real backend can
-  log the same id, so one id joins both sides of a request.
+- `createRequestLogger()` in `utils/request-logger.ts` gives each request its `requestId` and start time. Call it inside
+  the request function, once for each request. The id joins the two events of a request.
+- The id is not sent to the API, because the mock does not read it. When a real backend can log it, send it as the
+  `X-Request-Id` header.
 - `ErrorBoundary` wraps `PaymentsPage`. It shows `I18N.SOMETHING_WENT_WRONG` and reports the error.
 - React Query reports through a `QueryCache` `onError` callback, so failed queries
   reach the logger in one place.
