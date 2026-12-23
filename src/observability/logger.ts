@@ -8,6 +8,7 @@ export type RequestOutcome =
 export interface LogEvents {
   "payments.request": {
     requestId: string;
+    hasSearch: boolean;
     page: number;
     pageSize: number;
   };
@@ -15,6 +16,10 @@ export interface LogEvents {
     requestId: string;
     durationMs: number;
   } & RequestOutcome;
+  "ui.filter_changed": {
+    action: "search";
+    page: number;
+  };
 }
 
 export type LogEntry = {

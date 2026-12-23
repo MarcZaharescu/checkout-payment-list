@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import type { Filters } from "@features/payments/lib/query";
 import {
   fetchPayments,
   PaymentsError,
@@ -10,10 +11,10 @@ export type FetchState =
   | PaymentsResult
   | { kind: "error"; status: PaymentsError["status"] };
 
-export function usePayments(page: number): FetchState {
+export function usePayments(filters: Filters): FetchState {
   const query = useQuery({
-    queryKey: ["payments", page],
-    queryFn: () => fetchPayments(page),
+    queryKey: ["payments", filters],
+    queryFn: () => fetchPayments(filters),
   });
 
   if (query.isPending) return { kind: "loading" };

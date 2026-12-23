@@ -1,7 +1,7 @@
 import { API_URL } from "@constants";
 import { I18N } from "@constants/i18n";
 import { expect, test } from "./fixtures";
-import { columnValues, dataRows, openList } from "./payments-page";
+import { button, columnValues, dataRows, openList } from "./payments-page";
 
 test("the list shows 5 payments and the six columns", async ({ page }) => {
   const firstRequest = page.waitForRequest(
@@ -57,6 +57,7 @@ test("a narrow screen scrolls the table, not the page", async ({
   expect(pageOverflow).toBe(0);
 
   const scroller = page.getByRole("group", { name: I18N.PAGE_TITLE });
+  await button(page, I18N.SEARCH_BUTTON).focus();
   await page.keyboard.press("Tab");
   await expect(scroller).toBeFocused();
   await page.keyboard.press("ArrowRight");

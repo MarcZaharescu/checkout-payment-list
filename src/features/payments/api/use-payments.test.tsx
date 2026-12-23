@@ -18,7 +18,7 @@ function renderUsePayments(initialPage: number) {
   const wrapper = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
   );
-  return renderHook((page: number) => usePayments(page), {
+  return renderHook((page: number) => usePayments({ search: "", page }), {
     wrapper,
     initialProps: initialPage,
   });

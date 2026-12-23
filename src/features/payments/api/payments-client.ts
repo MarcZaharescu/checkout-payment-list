@@ -5,7 +5,7 @@ import {
 } from "@observability/utils/request-logger";
 import type { PaymentSearchResponse } from "@app-types/payment";
 import { PAGE_SIZE } from "@features/payments/config";
-import { toQueryParams } from "@features/payments/lib/query";
+import { type Filters, toQueryParams } from "@features/payments/lib/query";
 
 export type PaymentsResult = { kind: "ok" } & PaymentSearchResponse;
 
@@ -28,10 +28,14 @@ function handleFailure(
   throw new PaymentsError(status);
 }
 
-export async function fetchPayments(page: number): Promise<PaymentsResult> {
+export async function fetchPayments(filters: Filters): Promise<PaymentsResult> {
   const { logRequest, logSuccess, logError } = createRequestLogger();
-  logRequest(page, PAGE_SIZE);
-  const response = await fetch(`${API_URL}?${toQueryParams(page)}`).catch(
+  logRequest({
+    hasSearch: filters.search !== "",
+    page: filters.page,
+    pageSize: PAGE_SIZE,
+  });
+  const response = await fetch(`${API_URL}?${toQueryParams(filters)}`).catch(
     (error: Error) => handleFailure(logError, error.name, null),
   );
   const { ok, status } = response;

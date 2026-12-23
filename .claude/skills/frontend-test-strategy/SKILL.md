@@ -46,8 +46,7 @@ The `verify` skill says how to run and write the browser tests.
   with name `I18N.SEARCH_LABEL`, and the select by role `combobox` with name `I18N.CURRENCY_FILTER_LABEL`.
   Keep both names.
 - Wait with `findBy*` / `waitFor`, never `setTimeout` or fixed sleeps.
-- The contract tests use `fireEvent`. In your own tests use `@testing-library/user-event` if ADR 0007 or a task
-  adds it; until then `fireEvent` is the installed tool. Do not install it without approval.
+- The contract tests use `fireEvent`. In your own tests use `@testing-library/user-event`.
 - Assert what a user perceives (text, role, `aria-busy`, disabled, value), not implementation (state,
   class names, call counts of our own functions).
 - Import strings from `I18N`. Never repeat a user-facing string in a test.

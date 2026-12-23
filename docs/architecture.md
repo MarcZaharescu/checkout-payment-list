@@ -44,7 +44,8 @@ src/
 		api/use-payments.ts              usePayments(filters) → FetchState
 		lib/format.ts                    formatAmount, formatDate
 		lib/query.ts                     toQueryParams(filters)
-		lib/use-filters.ts               submitted filters and page in the URL (ADR 0004); draft search
+		lib/filters-url.ts               reads, checks and writes the filters in the URL (ADR 0004)
+		lib/use-filters.ts               useFilters() → submitted filters and draft search; follows back and forward
 		pages/PaymentsPage.tsx  composition only
 		components/PaymentsTable/index.tsx
 		components/PaymentFilters/index.tsx
