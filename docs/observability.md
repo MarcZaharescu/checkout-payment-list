@@ -21,19 +21,31 @@ Each event is one structured object, not a free-text string.
 | Event                    | When                                     | Fields                                                        |
 | ------------------------ | ---------------------------------------- | ------------------------------------------------------------- |
 | `payments.request`       | the client sends `GET /api/payments`     | `requestId`, `hasSearch`, `currency`, `page`, `pageSize`      |
-| `payments.response`      | the response arrives                     | `requestId`, `status`, `durationMs`, `resultKind`, `rowCount` |
-| `payments.request_failed`| network error, timeout, or invalid body  | `requestId`, `errorName`, `durationMs`                        |
+| `payments.response`      | the request ends, with or without a response | `requestId`, `durationMs`, `resultKind`, `status`, and `rowCount` (`ok`) or `errorName` (`error`) |
 | `ui.filter_changed`      | the user submits a search, picks a currency, clears, or pages | `action`, `page`                         |
 | `ui.render_error`        | the error boundary catches an error      | `errorName`, `message`, `componentStack`                      |
 | `web_vitals`             | LCP, INP, CLS are final                  | `name`, `value`, `rating`                                     |
 
-Every event also carries `release` (the git SHA from the build) and `sessionId` (random, per tab).
+Each event in Sentry also carries `release`: the git SHA of the Vercel build, or `local` for other builds.
+
+A request ends as `ok` or `error`. A 404 is `ok` with `status: 404`. An `error` is a 4xx or 5xx other than 404, an
+invalid body, or no response (`status: null`).
+
+In Sentry, a `payments.response` with `resultKind: "error"` is an error.
+Every other event is a breadcrumb, the short history that Sentry shows with an error. A 404 is not an error (ADR 0011).
 
 ## What never to emit
 
 - Customer names, addresses, or descriptions. They are personal data.
 - The raw search term. Log `hasSearch: true`, or the term only when it matches `^pay_[a-z0-9_]+$`.
 - Full response bodies.
+
+`sentry-sink.ts` applies these rules, and its tests read what the SDK sends:
+
+- Version 11 of the SDK collects user data, cookies, headers, bodies and query values by default. All are off, except
+  the browser name (`User-Agent`) and the query parameters other than `search`.
+- The value of `search` is replaced in each error, breadcrumb and span.
+- Console breadcrumbs are off, because MSW writes full responses to the console.
 
 The `frontend-security` skill checks these rules in review.
 
@@ -49,7 +61,8 @@ flowchart LR
 	Vendor -.->|measures itself| Vitals[Web Vitals]
 ```
 
-- `logger.ts` has one interface: `event(name, fields)`, `error(error, fields)`, `metric(name, value)`.
+- `logger.ts` has one function for the app: `logEvent({ name, fields })`. `LogEvents` lists each event and its fields.
+- React gives render errors to Sentry through the `createRoot` options that `startSentry` returns.
 - The sink is injected at start-up in `src/main.tsx`. Tests use a memory sink and assert the events.
 - The API client creates the `requestId` and sends it as the `X-Request-Id` header. A real backend can
   log the same id, so one id joins both sides of a request.
@@ -61,13 +74,13 @@ flowchart LR
 
 | Question                      | Metric                             | First target           |
 | ----------------------------- | ---------------------------------- | ---------------------- |
-| Do searches work?             | (`ok` + `notFound`) ÷ all requests | 99.5 %                 |
+| Do searches work?             | `ok` ÷ all requests | 99.5 %                 |
 | Is it fast enough?            | p95 of `durationMs`                | under 1,000 ms         |
 | Does the page stay up?        | sessions with no crash             | 99.9 %                 |
 | Does it feel quick?           | LCP, INP, CLS at p75               | "good" range           |
-| Do users find what they need? | `notFound` ÷ all requests          | none; watch for a jump |
+| Do users find what they need? | `status: 404` ÷ all requests       | none; watch for a jump |
 
-A `notFound` is a success for the system. A jump in it can still mean a fault, such as a wrong API address.
+A 404 is a success for the system. A jump in it can still mean a fault, such as a wrong API address.
 
 ## Alerts and dashboards (when it is hosted)
 

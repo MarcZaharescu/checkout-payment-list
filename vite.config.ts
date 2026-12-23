@@ -12,6 +12,11 @@ const siteHeaders = Object.fromEntries(
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  define: {
+    "import.meta.env.VITE_RELEASE": JSON.stringify(
+      process.env.VERCEL_GIT_COMMIT_SHA ?? "local",
+    ),
+  },
   server: {
     host: "0.0.0.0",
     port: 3000,

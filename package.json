@@ -29,6 +29,7 @@
     "verify": "node .claude/skills/verify/scripts/verify.mjs"
   },
   "dependencies": {
+    "@sentry/react": "^11.29.0",
     "@tanstack/react-query": "^5.81.5",
     "date-fns": "^4.1.0",
     "react": "^19.0.0",

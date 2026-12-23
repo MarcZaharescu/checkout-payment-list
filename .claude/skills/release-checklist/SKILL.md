@@ -30,6 +30,8 @@ Until these are Accepted, steps marked ⛔ cannot run: stop and tell the user.
       (`VITE_USE_MOCKS=true`, private deployment), or points at a real API. A build that does neither shows
       only errors.
 
+- [ ] The hosted build has `VITE_SENTRY_DSN`, and `connect-src` in `vercel.json` has the host of that DSN.
+
 ## 1b. First release only
 
 - [ ] `Dockerfile`, `nginx.conf`, `.dockerignore` and `vercel.json` exist, and `src/main.tsx` reads
@@ -62,8 +64,8 @@ Until these are Accepted, steps marked ⛔ cannot run: stop and tell the user.
 
 ## 5. Monitor (S13), 30 min after publish
 
-- [ ] No new errors in the error monitor. ⛔
-- [ ] Web Vitals at p75: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. ⛔
+- [ ] No new errors in Sentry for this release (the git SHA).
+- [ ] Web Vitals at p75: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 (Sentry measures them).
 
 ## 6. Rollback
 

@@ -17,7 +17,7 @@ When the server fails, the user sees a clear message, the failure is reported, a
 - Decisions already made:
   - 500 → `I18N.INTERNAL_SERVER_ERROR`. 401, other statuses, a network error, or an invalid body → `I18N.SOMETHING_WENT_WRONG`.
   - An `ErrorBoundary` around the feature shows `I18N.SOMETHING_WENT_WRONG` and emits `ui.render_error`.
-  - Failed requests emit `payments.response` with the status, or `payments.request_failed` (docs/observability.md).
+  - Failed requests emit `payments.response` with `resultKind: "error"`, and `status: null` if no response arrived (docs/observability.md).
 
 ## Constraints
 

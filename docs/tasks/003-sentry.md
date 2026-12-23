@@ -1,6 +1,6 @@
 # 003 Sentry
 
-Status: To do
+Status: In progress
 Needs: 001, 002
 ADRs: 0002, 0011
 
@@ -23,7 +23,7 @@ customer data.
   - This task adds the logger and the sink. Task 005 adds the payments client that emits the events.
   - Sentry with `@sentry/react` (ADR 0002). Only `sentry-sink.ts` imports it. All other code calls `logger.ts`.
   - Sentry starts only when the build has `VITE_SENTRY_DSN`. Without it, development logs to the console, and other builds log nothing.
-  - A failed request (`payments.request_failed`, or `payments.response` with `resultKind: "error"`) becomes a Sentry error.
+  - A failed request (`payments.response` with `resultKind: "error"`) becomes a Sentry error.
     Other events become breadcrumbs, the short history that Sentry shows with an error.
   - A 404 is not an error (ADR 0011).
   - Session replay is off, and Sentry sends no default personal data.
@@ -40,16 +40,16 @@ customer data.
 
 ## Definition of Done
 
-- [ ] D1 With no DSN, Sentry does not start, and nothing is sent (unit)
-- [ ] D2 The log event of a 500 and of a network failure each send one Sentry error with `requestId` (unit, fake transport)
-- [ ] D3 The log event of a 404 sends no Sentry error (unit, fake transport)
-- [ ] D4 A page URL and a request URL with `?search=pay_134_1` leave the browser with no search term (unit, fake transport)
-- [ ] D5 No sent event has a customer name, address or description (unit, fake transport)
-- [ ] D6 Each event has the release, and session replay is off (unit)
-- [ ] D7 The CSP allows only the project's Sentry address in addition to `'self'`, and the console has no CSP error (browser)
+- [x] D1 With no DSN, Sentry does not start, and nothing is sent (unit)
+- [x] D2 The log event of a 500 and of a network failure each send one Sentry error with `requestId` (unit, fake transport)
+- [x] D3 The log event of a 404 sends no Sentry error (unit, fake transport)
+- [x] D4 A page URL and a request URL with `?search=pay_134_1` leave the browser with no search term (unit, fake transport)
+- [x] D5 No sent event has a customer name, address or description (unit, fake transport)
+- [x] D6 Each event has the release, and session replay is off (unit)
+- [x] D7 The CSP allows only the project's Sentry address in addition to `'self'`, and the console has no CSP error (browser)
 - [ ] D8 A test error from the preview deployment appears in Sentry with the correct release (manual)
-- [ ] D9 The report gives the bundle size before and after
-- [ ] D10 `docs/observability.md` and the `release-checklist` skill agree with the result
+- [x] D9 The report gives the bundle size before and after
+- [x] D10 `docs/observability.md` and the `release-checklist` skill agree with the result
 - [ ] D11 Typecheck, lint, format check and `npm run test:ci` pass, and CI is green
 
 ## Verification
