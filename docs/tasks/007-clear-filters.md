@@ -1,6 +1,6 @@
 # 007 Clear filters
 
-Status: To do
+Status: In progress
 Needs: 006
 ADRs: 0003, 0005
 
@@ -22,23 +22,23 @@ A user who has searched can go back to the full list with one click.
 
 ## Constraints
 
-- Must: one `reset()` in `use-filters.ts`; strings from `I18N`
+- Must: one `clearFilters()` in `use-filters.ts`; strings from `I18N`
 - Ask first: any new dependency
 - Never: edit contract files
 
 ## Definition of Done
 
-- [ ] D1 After a search, **Clear Filters** is visible; clicking it empties the input (RTL + contract)
-- [ ] D2 Before any filter, the button is not in the document (RTL)
-- [ ] D3 After the click, the full list shows on page 1, and focus is on the search input (RTL)
-- [ ] D9 After the click, the URL has no filter params (RTL)
+- [x] D1 After a search, **Clear Filters** is visible; clicking it empties the input (RTL + contract)
+- [x] D2 Before any filter, the button is not in the document (RTL)
+- [x] D3 After the click, the full list shows on page 1, and focus is on the search input (RTL)
+- [x] D9 After the click, the URL has no filter params (RTL)
 - [ ] D4 Clear also works from an error state (S8 in docs/ux-scenarios.md) (RTL, after task 008)
 - [ ] D5 keyboard and screen reader work (axe clean, WCAG 2.2 AA)
-- [ ] D6 `npm run test:step1` to `test:step3` pass
+- [x] D6 `npm run test:step1` to `test:step3` pass
 - [ ] D7 tests cover each item; `npm run check` passes
 - [ ] D8 the commit is on the current branch. Nobody pushes
-- [ ] D10 `npm run test:ci` also runs step 3: change its last part to `-t "Step [1-3]:"`
-- [ ] D11 The `test.fixme` mark is gone from `e2e/step3-clear.spec.ts`, and the spec passes at both sizes (e2e)
+- [x] D10 `npm run test:ci` also runs step 3: change its last part to `-t "Step [1-3]:"`
+- [x] D11 The `test.fixme` mark is gone from `e2e/step3-clear.spec.ts`, and the spec passes at both sizes (e2e)
 
 ## Verification
 

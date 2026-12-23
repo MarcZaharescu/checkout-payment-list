@@ -126,3 +126,9 @@ ADR: `docs/adr/0013-ci-cd.md`.
 | Jenkins        | Free software; full control on our own machines      | We run, update and secure the machine           |
 
 Decision: GitHub Actions.
+
+### 10. Form management: decided
+
+ADR: `docs/adr/0016-form-management.md`.
+
+Decision: controlled inputs with local React state. Compare React Hook Form and Formik again when the forms grow.

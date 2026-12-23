@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useState } from "react";
-import { logEvent } from "@observability/logger";
+import { useEffect, useState } from "react";
+import { logEvent, type LogEvents } from "@observability/logger";
 import { readFilters, writeFilters } from "./filters-url";
 import type { Filters } from "./query";
+
+type FilterAction = LogEvents["ui.filter_changed"]["action"];
 
 function useOnBrowserNavigation(onFilters: (filters: Filters) => void) {
   useEffect(() => {
@@ -11,27 +13,24 @@ function useOnBrowserNavigation(onFilters: (filters: Filters) => void) {
   }, [onFilters]);
 }
 
-/** The submitted filters, which live in the URL, and the draft text of the search input. */
+/** The submitted filters, which live in the URL. */
 export function useFilters() {
   const [filters, setFilters] = useState(readFilters);
-  const [draft, setDraft] = useState(filters.search);
 
-  const showFilters = useCallback((next: Filters) => {
-    setFilters(next);
-    setDraft(next.search);
-  }, []);
+  useOnBrowserNavigation(setFilters);
 
-  useOnBrowserNavigation(showFilters);
-
-  const submitSearch = () => {
-    const next = { search: draft.trim(), page: 1 };
+  const applyFilters = (next: Filters, action: FilterAction) => {
     writeFilters(next);
-    showFilters(next);
+    setFilters(next);
     logEvent({
       name: "ui.filter_changed",
-      fields: { action: "search", page: next.page },
+      fields: { action, page: next.page },
     });
   };
 
-  return { filters, draft, setDraft, submitSearch };
+  const submitSearch = (term: string) =>
+    applyFilters({ search: term.trim(), page: 1 }, "search");
+  const clearFilters = () => applyFilters({ search: "", page: 1 }, "clear");
+
+  return { filters, submitSearch, clearFilters };
 }

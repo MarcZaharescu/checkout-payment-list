@@ -45,7 +45,8 @@ src/
 		lib/format.ts                    formatAmount, formatDate
 		lib/query.ts                     toQueryParams(filters)
 		lib/filters-url.ts               reads, checks and writes the filters in the URL (ADR 0004)
-		lib/use-filters.ts               useFilters() → submitted filters and draft search; follows back and forward
+		lib/use-filters.ts               useFilters() → submitted filters; follows back and forward
+		lib/use-search-draft.ts          useSearchDraft(submitted) → the text in the search input
 		pages/PaymentsPage.tsx  composition only
 		components/PaymentsTable/index.tsx
 		components/PaymentFilters/index.tsx

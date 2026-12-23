@@ -16,8 +16,7 @@ afterEach(() => {
 
 function submit(term: string) {
   const { result } = renderHook(() => useFilters());
-  act(() => result.current.setDraft(term));
-  act(() => result.current.submitSearch());
+  act(() => result.current.submitSearch(term));
   return result;
 }
 
@@ -28,7 +27,6 @@ describe("submitSearch", () => {
     const result = submit("  pay_134_1 ");
 
     expect(result.current.filters).toEqual({ search: "pay_134_1", page: 1 });
-    expect(result.current.draft).toBe("pay_134_1");
     expect(window.location.search).toBe("?search=pay_134_1");
   });
 
@@ -44,7 +42,7 @@ describe("submitSearch", () => {
     const before = window.history.length;
 
     const result = submit("pay_1");
-    act(() => result.current.submitSearch());
+    act(() => result.current.submitSearch("pay_1"));
 
     expect(window.history.length).toBe(before + 1);
   });
@@ -58,14 +56,27 @@ describe("submitSearch", () => {
   });
 });
 
-test("replaces a draft that was not submitted when the user goes back", async () => {
+describe("clearFilters", () => {
+  test("empties the filters and the URL, and logs the action", () => {
+    window.history.replaceState(null, "", "/?search=pay_1&page=3");
+    const { result } = renderHook(() => useFilters());
+
+    act(() => result.current.clearFilters());
+
+    expect(result.current.filters).toEqual({ search: "", page: 1 });
+    expect(window.location.href).toBe(`${window.location.origin}/`);
+    expect(entries).toEqual([
+      { name: "ui.filter_changed", fields: { action: "clear", page: 1 } },
+    ]);
+  });
+});
+
+test("restores the earlier filters when the user goes back", async () => {
   const result = submit("pay_1");
-  act(() => result.current.setDraft("pay_2"));
 
   act(() => window.history.back());
 
   await waitFor(() =>
     expect(result.current.filters).toEqual({ search: "", page: 1 }),
   );
-  expect(result.current.draft).toBe("");
 });

@@ -104,3 +104,28 @@ test("shows the full list and an empty input when the user goes back after a sea
   await waitFor(() => expect(paymentIds()).toHaveLength(5));
   expect(searchBox()).toHaveValue("");
 });
+
+const clearButton = () =>
+  screen.queryByRole("button", { name: I18N.CLEAR_FILTERS });
+
+test("shows Clear Filters only after a submit, and a click brings back the full list", async () => {
+  renderPage();
+  await waitFor(() => expect(paymentIds()).toHaveLength(5));
+  expect(clearButton()).not.toBeInTheDocument();
+
+  await userEvent.type(searchBox(), "pay_134_1");
+  expect(clearButton()).not.toBeInTheDocument();
+
+  await userEvent.type(searchBox(), "{Enter}");
+  await waitFor(() => expect(paymentIds()).toEqual(["pay_134_1"]));
+
+  await userEvent.click(
+    screen.getByRole("button", { name: I18N.CLEAR_FILTERS }),
+  );
+
+  await waitFor(() => expect(paymentIds()).toHaveLength(5));
+  expect(searchBox()).toHaveValue("");
+  expect(searchBox()).toHaveFocus();
+  expect(clearButton()).not.toBeInTheDocument();
+  expect(window.location.search).toBe("");
+});
