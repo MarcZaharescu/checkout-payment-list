@@ -17,7 +17,7 @@ The starter fixes most of the stack. Each other choice has an ADR in `docs/adr/`
 | Node          | `.nvmrc` says 24                                            |                                                     |
 | Installed, use open | `@tanstack/react-query` ^5, `styled-components` ^6, Tailwind CSS ^3.4 | see the choices below    |
 
-We keep Vite. Next.js adds server rendering, routing and API routes, and one client-side page needs none of
+We keep Vite (ADR 0015). Next.js adds server rendering, routing and API routes, and one client-side page needs none of
 them.
 
 ## Choices

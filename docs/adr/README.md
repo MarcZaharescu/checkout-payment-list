@@ -21,6 +21,7 @@ not `Accepted`.
 | 0012 | Data for the hosted demo     | Accepted | 001, 013            |
 | 0013 | CI/CD                        | Accepted | 002                 |
 | 0014 | Unit and component tests     | Accepted | 002                 |
+| 0015 | Build tool                   | Accepted | none                |
 
 To accept: change the `Status:` line, fill **Decision**, and update the row above and the matching
 section in `docs/tech-stack.md`.
