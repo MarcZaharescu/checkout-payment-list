@@ -1,6 +1,6 @@
 # 003 Sentry
 
-Status: In progress
+Status: Done
 Needs: 001, 002
 ADRs: 0002, 0011
 
@@ -50,7 +50,7 @@ customer data.
 - [ ] D8 A test error from the preview deployment appears in Sentry with the correct release (manual)
 - [x] D9 The report gives the bundle size before and after
 - [x] D10 `docs/observability.md` and the `release-checklist` skill agree with the result
-- [ ] D11 Typecheck, lint, format check and `npm run test:ci` pass, and CI is green
+- [x] D11 Typecheck, lint, format check and `npm run test:ci` pass, and CI is green
 
 ## Verification
 
