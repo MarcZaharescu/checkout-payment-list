@@ -15,7 +15,7 @@ The starter fixes most of the stack. Each other choice has an ADR in `docs/adr/`
 | Dates         | date-fns ^4.1.0                                             | the tests format dates with `format()`              |
 | Lint          | ESLint ^9.21 with typescript-eslint, react-hooks            | `npm run lint`                                      |
 | Node          | `.nvmrc` says 24                                            |                                                     |
-| Installed, use open | `@tanstack/react-query` ^5, `styled-components` ^6, Tailwind CSS ^3.4 | see the choices below    |
+| Installed, use open | `@tanstack/react-query` ^5, Tailwind CSS ^3.4 | see the choices below    |
 
 We keep Vite (ADR 0015). Next.js adds server rendering, routing and API routes, and one client-side page needs none of
 them.
@@ -83,7 +83,7 @@ ADR: `docs/adr/0005-styling.md`.
 | Tailwind CSS        | The README names it; `App.tsx` uses it | Rewrite the starter components                   |
 | CSS Modules         | Ordinary CSS; built into Vite; no clashes                               | Move the Tailwind layout; define our own colours and sizes |
 
-Decision: Tailwind only. Task 005 removes styled-components.
+Decision: Tailwind only. Task 005 removed styled-components.
 
 ### 6. Lint and format: decided
 

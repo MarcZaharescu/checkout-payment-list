@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import vercel from "./vercel.json";
@@ -9,9 +10,22 @@ const siteHeaders = Object.fromEntries(
     .flatMap(({ headers }) => headers.map(({ key, value }) => [key, value])),
 );
 
+const src = (folder: string) =>
+  fileURLToPath(new URL(`./src/${folder}`, import.meta.url));
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      // Not "@types": TypeScript reserves that name.
+      "@app-types": src("types"),
+      "@constants": src("constants"),
+      "@features": src("features"),
+      "@mocks": src("mocks"),
+      "@observability": src("observability"),
+    },
+  },
   define: {
     "import.meta.env.VITE_RELEASE": JSON.stringify(
       process.env.VERCEL_GIT_COMMIT_SHA ?? "local",

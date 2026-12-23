@@ -1,4 +1,4 @@
-import { I18N } from "../src/constants/i18n";
+import { I18N } from "@constants/i18n";
 import { expect, test } from "./fixtures";
 import { columnValues, currencyFilter, openList } from "./payments-page";
 

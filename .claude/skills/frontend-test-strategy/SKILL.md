@@ -24,8 +24,9 @@ code. They add the cases that the step tests leave out (for example, Next disabl
 | the whole page against the challenge contract           | Contract    | `src/App.test.tsx` | fixed: run `npm run test:stepN`        |
 | a whole journey in a real browser; layout; a11y         | E2E         | Playwright + axe   | `e2e/*.spec.ts` (ADR 0007)       |
 
-Every Done item gets at least one test. Loading, empty and error states are Done items. Write the item id
-in the test name (`"D3: shows Payment not found for a 404"`).
+Every new file with logic gets its own test file. Every Done item gets at least one test. Loading, empty and
+error states are Done items. The test name states the props or input and the expected result
+(`"shows Payment not found for a 404"`). ESLint rejects an item id (`D3`) at the start.
 
 The `verify` skill says how to run and write the browser tests.
 

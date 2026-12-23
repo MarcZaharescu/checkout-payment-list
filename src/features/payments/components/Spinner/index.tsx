@@ -1,0 +1,8 @@
+export function Spinner() {
+  return (
+    <div
+      aria-hidden="true"
+      className="mx-auto my-8 h-6 w-6 animate-spin rounded-full border-4 border-blue-500 border-t-transparent"
+    />
+  );
+}

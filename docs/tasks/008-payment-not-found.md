@@ -10,7 +10,7 @@ A user who searches for an ID that does not exist sees "Payment not found." and 
 
 ## Context
 
-- Where: `payments-client.ts`, new `src/features/payments/components/MessageBox.tsx`, `PaymentsPage.tsx`
+- Where: `payments-client.ts`, new `src/features/payments/components/MessageBox/index.tsx`, `PaymentsPage.tsx`
 - Pattern to copy: the error box values in `docs/design.md`; Tailwind as in task 005
 - Contract: README step 4; `src/App.test.tsx` "Step 4"; `npm run test:step4`; screenshot `docs/wireframes/payment_not_found.png`
 - Evidence: `search=pay_404` returns 404. Any search with no match also returns 404 (docs/architecture.md, "Mock API facts").

@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { I18N } from "../src/constants/i18n";
+import { I18N } from "@constants/i18n";
 import { expect } from "./fixtures";
 
 export const searchBox = (page: Page) =>

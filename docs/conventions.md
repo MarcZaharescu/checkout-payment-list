@@ -7,11 +7,17 @@
 - Derive types from constants: `type Currency = (typeof CURRENCIES)[number]` needs `as const`, which the
   fixed `src/constants/index.ts` does not have. Keep `string` for the param, and validate against the list.
 - Use a discriminated union, not several booleans (`kind: "ok" | "notFound" | "error"`).
-- Parse at the boundary: the API client validates the response. Inside the app, trust the types.
+- Trust the API contract: the API client types the response and does not check its shape at runtime.
 - Pure logic goes in `src/features/payments/lib/` and gets unit tests. Components stay thin.
 - Effects live in a named hook (`usePayments`), never inline in a component. First ask if the effect is
   needed at all.
-- Files: `kebab-case.ts` for modules, `PascalCase.tsx` for components. One component for each file.
+- Keep functions flat: handle the failure and stop, then continue. Put helpers at module level, unless they need the
+  state of one call. A name says everything that the function does. A type lives in the file of the thing it describes.
+- Files: `kebab-case.ts` for modules. For components and pages, see the `component-implementation` skill.
+- Imports in `src/` and `e2e/`: an alias for a file in another folder, `./` for the same folder or below. ESLint rejects `../`.
+  Each folder in `src/` has an alias with its name, such as `@features/` and `@constants/`. `src/types/` is
+  `@app-types/`, because TypeScript reserves `@types/`. The aliases are in `vite.config.ts` and
+  `tsconfig.app.json`. `tsconfig.node.json` has the ones that `e2e/` uses.
 - Named exports. The only default export is `App` (the starter's tests import it as the default).
 - Comments only when the reason is not clear from the code.
 

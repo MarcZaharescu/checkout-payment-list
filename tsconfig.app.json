@@ -13,6 +13,14 @@
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
+    "paths": {
+      "@app-types/*": ["./src/types/*"],
+      "@constants": ["./src/constants"],
+      "@constants/*": ["./src/constants/*"],
+      "@features/*": ["./src/features/*"],
+      "@mocks/*": ["./src/mocks/*"],
+      "@observability/*": ["./src/observability/*"]
+    },
 
     /* Linting */
     "strict": true,

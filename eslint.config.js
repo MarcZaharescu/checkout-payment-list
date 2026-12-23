@@ -27,9 +27,38 @@ export default tseslint.config(
     },
   },
   {
+    files: ["src/**/*.{ts,tsx}", "e2e/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "^\\.\\./",
+              message: "Use an alias, such as @features/ (vite.config.ts).",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/**/*.test.{ts,tsx}", "e2e/**/*.spec.ts"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "CallExpression[arguments.0.value=/^D\\d+/]",
+          message: "Name the input and the expected result, not the item id.",
+        },
+      ],
+    },
+  },
+  {
     // Supplied by the challenge and kept as they are (docs/adr/0006).
     files: ["src/App.test.tsx", "src/mocks/**"],
     rules: {
+      "no-restricted-imports": "off",
       "@typescript-eslint/no-explicit-any": "off",
       "@typescript-eslint/no-unused-vars": "off",
     },

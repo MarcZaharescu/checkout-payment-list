@@ -20,7 +20,7 @@ export const test = base.extend<Options & { pageHealth: void }>({
       page.on("pageerror", (error) => errors.push(String(error)));
 
       await run();
-      if (testInfo.status !== testInfo.expectedStatus) return;
+      if (testInfo.status !== "passed") return;
 
       const { violations } = await new AxeBuilder({ page })
         .withTags(WCAG_TAGS)
