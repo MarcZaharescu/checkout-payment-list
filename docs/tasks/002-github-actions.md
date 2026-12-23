@@ -1,6 +1,6 @@
 # 002 GitHub Actions
 
-Status: Owner check
+Status: Done
 Needs: 001
 ADRs: 0006, 0013, 0014
 

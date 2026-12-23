@@ -1,6 +1,6 @@
 # 001 Hosting on Vercel
 
-Status: In progress
+Status: Done
 Needs: none
 ADRs: 0001, 0012
 
