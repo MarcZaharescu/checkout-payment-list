@@ -17,7 +17,7 @@ a task runner.
 | S8    | Verify on the real app    | skill `verify` (axe WCAG 2.2 AA, screenshots at 375 and 1280 px)                          |
 | S9    | Independent review        | pstack `thermos`; `frontend-security`; `web-design-guidelines`                            |
 | S10   | Open the PR               | not in a task session. The owner pushes.                                                  |
-| S11   | CI to green               | `.github/workflows/ci.yml` runs on each push: types, lint, format, `test:ci`, build         |
+| S11   | CI to green               | `.github/workflows/ci.yml` runs on each push: types, lint, format, `test:ci`, build, and the browser tests in a second job         |
 | S12   | Ship                      | skill `release-checklist` (user-invoked)                                                  |
 | S13   | Observe and learn         | `release-checklist` monitoring; pstack `reflect`, `correct`                               |
 
@@ -63,6 +63,6 @@ user only: `! npm run tests:unlock`).
 | `flow-task`                | all     | no push; checks ADRs; one gate                               |
 | `component-implementation` | S5, S7  | SPA only, no server code; styling per ADR 0005; `I18N` rules |
 | `frontend-test-strategy`   | S6      | the fixed step tests; the mock's real behaviour              |
-| `verify`                   | S8      | Vite dev server with MSW; one journey for each step          |
+| `verify`                   | S8      | the built app with MSW; one Playwright spec for each step     |
 | `frontend-security`        | S9      | SPA: `VITE_` env, PII in telemetry, host headers             |
 | `release-checklist`        | S12, S13 | static host or container; ADR-driven                         |

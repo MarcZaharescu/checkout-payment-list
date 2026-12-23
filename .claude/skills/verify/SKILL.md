@@ -1,71 +1,65 @@
 ---
 name: verify
-description: Launch this Vite app with the MSW mock API, drive the 8 challenge steps in a real browser, and save evidence (screenshots at 375 px and 1280 px, axe WCAG 2.2 AA results, console errors). Use to prove a UI change works (pipeline S8), to reproduce a UI bug, or whenever you are about to claim a frontend change is done.
+description: Run the Playwright browser tests of this Vite app against its production build with the MSW mock API, and save evidence (screenshots at 375 px and 1280 px, axe WCAG 2.2 AA results, console errors, traces of failures). Use to prove a UI change works (pipeline S8), to reproduce a UI bug, or whenever you are about to claim a frontend change is done.
 ---
 
 # verify
 
-PROVISIONAL. Hand-written. When this repo has a working app, run pstack
-`/create-verification-skill` and merge the axe and screenshot steps below into the generated skill.
+The browser tests are in `e2e/`, with the Playwright test runner (ADR 0007). `npm run verify` is a second name for
+`npm run test:e2e`.
 
-## 0. Requirement
-
-The script needs `@playwright/test`, `@axe-core/playwright` (ADR 0007) and Chromium. If the script prints "Playwright is not installed",
-that is a FAIL. Do not install them yourself. Tell the owner and quote the command that the script prints.
-
-## 1. Launch
+## 1. Run
 
 ```bash
-npm run verify                                   # starts `vite` on :3300, drives all journeys, stops
-npm run verify -- --journey=step4-not-found      # one journey
-VERIFY_URL=http://localhost:3000 npm run verify  # use a dev server that you already run (npm run dev → :3000)
+npm run test:e2e                                        # builds, starts the preview on :4300, tests, stops
+npm run test:e2e -- step4-not-found                     # one spec
+npm run test:e2e -- step1-list --project=phone-375      # one spec at one size
+E2E_BASE_URL=http://localhost:3000 npm run test:e2e     # a server that you already run
 ```
 
-The mock API is MSW in the browser. `src/main.tsx` starts it only when `NODE_ENV` is `development`, so the
-script uses the Vite dev server, not `vite preview`. A hosted build has no API until
-task 001 adds `VITE_USE_MOCKS` (ADR 0012).
+The build has `VITE_USE_MOCKS=true` and the headers of `vercel.json`, so the CSP is tested too. It has no Sentry DSN.
+Without `E2E_BASE_URL`, port 4300 must be free.
 
-## 2. Doctor
+If Playwright says that the browser is missing, that is a FAIL. Ask the owner to run `npx playwright install chromium`.
 
-The script waits until `GET /` returns 200. If it does not within 60 s, it prints the server log tail and
-exits 1. That is a FAIL, not "inconclusive". If port 3300 is busy, set `VERIFY_PORT`.
+## 2. Specs
 
-## 3. Drive (feature map)
+| Spec                 | Steps                                                                 | Task |
+| -------------------- | --------------------------------------------------------------------- | ---- |
+| `smoke`              | open the page → the app title                                         | 004  |
+| `step1-list`         | load → 5 data rows → the 6 column headers in order                    | 005  |
+| `step2-search`       | type `pay_134_1` → Search → that row                                  | 006  |
+| `step3-clear`        | search → Clear Filters → input empty, Clear Filters gone              | 007  |
+| `step4-not-found`    | search `pay_404` → `I18N.PAYMENT_NOT_FOUND`                           | 008  |
+| `step5-server-error` | search `pay_500` → `I18N.INTERNAL_SERVER_ERROR`                       | 009  |
+| `step6-currency`     | choose USD → every Currency cell is USD                               | 010  |
+| `step7-combined`     | `pay_134` + USD → Search → request has both params; rows match both   | 011  |
+| `step8-pagination`   | Previous disabled → Next → "Page 2", other rows → Previous → "Page 1" | 012  |
 
-| Journey id           | Steps                                                                 | Task / Done items |
-| -------------------- | --------------------------------------------------------------------- | ----------------- |
-| `step1-list`         | load → 5 data rows → the 6 i18n column headers                        | 005               |
-| `step2-search`       | type `pay_134_1` → Search → that row                                  | 006               |
-| `step3-clear`        | search → Clear Filters → input empty, Clear Filters gone              | 007               |
-| `step4-not-found`    | search `pay_404` → `I18N.PAYMENT_NOT_FOUND`                           | 008               |
-| `step5-server-error` | search `pay_500` → `I18N.INTERNAL_SERVER_ERROR`                       | 009               |
-| `step6-currency`     | choose USD → every Currency cell is USD                               | 010               |
-| `step7-combined`     | `pay_134` + USD → Search → request has both params; rows match both  | 011               |
-| `step8-pagination`   | Previous disabled → Next → "Page 2", other rows → Previous → "Page 1" | 012               |
+A step that is not built yet is marked `test.fixme`, and the run shows it as skipped. Report it as "not built". The
+task that builds the step removes the mark.
 
-The journeys read the strings from `src/constants/i18n.ts` (Node imports the `.ts` file directly). A
-journey for a step that is not built yet fails. That is expected: report it as "not built", not as a
-regression.
+## 3. Write a spec
 
-Add a row here when you add a journey. Then add the matching function in `scripts/verify.mjs`.
+- Import `test` and `expect` from `e2e/fixtures.ts`, not from Playwright. That `test` also fails on an axe violation
+  and on a console error, at the end of each test that passes.
+- A spec that causes a 404 or 500 allows only that message: `test.use({ allowedConsoleErrors: [/status of 404/] })`.
+- Shared helpers are in `e2e/payments-page.ts`. Find elements by role and accessible name, with strings from `I18N`.
+- Wait for a condition, never for a fixed time.
 
 ## 4. Evidence
 
-Written to `.verify/<timestamp>/` (git-ignored):
+Written to `.verify/` (git-ignored). Each run replaces the last one.
 
-- `<journey>-375.png`, `<journey>-1280.png`: full-page screenshots; `<journey>-<width>-fail.png` on a failure
-- `axe-<journey>-<width>.json`: axe results with tags `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa`
-- `summary.json`: pass/fail, violation count and browser console errors for each journey
+- `.verify/report/`: the HTML report. Open it with `npx playwright show-report .verify/report`. It has the screenshot and
+  the axe result of each test.
+- `.verify/results/`: the screenshots, and `trace.zip` for each failed test (`npx playwright show-trace <file>`).
 
-Report each Done item with the file that proves it. Zero axe violations is required. A console error
-that the change caused is a FAIL. The line "Mock Service Worker started" is an info log, not an error.
-
-## 5. Cleanup
-
-The script stops the server it started. It never stops a server it did not start (`VERIFY_URL`).
+In CI, a failed run keeps the report for 7 days: `gh run download <run-id> -n playwright-report`.
 
 ## Rules
 
 - Prove it on the real app. A passing `npm run test:stepN` is not evidence for S8.
-- "Inconclusive", a blank screenshot, or the wrong page is not a pass.
+- "Inconclusive", a blank screenshot, or the wrong page is not a pass. A skipped test is not a pass.
+- Report each Done item with the file that proves it.
 - Give screenshot review to a subagent that returns a short answer (owner rule).

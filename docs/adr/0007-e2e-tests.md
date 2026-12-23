@@ -35,8 +35,8 @@ the app in a real browser and use it as a person does. The starter has no tool f
 
 ## Decision
 
-Option 1. `npm run verify` drives the 8 steps in Chromium at 375 px and 1280 px, runs axe, and saves
-screenshots.
+Option 1, with the Playwright test runner. `npm run test:e2e` tests the built app in Chromium at 375 px and 1280 px, and
+saves screenshots. Each test also fails on an axe violation or a console error. CI runs the same tests on each push.
 
 **Why Playwright.** Two things make the difference:
 

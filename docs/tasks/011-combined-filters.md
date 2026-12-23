@@ -36,6 +36,7 @@ A user narrows the list by payment ID and currency together, and each row matche
 - [ ] D8 tests cover each item; `npm run check` passes
 - [ ] D9 the commit is on the current branch. Nobody pushes
 - [ ] D10 `npm run test:ci` also runs step 7: change its last part to `-t "Step [1-7]:"`
+- [ ] D11 The `test.fixme` mark is gone from `e2e/step7-combined.spec.ts`, and the spec passes at both sizes (e2e)
 
 ## Verification
 

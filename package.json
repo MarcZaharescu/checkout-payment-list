@@ -7,8 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "format": "prettier --write src scripts \"*.{js,ts}\"",
-    "format:check": "prettier --check src scripts \"*.{js,ts}\"",
+    "format": "prettier --write src scripts e2e \"*.{js,ts}\"",
+    "format:check": "prettier --check src scripts e2e \"*.{js,ts}\"",
     "typecheck": "tsc -b",
     "preview": "vite preview",
     "test": "npm install && vitest run",
@@ -26,7 +26,8 @@
     "test:ci": "vitest run --exclude src/App.test.* --passWithNoTests",
     "tests:lock": "node scripts/tests-lock.mjs lock",
     "tests:unlock": "node scripts/tests-lock.mjs unlock",
-    "verify": "node .claude/skills/verify/scripts/verify.mjs"
+    "test:e2e": "playwright test",
+    "verify": "playwright test"
   },
   "dependencies": {
     "@sentry/react": "^11.29.0",

@@ -34,6 +34,9 @@ We own every other test. They cover what a payments user would notice and the co
 The pyramid is wide at the bottom on purpose. The logic that can break quietly (formats, page math,
 status mapping) sits in pure functions with fast tests. The components stay thin.
 
+The browser tests are in `e2e/`, one spec for each step. A step that is not built is marked `test.fixme`. Vitest does
+not run them.
+
 ## Principles
 
 - Test behaviour, not implementation. Assert text, roles, and the disabled state. Never assert hook state
@@ -57,7 +60,7 @@ unit test of `formatDate` must not depend on the machine, so it sets `process.en
 | `npm run test:stepN`           | one contract step                            | in each task                  |
 | `npm run test:coverage`        | Vitest with v8 coverage                      | in review                     |
 | `node scripts/check-test-integrity.mjs main` | fails if a test file lost assertions or gained `.only`/`.skip` | in review |
-| `npm run verify`               | the 8 journeys in a real browser             | S8 of each task (ADR 0007) |
+| `npm run test:e2e`             | the built app in Chromium at 375 and 1280 px, with axe and console checks | S8 of each task, and CI (ADR 0007) |
 
 `npm test` runs `npm install` first (starter script). Use `npx vitest run` in loops.
 

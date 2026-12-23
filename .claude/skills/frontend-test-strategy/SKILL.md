@@ -1,6 +1,6 @@
 ---
 name: frontend-test-strategy
-description: Which test layer covers which Definition of Done item in this Vite + React SPA (Vitest unit, RTL + MSW integration, the contract step tests in src/App.test.tsx, Playwright e2e + axe once adopted), how to query, MSW conventions, when a test may be skipped, and the test lock. Use before writing tests for a feature or UI bug (S6), or when deciding whether a change needs a test.
+description: Which test layer covers which Definition of Done item in this Vite + React SPA (Vitest unit, RTL + MSW integration, the contract step tests in src/App.test.tsx, Playwright e2e + axe), how to query, MSW conventions, when a test may be skipped, and the test lock. Use before writing tests for a feature or UI bug (S6), or when deciding whether a change needs a test.
 ---
 
 # frontend-test-strategy
@@ -22,12 +22,12 @@ code. They add the cases that the step tests leave out (for example, Next disabl
 | the API client (status → result, params sent)           | Unit        | Vitest + MSW node  | `src/features/payments/api/*.test.ts`  |
 | what a user sees/does in one component tree, all states | Integration | Vitest + RTL + MSW | `src/features/payments/**/X.test.tsx` |
 | the whole page against the challenge contract           | Contract    | `src/App.test.tsx` | fixed: run `npm run test:stepN`        |
-| a whole journey in a real browser; layout; a11y         | E2E         | Playwright + axe   | `tests/e2e/*.spec.ts` (ADR 0007)       |
+| a whole journey in a real browser; layout; a11y         | E2E         | Playwright + axe   | `e2e/*.spec.ts` (ADR 0007)       |
 
 Every Done item gets at least one test. Loading, empty and error states are Done items. Write the item id
 in the test name (`"D3: shows Payment not found for a 404"`).
 
-Until `docs/adr/0007-e2e-tests.md` is Accepted, the `verify` skill is the only real-browser check.
+The `verify` skill says how to run and write the browser tests.
 
 ## 2. Write them first, see them fail
 

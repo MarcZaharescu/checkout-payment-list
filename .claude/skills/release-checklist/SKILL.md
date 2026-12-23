@@ -53,7 +53,7 @@ Until these are Accepted, steps marked ⛔ cannot run: stop and tell the user.
 
 - [ ] Deploy a preview (ask first). Note its URL and deployment id. The protection scope is "All
       Deployments", and the Shareable Link opens in a private window with no Vercel login.
-- [ ] Run `VERIFY_URL=<preview-url> npm run verify`. Attach the evidence folder.
+- [ ] Run `E2E_BASE_URL=<preview-url> npm run test:e2e`. Attach `.verify/report/`. The URL must open without a Vercel login.
 
 - [ ] On the live URL and in the container: payments appear, `pay_404` and `pay_500` show their messages,
       the CSP does not block MSW, and the console has no errors.

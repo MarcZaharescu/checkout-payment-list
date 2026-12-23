@@ -65,6 +65,7 @@ Gates:
 - [ ] D14 Typecheck, lint and format check pass. In `npm run check`, only step tests of later tasks fail
 - [ ] D15 The code stays uncommitted until the owner reviews it. Nobody pushes
 - [ ] D16 `npm run test:ci` also runs the contract test: add `&& vitest run -t "Step 1:"` to the script
+- [ ] D17 The `test.fixme` mark is gone from `e2e/step1-list.spec.ts`, and the spec passes at both sizes (e2e)
 
 ## Verification
 

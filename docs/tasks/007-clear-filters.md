@@ -38,6 +38,7 @@ A user who has searched can go back to the full list with one click.
 - [ ] D7 tests cover each item; `npm run check` passes
 - [ ] D8 the commit is on the current branch. Nobody pushes
 - [ ] D10 `npm run test:ci` also runs step 3: change its last part to `-t "Step [1-3]:"`
+- [ ] D11 The `test.fixme` mark is gone from `e2e/step3-clear.spec.ts`, and the spec passes at both sizes (e2e)
 
 ## Verification
 

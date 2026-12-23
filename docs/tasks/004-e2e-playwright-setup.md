@@ -1,6 +1,6 @@
 # 004 Playwright e2e test setup
 
-Status: To do
+Status: In progress
 Needs: 001, 002
 ADRs: 0007
 
@@ -35,17 +35,17 @@ so a later feature cannot break an earlier one without a red result.
 
 ## Definition of Done
 
-- [ ] D1 `npm run test:e2e` builds the app, starts it, runs the tests at both sizes, and stops the server
-- [ ] D2 `npm run test:e2e -- smoke` runs one spec
-- [ ] D3 `e2e/smoke.spec.ts` passes: the page opens and shows `I18N.APP_TITLE`
-- [ ] D4 The eight journeys exist and are marked `test.fixme`
-- [ ] D5 An axe violation fails a test, and so does a console error. Prove each one with a temporary change
-- [ ] D6 Each run saves a screenshot for each test. A failed test also saves a trace
-- [ ] D7 `npx vitest run` does not run the files in `e2e/`
-- [ ] D8 Typecheck, lint and format check cover `playwright.config.ts` and `e2e/`
+- [x] D1 `npm run test:e2e` builds the app, starts it, runs the tests at both sizes, and stops the server
+- [x] D2 `npm run test:e2e -- smoke` runs one spec
+- [x] D3 `e2e/smoke.spec.ts` passes: the page opens and shows `I18N.APP_TITLE`
+- [x] D4 The eight journeys exist and are marked `test.fixme`
+- [x] D5 An axe violation fails a test, and so does a console error. Prove each one with a temporary change
+- [x] D6 Each run saves a screenshot for each test. A failed test also saves a trace
+- [x] D7 `npx vitest run` does not run the files in `e2e/`
+- [x] D8 Typecheck, lint and format check cover `playwright.config.ts` and `e2e/`
 - [ ] D9 CI runs the browser tests and keeps the report of a failed run
-- [ ] D10 Tasks 005 to 012 have a "D" item to remove the `test.fixme` mark of their step
-- [ ] D11 The `verify` skill, `docs/testing.md`, `docs/pipeline.md`, ADR 0007 and `AGENTS.md` describe the new setup
+- [x] D10 Tasks 005 to 012 have a "D" item to remove the `test.fixme` mark of their step
+- [x] D11 The `verify` skill, `docs/testing.md`, `docs/pipeline.md`, ADR 0007 and `AGENTS.md` describe the new setup
 - [ ] D12 `npm run test:ci` passes, and CI is green
 
 ## Verification

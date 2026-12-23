@@ -103,11 +103,11 @@ ADR: `docs/adr/0007-e2e-tests.md`.
 
 | Option                         | For                                                        | Against                                    |
 | ------------------------------ | ---------------------------------------------------------- | ------------------------------------------ |
-| Playwright + `@axe-core/playwright` | Real browser, 375 and 1280 px, axe; the `verify` skill uses it | Two dev dependencies and a browser download |
+| Playwright + `@axe-core/playwright` | Real browser, 375 and 1280 px, axe, with its own test runner | Two dev dependencies and a browser download |
 | Cypress                        | Very good interactive runner                               | WebKit is experimental; parallel CI runs need its cloud service |
 | No e2e                         | The step tests and RTL tests cover behaviour               | No real-browser or a11y check              |
 
-Decision: Playwright + axe. It powers `npm run verify` and gives a11y evidence.
+Decision: Playwright + axe. `npm run test:e2e` runs it, here and in CI.
 
 ### 8. Internationalisation: decided
 

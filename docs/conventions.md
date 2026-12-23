@@ -39,7 +39,7 @@ See `.claude/skills/frontend-test-strategy/SKILL.md` and `docs/testing.md`.
 | ----------- | ------------------ | --------------------- | ------------ |
 | Unit        | Vitest             | next to the module    | `*.test.ts`  |
 | Integration | Vitest + RTL + MSW | next to the component | `*.test.tsx` |
-| E2E + a11y  | Playwright + axe   | `tests/e2e/`          | `*.spec.ts`  |
+| E2E + a11y  | Playwright + axe   | `e2e/`                | `*.spec.ts`  |
 
 - Never mock our own modules. Mock the HTTP boundary with MSW.
 - No `.only` and no `.skip` in committed tests.

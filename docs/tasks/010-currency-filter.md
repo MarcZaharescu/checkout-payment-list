@@ -38,6 +38,7 @@ A finance user picks a currency and sees only the payments in that currency.
 - [ ] D7 tests cover each item; `npm run check` passes
 - [ ] D8 the commit is on the current branch. Nobody pushes
 - [ ] D10 `npm run test:ci` also runs step 6: change its last part to `-t "Step [1-6]:"`
+- [ ] D11 The `test.fixme` mark is gone from `e2e/step6-currency.spec.ts`, and the spec passes at both sizes (e2e)
 
 ## Verification
 

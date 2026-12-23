@@ -77,7 +77,7 @@ How to prove it on the real app: commands to run, routes or URLs to open, viewpo
 check a test cannot make (for example a screen-reader pass).
 -->
 
-- Run: `npm run check`, `npm run test:step<N>`, `npm run verify -- --journey=<id>` - viewports 375 px and 1280 px
+- Run: `npm run check`, `npm run test:step<N>`, `npm run test:e2e -- <spec>` - viewports 375 px and 1280 px
 - If a test seems wrong, stop and tell me.
 
 ## Out of scope

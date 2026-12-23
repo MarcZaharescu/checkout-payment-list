@@ -3,7 +3,7 @@
 ## Commands
 
 dev: `npm run dev` (port 3000, MSW on) | test: `npx vitest run` (one file: `npx vitest run path`) | one step: `npm run test:step1` … `test:step8`
-typecheck: `npm run typecheck` | lint: `npm run lint` | build: `npm run build` | browser check: `npm run verify`
+typecheck: `npm run typecheck` | lint: `npm run lint` | build: `npm run build` | browser tests: `npm run test:e2e` (one: `npm run test:e2e -- step1-list`)
 all gates (run before you say you are done): `npm run check`
 lock tests: `npm run tests:lock` | unlock (user only): `npm run tests:unlock`
 task runner: `python3 scripts/run_tasks.py --dry-run` | its tests: `python3 -m unittest scripts/test_run_tasks.py`

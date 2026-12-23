@@ -42,6 +42,7 @@ payments.
 - [ ] D8 tests cover each item; `npm run check` passes
 - [ ] D9 the commit is on the current branch. Nobody pushes
 - [ ] D12 `npm run test:ci` also runs step 2: change its last part to `-t "Step [1-2]:"`
+- [ ] D13 The `test.fixme` mark is gone from `e2e/step2-search.spec.ts`, and the spec passes at both sizes (e2e)
 
 ## Verification
 
