@@ -1,6 +1,6 @@
 # 004 Playwright e2e test setup
 
-Status: In progress
+Status: Done
 Needs: 001, 002
 ADRs: 0007
 
@@ -46,7 +46,7 @@ so a later feature cannot break an earlier one without a red result.
 - [ ] D9 CI runs the browser tests and keeps the report of a failed run
 - [x] D10 Tasks 005 to 012 have a "D" item to remove the `test.fixme` mark of their step
 - [x] D11 The `verify` skill, `docs/testing.md`, `docs/pipeline.md`, ADR 0007 and `AGENTS.md` describe the new setup
-- [ ] D12 `npm run test:ci` passes, and CI is green
+- [x] D12 `npm run test:ci` passes, and CI is green
 
 ## Verification
 
