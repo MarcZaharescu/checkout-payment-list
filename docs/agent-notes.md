@@ -4,6 +4,7 @@ Standing facts for every task session. Correct or delete a line that is wrong. A
 
 - The contract is fixed: `src/App.test.tsx`, `src/constants/i18n.ts`, `src/constants/index.ts`,
   `src/mocks/**`, `public/mockServiceWorker.js`. The PreToolUse hook blocks edits to them.
+  It also blocks a shell command that names one of them and has a `>` anywhere, such as `2>&1`. Read them with the Read tool.
 - The mock returns 404 for a search with no match, not an empty list. See "Mock API facts" in
   `docs/architecture.md`.
 - Always send `pageSize=5`. The mock defaults to 10.

@@ -13,6 +13,7 @@
   needed at all.
 - Keep functions flat: handle the failure and stop, then continue. Put helpers at module level, unless they need the
   state of one call. A name says everything that the function does. A type lives in the file of the thing it describes.
+- A hook file has only hooks. Its plain functions go in their own file, such as `filters-url.ts` for `use-filters.ts`.
 - Files: `kebab-case.ts` for modules. For components and pages, see the `component-implementation` skill.
 - Imports in `src/` and `e2e/`: an alias for a file in another folder, `./` for the same folder or below. ESLint rejects `../`.
   Each folder in `src/` has an alias with its name, such as `@features/` and `@constants/`. `src/types/` is

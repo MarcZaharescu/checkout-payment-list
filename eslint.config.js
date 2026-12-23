@@ -32,12 +32,33 @@ export default tseslint.config(
       "no-restricted-imports": [
         "error",
         {
+          paths: [
+            {
+              name: "@testing-library/react",
+              importNames: ["fireEvent"],
+              message: "Use @testing-library/user-event.",
+            },
+          ],
           patterns: [
             {
               regex: "^\\.\\./",
               message: "Use an alias, such as @features/ (vite.config.ts).",
             },
           ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/**/*.test.{ts,tsx}"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "CallExpression[callee.name='logEvent'] SpreadElement",
+          message:
+            "Name each field. A spread can log a search term or customer data.",
         },
       ],
     },

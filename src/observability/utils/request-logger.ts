@@ -1,23 +1,12 @@
-import {
-  logEvent,
-  type LogEvents,
-  type RequestOutcome,
-} from "@observability/logger";
+import { logEvent, type LogEvents } from "@observability/logger";
 
 /** Creates the log functions for one request. They share its ID and start time. */
 export function createRequestLogger() {
   const requestId = crypto.randomUUID();
   const startedAt = performance.now();
-  const logResponse = (outcome: RequestOutcome) => {
-    const durationMs = Math.round(performance.now() - startedAt);
-    logEvent({
-      name: "payments.response",
-      fields: { requestId, durationMs, ...outcome },
-    });
-  };
+  const getDurationMs = () => Math.round(performance.now() - startedAt);
 
   return {
-    // Names each field, so that an extra one, such as a search term, is never logged.
     logRequest: ({
       hasSearch,
       page,
@@ -28,9 +17,27 @@ export function createRequestLogger() {
         fields: { requestId, hasSearch, page, pageSize },
       }),
     logSuccess: (status: number, rowCount: number) =>
-      logResponse({ resultKind: "ok", status, rowCount }),
+      logEvent({
+        name: "payments.response",
+        fields: {
+          requestId,
+          durationMs: getDurationMs(),
+          resultKind: "ok",
+          status,
+          rowCount,
+        },
+      }),
     logError: (status: number | null, errorName: string) =>
-      logResponse({ resultKind: "error", status, errorName }),
+      logEvent({
+        name: "payments.response",
+        fields: {
+          requestId,
+          durationMs: getDurationMs(),
+          resultKind: "error",
+          status,
+          errorName,
+        },
+      }),
   };
 }
 

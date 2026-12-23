@@ -14,6 +14,8 @@ When the server fails, the user sees a clear message, the failure is reported, a
 - Pattern to copy: the not-found path from task 008
 - Contract: README step 5; `src/App.test.tsx` "Step 5"; `npm run test:step5`; screenshot `docs/wireframes/internal_server_error.png`
 - Evidence: `search=pay_500` returns 500. `search=401` returns 401. `retry: false` in `src/App.tsx`.
+- To decide: after an error, **Search** with the same term sends no request, because the query key is the same.
+  Proposal: call `refetch()` when the submitted term did not change.
 - Decisions already made:
   - 500 → `I18N.INTERNAL_SERVER_ERROR`. 401, other statuses, a network error, or a body that is not JSON → `I18N.SOMETHING_WENT_WRONG`.
   - An `ErrorBoundary` around the feature shows `I18N.SOMETHING_WENT_WRONG` and emits `ui.render_error`.
