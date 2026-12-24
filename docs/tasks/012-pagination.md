@@ -1,6 +1,6 @@
 # 012 Pagination
 
-Status: To do
+Status: In progress
 Needs: 011
 ADRs: 0003, 0004, 0005
 
@@ -24,24 +24,24 @@ A user pages through all payments five at a time and always knows which page the
 
 - Must: page math in `lib/pages.ts` with unit tests
 - Ask first: any new dependency
-- Never: edit contract files; fetch all pages
+- Never: edit contract files, except the new `GO_TO_FIRST_PAGE` in `i18n.ts`, which the owner asked for; fetch all pages
 
 ## Definition of Done
 
-- [ ] D1 Both buttons exist; Previous is disabled on page 1 (RTL + contract)
-- [ ] D2 Next → "Page 2" and different rows; Previous enabled (RTL)
-- [ ] D3 Previous from page 2 → "Page 1" and the first rows again (RTL)
-- [ ] D4 On page 16, 2 rows show and Next is disabled (RTL)
-- [ ] D5 `hasNext` and `hasPrevious` for edge totals 0, 5, 6 (unit)
-- [ ] D6 A filter change resets to page 1 (RTL)
-- [ ] D11 Opening `/?page=2` shows page 2; back after **Next ▶** shows page 1 (RTL)
-- [ ] D12 Opening `/?page=99` shows the last page and corrects the URL (RTL)
-- [ ] D7 keyboard and screen reader work (axe clean, WCAG 2.2 AA); the page change is announced
-- [ ] D8 `npm run test:step1` to `test:step8` pass
-- [ ] D9 tests cover each item; `npm run check` passes
+- [x] D1 Both buttons exist; Previous is disabled on page 1 (RTL + contract)
+- [x] D2 Next → "Page 2" and different rows; Previous enabled (RTL)
+- [x] D3 Previous from page 2 → "Page 1" and the first rows again (RTL)
+- [x] D4 On page 16, 2 rows show and Next is disabled (RTL)
+- [x] D5 `hasNext` and `hasPrevious` for edge totals 0, 5, 6 (unit)
+- [x] D6 A filter change resets to page 1 (RTL)
+- [x] D11 Opening `/?page=2` shows page 2; back after **Next ▶** shows page 1 (RTL)
+- [x] D12 Opening `/?page=99` shows `I18N.NO_PAYMENTS_FOUND` and a button to page 1 (RTL; changed in review, ADR 0004)
+- [x] D7 keyboard and screen reader work (axe clean, WCAG 2.2 AA); the page change is announced
+- [x] D8 `npm run test:step1` to `test:step8` pass
+- [x] D9 tests cover each item; `npm run check` passes
 - [ ] D10 the commit is on the current branch. Nobody pushes
-- [ ] D13 CI runs `npm run check` in place of its four check steps, and the script `test:ci` is removed
-- [ ] D14 The `test.fixme` mark is gone from `e2e/step8-pagination.spec.ts`, and the spec passes at both sizes (e2e)
+- [x] D13 CI runs `npm run check` in place of its four check steps, and the script `test:ci` is removed
+- [x] D14 The `test.fixme` mark is gone from `e2e/step8-pagination.spec.ts`, and the spec passes at both sizes (e2e)
 
 ## Verification
 

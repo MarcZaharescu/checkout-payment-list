@@ -1,4 +1,8 @@
-import { useQuery, type UseQueryResult } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useQuery,
+  type UseQueryResult,
+} from "@tanstack/react-query";
 import type { Filters } from "@features/payments/lib/query";
 import type { PaymentSearchResponse } from "@app-types/payment";
 import { fetchPayments, PaymentsError } from "./payments-client";
@@ -26,7 +30,13 @@ export function usePayments(filters: Filters) {
   const query = useQuery({
     queryKey: ["payments", filters],
     queryFn: () => fetchPayments(filters),
+    // Without this, the table and its buttons disappear while the next rows load.
+    placeholderData: keepPreviousData,
   });
 
-  return { state: toFetchState(query), refetch: query.refetch };
+  return {
+    state: toFetchState(query),
+    isShowingOldRows: query.isPlaceholderData,
+    refetch: query.refetch,
+  };
 }

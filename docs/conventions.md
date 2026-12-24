@@ -59,5 +59,5 @@ See `.claude/skills/frontend-test-strategy/SKILL.md` and `docs/testing.md`.
   subject, for example `feat(payments): show the payment list (005)`.
 - Work on a task branch. Small commits are fine there, and the failing tests still come first. Squash them into
   one commit when the task is done.
-- Each commit on `main` passes `npm run check`, from task 012 on. Before that, only step tests of later tasks fail.
+- Each commit on `main` passes `npm run check`.
 - Each commit says why, not only what.

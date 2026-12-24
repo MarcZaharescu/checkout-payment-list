@@ -49,7 +49,8 @@ Option 2, from the first filter task.
   same values adds none.
 - Invalid values become the default: `page` is a positive integer, `currency` is one of `CURRENCIES`, and
   `search` is trimmed with a maximum of 100 characters.
-- A page past the end shows the last page, and replaces the URL (`replaceState`).
+- A page past the end shows "No payments found." and a button to the first page. We first moved the user to
+  the last page, but that needed an effect, a second request and `replaceState` for a rare case.
 
 **Why the browser's own tools.** Options 2 and 3 both make links, refresh and the back button work. Option 2
 does it with no new dependency. We have one page and three values, so the extra code is small.

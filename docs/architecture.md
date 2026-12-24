@@ -41,10 +41,11 @@ src/
 	features/payments/
 		config.ts                        PAGE_SIZE = 5
 		api/payments-client.ts           fetchPayments(filters) → PaymentSearchResponse, throws PaymentsError
-		api/use-payments.ts              usePayments(filters) → { state, refetch }
+		api/use-payments.ts              usePayments(filters) → { state, isShowingOldRows, refetch }
 		lib/format.ts                    formatAmount, formatDate
 		lib/query.ts                     toQueryParams(filters)
 		lib/filters-url.ts               reads, checks and writes the filters in the URL (ADR 0004)
+		lib/pages.ts                     hasPrevious, hasNext
 		lib/use-filters.ts               useFilters() → submitted filters; follows back and forward
 		lib/use-search-draft.ts          useSearchDraft(submitted) → the text in the search input
 		pages/PaymentsPage.tsx  composition only
@@ -54,6 +55,7 @@ src/
 		components/Pagination/index.tsx
 		components/StatusBadge/index.tsx
 		components/MessageBox/index.tsx
+		components/EmptyBox/index.tsx       no rows; past page 1, a button to the first page
 		components/ErrorMessage/index.tsx   picks the message for an HTTP status
 	observability/
 		logger.ts
@@ -98,8 +100,8 @@ type FetchState =                               // the state that usePayments re
 | `error` with status 500         | message box in place of the table          | `I18N.INTERNAL_SERVER_ERROR`        |
 | `error`, other status           | message box in place of the table          | `I18N.SOMETHING_WENT_WRONG`         |
 
-On a page change, the old rows stay visible until the new page arrives, so the table does not jump. On a
-filter change they do not stay, because they would not match the filter on screen.
+On a page or filter change, the old rows stay visible but faded until the new rows arrive, so the table does
+not jump. `isShowingOldRows` is true during that time, and the region has `aria-busy`.
 
 ## Mock API facts
 

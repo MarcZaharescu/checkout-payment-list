@@ -21,7 +21,7 @@ export interface LogEvents {
     durationMs: number;
   } & RequestOutcome;
   "ui.filter_changed": {
-    action: "search" | "currency" | "clear";
+    action: "search" | "currency" | "clear" | "page";
     page: number;
   };
   "ui.render_error": {

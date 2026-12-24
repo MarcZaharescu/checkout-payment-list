@@ -29,6 +29,7 @@ export const I18N = {
   PREVIOUS_BUTTON: "◀ Previous",
   NEXT_BUTTON: "Next ▶",
   PAGE_LABEL: "Page",
+  GO_TO_FIRST_PAGE: "Go to first page",
   
   // Messages
   NO_PAYMENTS_FOUND: "No payments found.",
