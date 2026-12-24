@@ -29,7 +29,7 @@ function toFetchState(
 export function usePayments(filters: Filters) {
   const query = useQuery({
     queryKey: ["payments", filters],
-    queryFn: () => fetchPayments(filters),
+    queryFn: ({ signal }) => fetchPayments(filters, signal),
     placeholderData: keepPreviousData,
   });
 

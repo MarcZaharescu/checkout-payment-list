@@ -7,7 +7,7 @@ export default defineConfig({
   resolve: viteConfig.resolve,
   test: {
     reporters: ["junit", "verbose"],
-    environment: "jsdom",
+    environment: "./src/test-utils/jsdom-with-node-abort.ts",
     globals: true,
     setupFiles: "src/test-utils/setup.ts",
     exclude: [...configDefaults.exclude, "e2e/**"],

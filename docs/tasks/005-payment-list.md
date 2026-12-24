@@ -36,8 +36,7 @@ dates and statuses. Tests in a real browser prove it on a phone and on a desktop
 
 - Must: strings from `I18N`; styling per ADR 0005; state per ADR 0003; types from `src/types/payment.ts`
 - Ask first: any new dependency; deleting a file
-- Never: edit `src/App.test.tsx`, `src/constants/*.ts` or `src/mocks/**`; edit tests after the lock; pass an
-  `AbortSignal` to `fetch` (it fails in jsdom)
+- Never: edit `src/App.test.tsx`, `src/constants/*.ts` or `src/mocks/**`; edit tests after the lock
 
 ## Definition of Done
 

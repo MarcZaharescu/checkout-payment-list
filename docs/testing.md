@@ -39,6 +39,7 @@ The browser tests are in `e2e/`, one spec for each step. Vitest does not run the
 The page tests are split by topic: `PaymentsPage.<topic>.test.tsx`. Shared helpers are in `src/test-utils/`:
 
 - `setup.ts` loads the jest-dom matchers for each test file.
+- `jsdom-with-node-abort.ts` is the test environment: jsdom, with the abort classes of Node, so that `fetch` accepts an `AbortSignal`.
 - `setupMockServer()` starts MSW, `captureLogsPerTest()` collects the log events, and `createQueryWrapper()` gives an empty cache.
 - `payments-page.tsx` opens the page at a URL and finds its parts, like `e2e/payments-page.ts`.
 

@@ -21,7 +21,7 @@ Each event is one structured object, not a free-text string.
 | Event                    | When                                     | Fields                                                        |
 | ------------------------ | ---------------------------------------- | ------------------------------------------------------------- |
 | `payments.request`       | the client sends `GET /api/payments`     | `requestId`, `hasSearch`, `currency`, `page`, `pageSize`      |
-| `payments.response`      | the request ends, with or without a response | `requestId`, `durationMs`, `resultKind`, `status`, and `rowCount` (`success`) or `errorName` (`error`) |
+| `payments.response`      | the request ends, with or without a response, unless the app cancels it | `requestId`, `durationMs`, `resultKind`, `status`, and `rowCount` (`success`) or `errorName` (`error`) |
 | `ui.filter_changed`      | the user submits a search, picks a currency, clears, or pages | `action`, `page`                         |
 | `ui.render_error`        | the error boundary catches an error      | `errorName`, `message`, `componentStack`                      |
 | `web_vitals`             | LCP, INP, CLS are final                  | `name`, `value`, `rating`                                     |
@@ -30,6 +30,10 @@ Each event in Sentry also carries `release`: `local` in the Docker image, becaus
 
 A request ends as `success`, `notFound` (a 404) or `error`. An `error` is any other 4xx or 5xx, a
 body that is not JSON, or no response (`status: null`).
+
+A request that the app cancels, because the filters changed, has a `payments.request` and no `payments.response`.
+It is not a failure (ADR 0003). But the Sentry SDK gives its span the status `internal_error`, so a widget that counts
+failed spans also counts it.
 
 In Sentry, a `payments.response` with `resultKind: "error"` is an error.
 Each error has a `status` tag, to filter by. With `resultKind: "notFound"`, it goes to Sentry Logs as info: we can

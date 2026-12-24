@@ -45,7 +45,7 @@ src/
 		Container/  Title/  FilterRow/  PaginationRow/
 		Table/  TableHead/  TableHeader/  TableBody/  TableRow/  TableCell/
 	features/payments/
-		api/payments-client.ts           fetchPayments(filters) → PaymentSearchResponse, throws PaymentsError
+		api/payments-client.ts           fetchPayments(filters, signal) → PaymentSearchResponse, throws PaymentsError
 		api/use-payments.ts              usePayments(filters) → { state, isShowingOldRows, refetch }
 		utils/format.ts                  formatAmount, formatDate
 		utils/filters.ts                 Filters, NO_FILTERS, parseCurrency, hasActiveFilters
@@ -69,7 +69,7 @@ src/
 		sentry-sink.ts                   startSentry(): sends the events to Sentry, without personal data
 		utils/request-logger.ts         createRequestLogger() → logRequest, logSuccess, logNotFound, logError
 		ErrorBoundary.tsx
-	test-utils/                      shared test helpers: mock server, log capture, query wrapper, payments page
+	test-utils/                      shared test helpers: environment, mock server, log capture, query wrapper, payments page
 	types/payment.ts
 ```
 
@@ -117,6 +117,7 @@ The mock is the API. The client treats it like a real service.
 **Response 200:** `{ payments: Payment[], total: number, page: number, pageSize: number }`
 
 **Result type.** The client returns the payments or throws a `PaymentsError` with the HTTP status (ADR 0011).
+When the filters change, React Query cancels the old request, and the client throws an `AbortError` that no screen shows.
 A 404 is an error too: the API uses it for a search with no match. Only the log keeps it apart, as `notFound`.
 
 ```ts

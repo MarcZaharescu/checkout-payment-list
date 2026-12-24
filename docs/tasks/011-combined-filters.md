@@ -30,7 +30,7 @@ A user narrows the list by payment ID and currency together, and each row matche
 - [x] D2 Every row matches both (RTL)
 - [x] D3 Currency first, then search, gives the same result (RTL)
 - [x] D4 `pay_205` + EUR shows 2 rows (RTL, as in the screenshot)
-- [x] D5 A slow first response cannot replace a newer one (RTL with a delayed handler; the answer of the older request is ignored, not aborted: ADR 0003)
+- [x] D5 A slow first response cannot replace a newer one (RTL with a delayed handler; the older request is cancelled: ADR 0003)
 - [x] D6 keyboard and screen reader work (axe clean, WCAG 2.2 AA)
 - [x] D7 `npm run test:step1` to `test:step7` pass
 - [x] D8 tests cover each item; `npm run test:ci`, typecheck, lint and format check pass (`npm run check` needs task 012)

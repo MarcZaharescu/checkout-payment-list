@@ -21,7 +21,10 @@ function handleFailure(
   { logError, logNotFound }: RequestLogger,
   errorName: string,
   status: number | null,
+  signal: AbortSignal,
 ): never {
+  // A cancelled request is not a failure, so it is not logged as one.
+  signal.throwIfAborted();
   if (status === 404) logNotFound();
   else logError(status, errorName);
   throw new PaymentsError(status);
@@ -29,6 +32,7 @@ function handleFailure(
 
 export async function fetchPayments(
   filters: Filters,
+  signal: AbortSignal,
 ): Promise<PaymentSearchResponse> {
   const logger = createRequestLogger();
   logger.logRequest({
@@ -37,15 +41,15 @@ export async function fetchPayments(
     page: filters.page,
     pageSize: PAGE_SIZE,
   });
-  const response = await fetch(`${API_URL}?${toQueryParams(filters)}`).catch(
-    (error: Error) => handleFailure(logger, error.name, null),
-  );
+  const response = await fetch(`${API_URL}?${toQueryParams(filters)}`, {
+    signal,
+  }).catch((error: Error) => handleFailure(logger, error.name, null, signal));
   const { ok, status } = response;
-  if (!ok) handleFailure(logger, "HttpError", status);
+  if (!ok) handleFailure(logger, "HttpError", status, signal);
 
   const body: PaymentSearchResponse = await response
     .json()
-    .catch((error: Error) => handleFailure(logger, error.name, status));
+    .catch((error: Error) => handleFailure(logger, error.name, status, signal));
   logger.logSuccess(status, body.payments.length);
   return body;
 }
