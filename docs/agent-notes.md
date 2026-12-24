@@ -13,7 +13,8 @@ Standing facts for every task session. Correct or delete a line that is wrong. A
   once at module load. Its cache lives across tests in one file. Keep that in mind when a step test sees
   stale data.
 - `npm test` runs `npm install` first. Use `npx vitest run` or `npm run check` in loops.
-- Never give `fetch` an `AbortSignal`: in jsdom every request then fails, and so do all step tests.
+- The tests run in `src/test-utils/jsdom-with-node-abort.ts`. With plain `jsdom`, `fetch` rejects the `AbortSignal`,
+  every request fails, and so do all step tests.
 - CI (`.github/workflows/ci.yml`) runs `npm run check`, the build and the browser tests. See the result with `gh run list` and `gh run view <id> --log-failed`.
 - Vitest writes `junit.xml` in the root (ignored by git).
 - Node imports `.ts` files directly (type stripping), so scripts can import `src/constants/i18n.ts`.

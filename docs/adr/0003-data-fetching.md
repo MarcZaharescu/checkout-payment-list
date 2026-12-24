@@ -35,6 +35,8 @@ does not require it.
 Option 1.
 
 - `fetchPayments` sends the request, and `usePayments` gives the page one state to show.
+- React Query gives `fetchPayments` an `AbortSignal`, and `fetch` uses it. When the filters change, the browser
+  stops the old request.
 - The old rows stay visible, but faded, while new rows load (`keepPreviousData`). After a filter change they
   do not match the filter for a moment, and the fade shows that they are old. We first removed them after a
   filter change, but that needed our own comparison of each filter, which a new filter could break.
@@ -54,9 +56,10 @@ each browser, so it adds nothing to download.
 Positive:
 
 - One `QueryCache` `onError` callback can report each failed request.
+- The app does not download answers that nobody will see. The API can still finish the work for a stopped request.
 
 Negative:
 
 - React Query is larger than one endpoint strictly needs.
-- The browser finishes an old request, although the app ignores its answer. In jsdom, Node's `fetch` rejects
-  jsdom's `AbortSignal`, and the contract tests run there, so the client does not give `fetch` the signal.
+- Node's `fetch` rejects jsdom's `AbortSignal`, so the tests need their own environment:
+  `src/test-utils/jsdom-with-node-abort.ts` is jsdom with the abort classes of Node.

@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { http, HttpResponse } from "msw";
+import { delay, http, HttpResponse } from "msw";
 import { expect, test } from "vitest";
 import { API_URL } from "@constants";
 import { server } from "@mocks/node";
@@ -41,6 +41,25 @@ test("loads the new page when the page changes", async () => {
   await waitFor(() =>
     expect(result.current.state).toMatchObject({ kind: "success", page: 2 }),
   );
+});
+
+test("cancels the request of the old page when the page changes", async () => {
+  const signals: AbortSignal[] = [];
+  server.use(
+    http.get(`*${API_URL}`, async ({ request }) => {
+      signals.push(request.signal);
+      if (signals.length === 1) await delay(300);
+    }),
+  );
+  const { result, rerender } = renderUsePayments(1);
+  await waitFor(() => expect(signals).toHaveLength(1));
+
+  rerender(2);
+
+  await waitFor(() =>
+    expect(result.current.state).toMatchObject({ kind: "success", page: 2 }),
+  );
+  expect(signals.map(({ aborted }) => aborted)).toEqual([true, false]);
 });
 
 test("gives the HTTP status of a failed request", async () => {
