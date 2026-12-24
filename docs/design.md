@@ -46,8 +46,8 @@ shows all controls.
 | Currency | three-letter code                       | `USD`                   |
 | Missing customer or currency | `I18N.EMPTY_CUSTOMER`, `I18N.EMPTY_CURRENCY` | `—` |
 
-No screenshot has an amount of 1,000 or more, so the thousands separator is not shown. Proposal: none,
-so `1234.50`, which matches the two-decimal style. Ask the owner.
+Amounts have no thousands separator: `1234.50` (DC1 in `docs/prd.md`). No screenshot has an amount of 1,000 or
+more.
 
 ## Status badge
 
@@ -56,8 +56,9 @@ so `1234.50`, which matches the two-decimal style. Ask the owner.
 | `completed` | light green  | dark green  |
 | `pending`   | light amber  | brown       |
 | `failed`    | light red    | red         |
-| `refunded`  | not shown in the screenshots. The starter's `StatusBadge` makes it red, like `failed`. Proposal: a neutral grey, because a refund is not a failure. |
+| `refunded`, and any unknown status | light grey | dark grey |
 
+No screenshot shows `refunded`. It is grey because a refund is not a failure (DC2 in `docs/prd.md`).
 The badge always shows its text, so colour is not the only signal.
 
 ## Messages
@@ -91,7 +92,7 @@ Values to keep from the starter parts, for the Tailwind classes:
 | **Clear Filters** | `#6b7280`, hover `#4b5563`, white text                                                      |
 | Default button   | starter `#7f8ca8` has a contrast of 3.4:1 with white text, so we use slate-500 `#64748b`, hover slate-600 |
 | Table            | header `#f3f4f6`, border `#e5e7eb`, row hover `#f1f5f9`, cells 1rem padding, 0.875rem text   |
-| Badge            | completed `#d1fae5` and `#15803d`; pending `#fef3c7` and `#92400e`; other `#fee2e2` and `#b91c1c` |
+| Badge            | completed `#d1fae5` and `#15803d`; pending `#fef3c7` and `#92400e`; failed `#fee2e2` and `#b91c1c`; refunded and unknown: Tailwind gray-200 and gray-700 |
 | Error box        | `#fee2e2` and `#b91c1c`, padding 1rem, radius 0.375rem                                       |
 | Empty box        | `#f9fafb` and `#4b5563`, centred, padding 1rem                                               |
 | Pagination       | row padding 0.75rem 1rem, top border `#e5e7eb`; button border `#d1d5db`, disabled opacity 0.5 |

@@ -28,8 +28,8 @@ names the layer that proves it. "Contract" means `src/App.test.tsx`.
 | S21 | screen reader    | open the page                                   | input named "Search payments", select named "Filter by currency", error read as an alert, page change announced | manual |
 | S22 | 375 px phone     | open the page                                   | filter row stacks; table scrolls inside its card                 | verify              |
 
-## Questions for the owner
+## Decisions
 
-1. S16: should "no match" show "Payment not found." (what the mock sends) or "No payments found."? The
-   plan follows the mock. A real API would more likely return 200 with an empty list.
-2. S3: does Enter submit? The plan says yes, with a `<form role="search">`.
+- S16: a search with no match shows "Payment not found.", because the API returns 404. "No payments found." is
+  only for a page past the end. For a real API, see the contract item in `docs/production-strategy.md`.
+- S3: Enter submits the search. The filters are in a `<form role="search">`.

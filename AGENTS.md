@@ -26,12 +26,13 @@ lock tests: `npm run tests:lock` | unlock (user only): `npm run tests:unlock`
 
 | Read                  | When                                                         |
 | --------------------- | ------------------------------------------------------------ |
-| docs/prd.md           | what the product does; the feature list; open questions      |
+| docs/prd.md           | what the product does; the feature list; design choices      |
+| docs/challenge.md     | the original brief: the 8 steps and the API description      |
 | docs/architecture.md  | layers, module layout, API contract, mock API facts          |
 | docs/flow.md          | how a user action becomes a request and a screen             |
-| docs/tech-stack.md    | you pick a library; the open choices                         |
+| docs/tech-stack.md    | you pick a library; the choices and why                      |
 | docs/adr/             | a decision with alternatives, and its status                 |
-| docs/production-strategy.md | what must be done before real production, per host     |
+| docs/production-strategy.md | checklists: before production, rollout, go to market   |
 | docs/design.md        | anything visual: layout, formats, badge colours, messages    |
 | docs/ux-scenarios.md  | the scenarios to test, S1 to S22                             |
 | docs/testing.md       | why the tests have their shape; gaps in the contract tests   |
