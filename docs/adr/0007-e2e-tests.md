@@ -36,7 +36,10 @@ the app in a real browser and use it as a person does. The starter has no tool f
 ## Decision
 
 Option 1, with the Playwright test runner. `npm run test:e2e` tests the built app in Chromium at 375 px and 1280 px, and
-saves screenshots. Each test also fails on an axe violation or a console error. CI runs the same tests on each push.
+saves screenshots. Each test also fails on an axe violation or a console error. CI runs the same tests on each push, against the Docker image (ADR 0009).
+
+`e2e/` is its own npm package, with its own lock file. The app does not install Playwright, and the browser tests in
+Docker do not install React.
 
 **Why Playwright.** Two things make the difference:
 
@@ -58,5 +61,6 @@ saves screenshots. Each test also fails on an axe violation or a console error. 
 - Positive: evidence from a real browser for each step.
 - Positive: the back button and shared links (ADR 0004) can be tested as a user uses them.
 - Negative: two dev dependencies and a browser download of some hundred MB.
+- Negative: two installs. After `npm ci`, run `npm ci --prefix e2e` for the browser tests. TypeScript is in both packages.
 - Negative: only Chromium runs now. Firefox and WebKit are a small change, for the production checklist.
 - Browser tests are slower than unit tests, so logic stays in unit tests (`docs/testing.md`).

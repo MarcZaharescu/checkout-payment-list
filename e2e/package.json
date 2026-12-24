@@ -1,0 +1,15 @@
+{
+  "name": "payment-list-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pretest": "tsc",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^20.11.24",
+    "typescript": "~5.7.2"
+  }
+}

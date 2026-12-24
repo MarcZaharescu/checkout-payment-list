@@ -16,7 +16,7 @@ pstack is the process layer. This repo adds a thin frontend layer: six project s
 | S8    | Verify on the real app    | skill `verify` (axe WCAG 2.2 AA, screenshots at 375 and 1280 px)                          |
 | S9    | Independent review        | pstack `thermos`; `frontend-security`; `web-design-guidelines`                            |
 | S10   | Open the PR               | not in a task session. The owner pushes.                                                  |
-| S11   | CI to green               | `.github/workflows/ci.yml` runs on each push: `npm run check`, build, and the browser tests in a second job         |
+| S11   | CI to green               | `.github/workflows/ci.yml` runs on each push: `npm run check`, build, and in a second job the browser tests against the Docker image         |
 | S12   | Ship                      | skill `release-checklist` (user-invoked)                                                  |
 | S13   | Observe and learn         | `release-checklist` monitoring; pstack `reflect`, `correct`                               |
 
@@ -25,7 +25,8 @@ Small task rule: if you can describe the diff in one sentence, skip S1 and S5.
 ## Before the first task
 
 1. Accept the ADRs in `docs/adr/` that the tasks name. A task whose ADR is `Proposed` cannot start.
-2. Playwright is installed (ADR 0007). On a new machine, run `npx playwright install chromium`.
+2. Playwright is installed (ADR 0007). On a new machine, run `npm ci --prefix e2e`, then
+   `npx playwright install chromium` in `e2e/`.
 3. Run `npx vitest run` and `npm run check` to see the baseline (`docs/testing.md`).
 
 ## Deterministic gates

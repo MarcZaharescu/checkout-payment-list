@@ -31,7 +31,7 @@ The app is static files in `dist/`. MSW runs in the browser, so a static host ca
 | -------------------- | --------------------------------------------------------- | ------------------------------------------------ |
 | Vercel               | Preview URL for each push, zero config for Vite           | Vendor lock for headers config (`vercel.json`)   |
 | Netlify              | Same as Vercel; `_headers` file for security headers       | —                                                |
-| Docker + nginx       | Shows packaging: multi-stage build, one image, any cloud, headers in `nginx.conf` | More to explain and keep; no preview URLs |
+| Docker + nginx       | Shows packaging: multi-stage build, one image, any cloud, headers from `vercel.json` | More to explain and keep; no preview URLs |
 | GitHub Pages         | Free, in the same repo                                    | No custom headers, so no CSP; SPA needs a 404 trick |
 
 Decision: Docker + nginx as the package, and a private Vercel deployment for the live demo, both with
@@ -107,7 +107,7 @@ ADR: `docs/adr/0007-e2e-tests.md`.
 | Cypress                        | Very good interactive runner                               | WebKit is experimental; parallel CI runs need its cloud service |
 | No e2e                         | The step tests and RTL tests cover behaviour               | No real-browser or a11y check              |
 
-Decision: Playwright + axe. `npm run test:e2e` runs it, here and in CI.
+Decision: Playwright + axe. `npm run test:e2e` runs it here, and CI runs it in Docker.
 
 ### 8. Internationalisation: decided
 

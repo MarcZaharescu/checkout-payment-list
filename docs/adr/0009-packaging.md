@@ -47,7 +47,8 @@ Positive:
 
 Negative:
 
-- The security headers are in two files, `nginx.conf` and `vercel.json` (ADR 0001). They must stay the same.
+- The headers are written only in `vercel.json` (ADR 0001). The image build makes the nginx rules from it with
+  `scripts/nginx-headers.mjs`, so a `source` there must also be a valid regular expression for nginx.
 - We must update the nginx image when it gets security fixes.
 - The mock API needs HTTPS or `localhost` (ADR 0012). The container does not work through a network IP
   address over HTTP.

@@ -1,0 +1,11 @@
+**/.env*
+**/node_modules
+**/.DS_Store
+.git
+.claude
+.verify
+coverage
+dist
+docs
+junit.xml
+*.tsbuildinfo
