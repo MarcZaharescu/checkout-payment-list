@@ -23,3 +23,4 @@ Standing facts for every task session. Correct or delete a line that is wrong. A
 - The browser tests in `e2e/` test the production build on port 4300. Import `test` from `e2e/fixtures.ts`: it adds the
   axe and console checks. Remove the `test.fixme` mark of a step when you build it.
 - `.verify/` is a hidden folder, so the artifact upload in CI needs `include-hidden-files: true`.
+- The axe check runs only at the end of each browser test. End a test in the state that you want it to check.

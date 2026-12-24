@@ -11,6 +11,7 @@
 - Pure logic goes in `src/features/payments/lib/` and gets unit tests. Components stay thin.
 - Effects live in a named hook (`usePayments`), never inline in a component. First ask if the effect is
   needed at all.
+- A hook has one job. Return a raw setter only if a change needs nothing else, such as a URL update.
 - Keep functions flat: handle the failure and stop, then continue. Put helpers at module level, unless they need the
   state of one call. A name says everything that the function does. A type lives in the file of the thing it describes.
 - A hook file has only hooks. Its plain functions go in their own file, such as `filters-url.ts` for `use-filters.ts`.

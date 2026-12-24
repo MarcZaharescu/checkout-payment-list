@@ -44,6 +44,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps --only-shell chromium
+        timeout-minutes: 3
       - run: npm run test:e2e
       - name: Keep the report of a failed run
         if: failure()

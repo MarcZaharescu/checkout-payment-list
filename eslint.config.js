@@ -60,6 +60,15 @@ export default tseslint.config(
           message:
             "Name each field. A spread can log a search term or customer data.",
         },
+        {
+          selector:
+            ":matches(FunctionDeclaration, VariableDeclarator)[id.name=/^[A-Z]/] CallExpression[callee.name=/^use(Layout)?Effect$/]",
+          message: "Put the effect in a named hook (docs/conventions.md).",
+        },
+        {
+          selector: "JSXText[value=/\\p{L}/u]",
+          message: "Take the text from I18N.",
+        },
       ],
     },
   },
