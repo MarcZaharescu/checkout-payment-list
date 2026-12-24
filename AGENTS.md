@@ -6,7 +6,6 @@ dev: `npm run dev` (port 3000, MSW on) | test: `npx vitest run` (one file: `npx 
 typecheck: `npm run typecheck` | lint: `npm run lint` | build: `npm run build` | browser tests: `npm run test:e2e` (one: `npm run test:e2e -- step1-list`)
 all gates (run before you say you are done): `npm run check`
 lock tests: `npm run tests:lock` | unlock (user only): `npm run tests:unlock`
-task runner: `python3 scripts/run_tasks.py --dry-run` | its tests: `python3 -m unittest scripts/test_run_tasks.py`
 
 `npm test` runs `npm install` first. Use `npx vitest run` in loops.
 
@@ -21,7 +20,7 @@ task runner: `python3 scripts/run_tasks.py --dry-run` | its tests: `python3 -m u
    (push, PR, deploy, messages).
 6. When `.claude/tests.lock` exists, test files are frozen. If a test seems wrong, stop and tell the user.
 7. Do not choose a technology that an ADR in `docs/adr/` leaves `Proposed`. Only the owner accepts an ADR.
-8. Never edit generated folders: `node_modules/`, `dist/`, `coverage/`, `.verify/`, `.task-runner/`.
+8. Never edit generated folders: `node_modules/`, `dist/`, `coverage/`, `.verify/`.
 
 ## Read when relevant (plain paths, not @ imports)
 
@@ -46,6 +45,6 @@ task runner: `python3 scripts/run_tasks.py --dry-run` | its tests: `python3 -m u
 ## Workflows
 
 pstack routes tasks (see docs/pipeline.md). Implement one task: `/poteto-mode implement docs/tasks/NNN-name.md`.
-All open tasks: `/flow-task`. New task: `/create-task <idea>`.
-Project skills in `.claude/skills/`: create-task, flow-task, component-implementation, frontend-test-strategy,
+New task: `/create-task <idea>`.
+Project skills in `.claude/skills/`: create-task, component-implementation, frontend-test-strategy,
 frontend-security, verify, release-checklist.

@@ -9,7 +9,7 @@ Task prompt for one feature or fix (pipeline stage S2). An agent implements from
 everything it needs and is not allowed to guess goes here. The HTML comments explain each section;
 delete them in the finished task.
 Title: NNN = next free number in docs/tasks/, name in the user's words.
-Status and Needs: read by scripts/run_tasks.py (/flow-task). Status is To do, In progress, Owner check or Done.
+Status is To do, In progress or Done.
 ADRs: the docs/adr/ records this task depends on. Each must be Accepted before the task runs.
 -->
 

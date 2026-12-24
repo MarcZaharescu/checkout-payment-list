@@ -1,6 +1,6 @@
 # 008 Payment not found
 
-Status: In progress
+Status: Done
 Needs: 007
 ADRs: 0003, 0005, 0011
 

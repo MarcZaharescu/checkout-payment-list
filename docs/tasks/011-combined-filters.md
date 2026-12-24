@@ -1,6 +1,6 @@
 # 011 Combined search and currency
 
-Status: In progress
+Status: Done
 Needs: 010
 ADRs: 0003, 0005
 
