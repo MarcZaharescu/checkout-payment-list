@@ -47,7 +47,7 @@ customer data.
 - [x] D5 No sent event has a customer name, address or description (unit, fake transport)
 - [x] D6 Each event has the release, and session replay is off (unit)
 - [x] D7 The CSP allows only the project's Sentry address in addition to `'self'`, and the console has no CSP error (browser)
-- [ ] D8 A test error from the preview deployment appears in Sentry with the correct release (manual)
+- [x] D8 A test error from the preview deployment appears in Sentry with the correct release (manual)
 - [x] D9 The report gives the bundle size before and after
 - [x] D10 `docs/observability.md` and the `release-checklist` skill agree with the result
 - [x] D11 Typecheck, lint, format check and `npm run test:ci` pass, and CI is green

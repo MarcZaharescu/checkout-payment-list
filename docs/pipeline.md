@@ -9,7 +9,7 @@ pstack is the process layer. This repo adds a thin frontend layer: six project s
 | S1    | Clarify (only if unclear) | `/create-task` interviews you (grilling skill), and the decisions go into the task file   |
 | S2    | Task prompt               | `/create-task` fills `.claude/skills/create-task/template.md` → `docs/tasks/NNN-name.md`  |
 | S3    | Route                     | `/poteto-mode implement docs/tasks/NNN-name.md` → pstack Feature playbook                 |
-| S4    | Understand                | pstack `how`, `why`; read the contract (README step, step test, screenshot, mock)         |
+| S4    | Understand                | pstack `how`, `why`; read the contract (`docs/challenge.md` step, step test, screenshot, mock)         |
 | S5    | Design                    | pstack `architect`; skill `component-implementation`; types first in `src/types/payment.ts` |
 | S6    | Tests first               | skill `frontend-test-strategy`; commit the failing tests; `npm run tests:lock`            |
 | S7    | Implement                 | hooks format, lint and typecheck; tests locked; contract files always locked              |

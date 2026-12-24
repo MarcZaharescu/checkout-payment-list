@@ -34,15 +34,15 @@ result next to each commit.
 
 ## Definition of Done
 
-- [ ] D1 A push to the `github` remote starts the workflow
-- [ ] D2 The workflow runs typecheck, lint, format check, `test:ci` and the build, and passes
-- [ ] D3 `test:ci` runs all our own tests, and it fails if one of them fails. It passes while there are no tests yet
-- [ ] D4 A test branch with a deliberate type error gets a red result
-- [ ] D5 The same change does not go live on Vercel (Deployment Checks)
-- [ ] D6 A second push stops the first run of the same branch
-- [ ] D7 Tasks 005 to 012 have a "D" item to add their step to `test:ci`, and task 012 has one to change to `npm run check`
-- [ ] D8 `docs/pipeline.md` (S11) and `docs/agent-notes.md` describe the workflow
-- [ ] D9 Typecheck, lint, format check and `test:ci` pass on this machine
+- [x] D1 A push to the `github` remote starts the workflow
+- [x] D2 The workflow runs typecheck, lint, format check, `test:ci` and the build, and passes
+- [x] D3 `test:ci` runs all our own tests, and it fails if one of them fails. It passes while there are no tests yet
+- [x] D4 A test branch with a deliberate type error gets a red result
+- [x] D5 The same change does not go live on Vercel (Deployment Checks)
+- [x] D6 A second push stops the first run of the same branch
+- [x] D7 Tasks 005 to 012 have a "D" item to add their step to `test:ci`, and task 012 has one to change to `npm run check`
+- [x] D8 `docs/pipeline.md` (S11) and `docs/agent-notes.md` describe the workflow
+- [x] D9 Typecheck, lint, format check and `test:ci` pass on this machine
 
 ## Verification
 

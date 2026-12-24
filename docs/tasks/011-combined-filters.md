@@ -12,7 +12,7 @@ A user narrows the list by payment ID and currency together, and each row matche
 
 - Where: `lib/query.ts`, `use-filters.ts`; probably no new component
 - Pattern to copy: the `toQueryParams` tests from task 006
-- Contract: README step 7; `src/App.test.tsx` "Step 7"; `npm run test:step7`; screenshot `docs/wireframes/filter_by_payment_id_and_currency.png`
+- Contract: `docs/challenge.md` step 7; `src/App.test.tsx` "Step 7"; `npm run test:step7`; screenshot `docs/wireframes/filter_by_payment_id_and_currency.png`
 - Evidence: the test types `pay_134`, clicks **Search**, then picks USD. The mock then returns `pay_134_1` only. `pay_205` with EUR returns `pay_205_2` and `pay_205_13`.
 - Decisions already made:
   - Both params go in one request. The order of filter actions does not matter.
@@ -34,7 +34,7 @@ A user narrows the list by payment ID and currency together, and each row matche
 - [x] D6 keyboard and screen reader work (axe clean, WCAG 2.2 AA)
 - [x] D7 `npm run test:step1` to `test:step7` pass
 - [x] D8 tests cover each item; `npm run test:ci`, typecheck, lint and format check pass (`npm run check` needs task 012)
-- [ ] D9 the commit is on the current branch. Nobody pushes
+- [x] D9 the commit is on the current branch. Nobody pushes
 - [x] D10 `npm run test:ci` also runs step 7: change its last part to `-t "Step [1-7]:"`
 - [x] D11 The `test.fixme` mark is gone from `e2e/step7-combined.spec.ts`, and the spec passes at both sizes (e2e)
 

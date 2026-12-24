@@ -43,7 +43,7 @@ so a later feature cannot break an earlier one without a red result.
 - [x] D6 Each run saves a screenshot for each test. A failed test also saves a trace
 - [x] D7 `npx vitest run` does not run the files in `e2e/`
 - [x] D8 Typecheck, lint and format check cover `playwright.config.ts` and `e2e/`
-- [ ] D9 CI runs the browser tests and keeps the report of a failed run
+- [x] D9 CI runs the browser tests and keeps the report of a failed run
 - [x] D10 Tasks 005 to 012 have a "D" item to remove the `test.fixme` mark of their step
 - [x] D11 The `verify` skill, `docs/testing.md`, `docs/pipeline.md`, ADR 0007 and `AGENTS.md` describe the new setup
 - [x] D12 `npm run test:ci` passes, and CI is green

@@ -12,7 +12,7 @@ When the server fails, the user sees a clear message, the failure is reported, a
 
 - Where: `payments-client.ts`, `MessageBox/index.tsx`, new `src/observability/ErrorBoundary.tsx`, `src/App.tsx` or `PaymentsPage.tsx`
 - Pattern to copy: the not-found path from task 008
-- Contract: README step 5; `src/App.test.tsx` "Step 5"; `npm run test:step5`; screenshot `docs/wireframes/internal_server_error.png`
+- Contract: `docs/challenge.md` step 5; `src/App.test.tsx` "Step 5"; `npm run test:step5`; screenshot `docs/wireframes/internal_server_error.png`
 - Evidence: `search=pay_500` returns 500. `search=401` returns 401. `retry: false` in `src/App.tsx`.
 - Decisions already made:
   - A 404 is an error for the page: `usePayments` has only `loading`, `success` and `error`. The log keeps it apart as
@@ -37,10 +37,10 @@ When the server fails, the user sees a clear message, the failure is reported, a
 - [x] D4 A 200 with a body that is not JSON → `error` (unit)
 - [x] D5 A component that throws inside the boundary shows "Something went wrong!" and emits `ui.render_error` (RTL)
 - [x] D6 A 500 emits `payments.response` with `status: 500`, `resultKind: "error"` (unit, memory sink)
-- [ ] D7 keyboard and screen reader work (axe clean, WCAG 2.2 AA)
+- [x] D7 keyboard and screen reader work (axe clean, WCAG 2.2 AA)
 - [x] D8 `npm run test:step1` to `test:step5` pass
-- [ ] D9 tests cover each item; `npm run check` passes
-- [ ] D10 the commit is on the current branch. Nobody pushes
+- [x] D9 tests cover each item; `npm run check` passes
+- [x] D10 the commit is on the current branch. Nobody pushes
 - [x] D11 `npm run test:ci` also runs step 5: change its last part to `-t "Step [1-5]:"`
 - [x] D12 The `test.fixme` mark is gone from `e2e/step5-server-error.spec.ts`, and the spec passes at both sizes (e2e)
 
@@ -51,7 +51,7 @@ When the server fails, the user sees a clear message, the failure is reported, a
 
 ## Out of scope
 
-- A retry button (ask the owner if wanted)
+- A retry button. A second click on **Search** sends the request again (DC8 in `docs/prd.md`)
 - A vendor sink for the logger
 
 ## Report

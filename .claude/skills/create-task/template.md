@@ -35,7 +35,7 @@ What an implementer would otherwise have to discover or guess.
 
 - Where: <files or folders>
 - Pattern to copy: <file>
-- Contract: README step <N>; `src/App.test.tsx` "Step <N>"; `npm run test:step<N>`; screenshot `docs/wireframes/<name>.png`
+- Contract: `docs/challenge.md` step <N>; `src/App.test.tsx` "Step <N>"; `npm run test:step<N>`; screenshot `docs/wireframes/<name>.png`
 - Evidence: <error, screenshot, logs, link>
 - Decisions already made:
   - <decision> (<why>)

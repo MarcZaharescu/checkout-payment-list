@@ -11,11 +11,11 @@ The starter fixes most of the stack. Each other choice has an ADR in `docs/adr/`
 | Language      | TypeScript ~5.7.2, `strict`, `noUnusedLocals`               | `npm run typecheck` (`tsc -b`)                      |
 | Bundler       | Vite ^6.3.4, `@vitejs/plugin-react`                         | dev server on port 3000                             |
 | Tests         | Vitest ^3.1.3, jsdom, Testing Library 16, jest-dom          | `jest` ^29 is installed but no script uses it       |
-| Mock API      | MSW ^2.8.2, worker in `public/mockServiceWorker.js`         | browser in dev, node in tests                       |
+| Mock API      | MSW ^2.8.2, worker in `public/mockServiceWorker.js`         | browser in dev and in the demo, node in tests                       |
 | Dates         | date-fns ^4.1.0                                             | the tests format dates with `format()`              |
 | Lint          | ESLint ^9.21 with typescript-eslint, react-hooks, jsx-a11y  | `npm run lint`                                      |
 | Node          | `.nvmrc` says 24                                            |                                                     |
-| Installed, use open | `@tanstack/react-query` ^5, Tailwind CSS ^3.4 | see the choices below    |
+| Data and styling | `@tanstack/react-query` ^5, Tailwind CSS ^3.4        | we use both: choices 3 and 5 below                  |
 
 We keep Vite (ADR 0015). Next.js adds server rendering, routing and API routes, and one client-side page needs none of
 them.

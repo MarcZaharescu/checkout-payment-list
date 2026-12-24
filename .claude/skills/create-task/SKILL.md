@@ -19,7 +19,7 @@ Facts are yours to find; only decisions go to the user. Before the first questio
   touches. Read the two most recent `docs/tasks/NNN-*.md` for the expected level of detail.
 - Read `docs/agent-notes.md` (standing facts), and search `docs/tasks/notes/` for the parts the idea
   touches. Put a note that only this task needs in its Context, as "From task NNN: ...".
-- Read the challenge contract for the idea: the README step, its `describe("App - Step N")` block in
+- Read the challenge contract for the idea: the step in `docs/challenge.md`, its `describe("App - Step N")` block in
   `src/App.test.tsx`, the strings in `src/constants/i18n.ts`, the screenshot in `docs/wireframes/*.png`, and the
   mock behaviour in `src/mocks/handlers.ts` ("Mock API facts" in docs/architecture.md).
 - Use the module layout in `docs/architecture.md` to find the code. In Where, name the files that the task
