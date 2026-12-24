@@ -39,6 +39,8 @@ Option 1.
 - The deployments are private: Vercel Authentication with the "All Deployments" scope. Reviewers get one
   Shareable Link.
 - We host the app first (task 001), so that each feature gets a preview.
+- Since 2026-12-24, Vercel builds and runs the Docker image of ADR 0009, in place of the static files. The live
+  app then runs on the same nginx settings that CI tests. Vercel builds the image again, so it is not the same file.
 
 **Why Vercel.** It is the only option here that gives a private link for free, with nothing to operate.
 
@@ -58,4 +60,9 @@ Negative:
 
 - A push to `main` changes the live demo. Do not push to `main` just before a review.
 - Anyone who gets the Shareable Link can open the page. Revoke it when the review ends.
-- The headers are in `vercel.json`, which only Vercel reads. A move to another host means new settings.
+- Vercel can run containers, but this is a beta (December 2026). To go back to static files, set `framework` to
+  `vite` in `vercel.json`.
+- The container stops when nobody visits, so the first visit after a pause can be slower.
+- Vercel sends visitors to port 80 unless the project setting `PORT` is `8080`, for production and for previews.
+- Vercel passes no settings to a Docker build. The Sentry address is in the `Dockerfile`, and the release in Sentry
+  is `local`.

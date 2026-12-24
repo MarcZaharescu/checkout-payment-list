@@ -34,7 +34,7 @@ The app is static files in `dist/`. MSW runs in the browser, so a static host ca
 | Docker + nginx       | Shows packaging: multi-stage build, one image, any cloud, headers from `vercel.json` | More to explain and keep; no preview URLs |
 | GitHub Pages         | Free, in the same repo                                    | No custom headers, so no CSP; SPA needs a 404 trick |
 
-Decision: Docker + nginx as the package, and a private Vercel deployment for the live demo, both with
+Decision: Docker + nginx as the package, and a private Vercel deployment that runs it for the live demo, with
 MSW behind a build flag. For real production, see `docs/production-strategy.md`.
 
 ### 2. Observability: decided

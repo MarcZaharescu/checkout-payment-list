@@ -2,7 +2,11 @@
 # docker compose up --build --exit-code-from e2e
 services:
   app:
-    build: .
+    build:
+      context: .
+      args:
+        # Empty, so that a test run never sends anything to Sentry.
+        VITE_SENTRY_DSN: ""
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
       interval: 1s
