@@ -43,7 +43,7 @@ built files. We use the nginx image that does not run as root.
 Positive:
 
 - The app does not depend on one hosting company.
-- If the live link fails, the same app runs from the image.
+- Vercel runs this image for the live link (ADR 0001). If the link fails, the image also runs on a laptop.
 
 Negative:
 

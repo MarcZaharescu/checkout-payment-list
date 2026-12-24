@@ -18,7 +18,7 @@ repo needs the user's explicit confirmation at that moment.
       (`VITE_USE_MOCKS=true`, private deployment), or points at a real API. A build that does neither shows
       only errors.
 
-- [ ] The hosted build has `VITE_SENTRY_DSN`, and `connect-src` in `vercel.json` has the host of that DSN.
+- [ ] The `Dockerfile` has `VITE_SENTRY_DSN`, and `connect-src` in `vercel.json` has the host of that DSN.
 
 ## 1b. First release only
 
@@ -32,7 +32,7 @@ repo needs the user's explicit confirmation at that moment.
 
 ## 2. Package
 
-- [ ] Static host: `dist/` is the artefact.
+- [ ] Vercel builds the `Dockerfile` (`framework` is `container` in `vercel.json`), and its project setting `PORT` is `8080`.
 - [ ] Container: run the two commands, then open `http://localhost:8080`. The page shows 5 payments, and
       `curl -I http://localhost:8080` shows the headers of `vercel.json`.
 
@@ -58,12 +58,12 @@ repo needs the user's explicit confirmation at that moment.
 
 ## 5. Monitor (S13), 30 min after publish
 
-- [ ] No new errors in Sentry for this release (the git SHA).
+- [ ] No new errors in Sentry since the publish. The release is always `local`, so filter by time.
 - [ ] Web Vitals at p75: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 (Sentry measures them).
 
 ## 6. Rollback
 
-1. Promote the previous deployment (static host) or run the previous image tag (container).
+1. Promote the previous deployment in Vercel.
 2. Open a bug-fix task with `/create-task` and the evidence.
 
 ## 7. Learn

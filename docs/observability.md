@@ -26,7 +26,7 @@ Each event is one structured object, not a free-text string.
 | `ui.render_error`        | the error boundary catches an error      | `errorName`, `message`, `componentStack`                      |
 | `web_vitals`             | LCP, INP, CLS are final                  | `name`, `value`, `rating`                                     |
 
-Each event in Sentry also carries `release`: the git SHA of the Vercel build, or `local` for other builds.
+Each event in Sentry also carries `release`: `local` in the Docker image, because Vercel does not pass the git SHA to a Docker build (ADR 0001).
 
 A request ends as `success`, `notFound` (a 404) or `error`. An `error` is any other 4xx or 5xx, a
 body that is not JSON, or no response (`status: null`).
