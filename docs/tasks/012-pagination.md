@@ -1,6 +1,6 @@
 # 012 Pagination
 
-Status: In progress
+Status: Done
 Needs: 011
 ADRs: 0003, 0004, 0005
 

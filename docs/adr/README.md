@@ -2,7 +2,7 @@
 
 One file for each decision that has real alternatives, and one decision in each file.
 A choice that we keep from the starter can have a short record with no options. Each starts as
-`Status: Proposed`. Only the owner sets `Accepted` or `Rejected`. The task runner refuses a task whose `ADRs:` line names a record that is
+`Status: Proposed`. Only the owner sets `Accepted` or `Rejected`. Do not start a task whose `ADRs:` line names a record that is
 not `Accepted`.
 
 | ADR  | Decision                     | Status   | Blocks tasks        |

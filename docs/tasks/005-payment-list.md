@@ -1,6 +1,6 @@
 # 005 Payment list table
 
-Status: In progress
+Status: Done
 Needs: 004
 ADRs: 0002, 0003, 0005, 0006, 0007, 0011
 

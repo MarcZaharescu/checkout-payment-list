@@ -4,7 +4,6 @@ coverage/
 junit.xml
 *.tsbuildinfo
 .verify/
-.task-runner/
 .claude/tests.lock
 .claude/settings.local.json
 .env

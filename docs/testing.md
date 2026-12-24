@@ -62,7 +62,7 @@ unit test of `formatDate` must not depend on the machine, so it sets `process.en
 
 | Command                        | Runs                                         | When                          |
 | ------------------------------ | -------------------------------------------- | ----------------------------- |
-| `npm run check`                | `tsc -b`, `eslint .`, `vitest run`           | before each commit; the task runner's gate |
+| `npm run check`                | `tsc -b`, `eslint .`, `vitest run`           | before each commit |
 | `npm run test:stepN`           | one contract step                            | in each task                  |
 | `npm run test:coverage`        | Vitest with v8 coverage                      | in review                     |
 | `node scripts/check-test-integrity.mjs main` | fails if a test file lost assertions or gained `.only`/`.skip` | in review |

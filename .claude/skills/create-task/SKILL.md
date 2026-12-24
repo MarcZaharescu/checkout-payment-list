@@ -24,8 +24,8 @@ Facts are yours to find; only decisions go to the user. Before the first questio
   mock behaviour in `src/mocks/handlers.ts` ("Mock API facts" in docs/architecture.md).
 - Use the module layout in `docs/architecture.md` to find the code. In Where, name the files that the task
   changes or uses, and the existing files to open first.
-- List the ADRs in `docs/adr/` that the task depends on. If one is `Proposed`, the task cannot run in
-  `/flow-task` until the owner accepts it: say so in the interview.
+- List the ADRs in `docs/adr/` that the task depends on. If one is `Proposed`, the task cannot start
+  until the owner accepts it: say so in the interview.
 - Find the next free number in `docs/tasks/`.
 - Draft what you can already fill: Where, Pattern to copy, Evidence, the standard Constraints from
   AGENTS.md, and candidate Definition of Done items.
@@ -77,7 +77,7 @@ approve it.
 ## 6. Hand off
 
 End with the task path and the command to implement it. Tasks run through `/poteto-mode` routing (the
-session hook is off, so the user types it), or all open tasks in a row with `/flow-task`:
+session hook is off, so the user types it):
 
 - Feature or UI change: `/poteto-mode implement docs/tasks/NNN-name.md` → pstack Feature playbook
 - Bug: `/poteto-mode fix docs/tasks/NNN-name.md` → pstack Bug fix playbook

@@ -1,6 +1,6 @@
 # 009 Server error
 
-Status: In progress
+Status: Done
 Needs: 008
 ADRs: 0002, 0003, 0005, 0011
 

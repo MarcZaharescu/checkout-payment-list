@@ -4,7 +4,7 @@ import { bin, hasBin, projectDir, readHookInput, relativeToProject } from "./lib
 
 const input = await readHookInput();
 const rel = relativeToProject(input.tool_input?.file_path);
-if (!rel || /^(node_modules|dist|coverage|\.verify|\.task-runner|public)\//.test(rel)) process.exit(0);
+if (!rel || /^(node_modules|dist|coverage|\.verify|public)\//.test(rel)) process.exit(0);
 
 const run = (cmd, args) => spawnSync(cmd, args, { cwd: projectDir, encoding: "utf8" });
 

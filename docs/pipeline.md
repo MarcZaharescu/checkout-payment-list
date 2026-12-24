@@ -1,7 +1,6 @@
 # Agent pipeline
 
-pstack is the process layer. This repo adds a thin frontend layer: seven project skills, four hooks, and
-a task runner.
+pstack is the process layer. This repo adds a thin frontend layer: six project skills and four hooks.
 
 ## Per-task flow
 
@@ -25,20 +24,9 @@ Small task rule: if you can describe the diff in one sentence, skip S1 and S5.
 
 ## Before the first task
 
-1. Accept the ADRs in `docs/adr/` that the tasks name. The runner refuses a task whose ADR is `Proposed`.
+1. Accept the ADRs in `docs/adr/` that the tasks name. A task whose ADR is `Proposed` cannot start.
 2. Playwright is installed (ADR 0007). On a new machine, run `npx playwright install chromium`.
 3. Run `npx vitest run` and `npm run check` to see the baseline (`docs/testing.md`).
-
-## Run all tasks
-
-```bash
-python3 scripts/run_tasks.py --dry-run   # the plan and the prompt
-caffeinate -i python3 scripts/run_tasks.py
-python3 scripts/run_tasks.py --status    # from another shell, or `! ...` in Claude Code
-```
-
-Or type `/flow-task` in Claude Code. Each task runs in a new session with an empty context. The runner
-commits on the current branch and never pushes. `main` gets one commit for each task (docs/conventions.md).
 
 ## Deterministic gates
 
@@ -49,7 +37,6 @@ commits on the current branch and never pushes. `main` gets one commit for each 
 | PostToolUse          | `.claude/hooks/format-and-lint.mjs` | Prettier (ADR 0006) and ESLint `--fix` on the edited file. Lint errors go back to the agent. |
 | Stop                 | `.claude/hooks/typecheck.mjs`       | `tsc -b`. Errors block the stop once for each turn.                                  |
 | Permissions          | `.claude/settings.json`             | Ask before push, PR, fork, deploy, publish, `npm install`, and `tests:unlock`.       |
-| Task runner          | `scripts/run_tasks.py`              | Refuses a task with a `Proposed` ADR. Gate `npm run check`. One commit for each task. |
 | Test integrity       | `scripts/check-test-integrity.mjs`  | Fails if a test file loses assertions or gains `.only` or `.skip` against a base ref. |
 
 Lock and unlock: `npm run tests:lock` (the agent, after the S6 commit), and `npm run tests:unlock` (the
@@ -60,7 +47,6 @@ user only: `! npm run tests:unlock`).
 | Skill                      | Stage   | Specific to this repo                                        |
 | -------------------------- | ------- | ------------------------------------------------------------ |
 | `create-task`              | S1, S2  | reads the challenge contract; adds `ADRs:`; no feature map   |
-| `flow-task`                | all     | no push; checks ADRs; one gate                               |
 | `component-implementation` | S5, S7  | SPA only, no server code; styling per ADR 0005; `I18N` rules |
 | `frontend-test-strategy`   | S6      | the fixed step tests; the mock's real behaviour              |
 | `verify`                   | S8      | the built app with MSW; one Playwright spec for each step     |

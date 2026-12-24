@@ -1,6 +1,6 @@
 # 006 Search by payment ID
 
-Status: In progress
+Status: Done
 Needs: 005
 ADRs: 0003, 0004, 0005, 0010
 

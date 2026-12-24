@@ -1,6 +1,6 @@
 # 010 Currency filter
 
-Status: In progress
+Status: Done
 Needs: 009
 ADRs: 0003, 0004, 0005
 

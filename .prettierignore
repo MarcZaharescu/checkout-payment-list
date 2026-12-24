@@ -9,7 +9,6 @@ public/
 dist/
 coverage/
 .verify/
-.task-runner/
 package-lock.json
 
 # Agent tooling: wide lines on purpose

@@ -1,6 +1,6 @@
 # 007 Clear filters
 
-Status: In progress
+Status: Done
 Needs: 006
 ADRs: 0003, 0005
 
