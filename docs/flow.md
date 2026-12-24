@@ -28,7 +28,7 @@ flowchart TD
 	API -->|404| NF[message box<br/>PAYMENT_NOT_FOUND]
 	API -->|500| SE[message box<br/>INTERNAL_SERVER_ERROR]
 	API -->|401, other, network error| Other[message box<br/>SOMETHING_WENT_WRONG]
-	Req -.->|while waiting| Loading[aria-busy<br/>old rows stay on a page change]
+	Req -.->|while waiting| Loading[aria-busy<br/>old rows stay, faded]
 ```
 
 ## Rules the diagram encodes

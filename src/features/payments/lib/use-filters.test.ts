@@ -109,6 +109,27 @@ describe("clearFilters", () => {
   });
 });
 
+describe("goToPage", () => {
+  test("keeps the filters, adds a history entry and logs the action", () => {
+    window.history.replaceState(null, "", "/?search=pay_1&currency=USD");
+    const before = window.history.length;
+    const { result } = renderHook(() => useFilters());
+
+    act(() => result.current.goToPage(2));
+
+    expect(result.current.filters).toEqual({
+      search: "pay_1",
+      currency: "USD",
+      page: 2,
+    });
+    expect(window.location.search).toBe("?search=pay_1&currency=USD&page=2");
+    expect(window.history.length).toBe(before + 1);
+    expect(entries).toEqual([
+      { name: "ui.filter_changed", fields: { action: "page", page: 2 } },
+    ]);
+  });
+});
+
 test("restores the earlier filters when the user goes back", async () => {
   const result = submit("pay_1");
 

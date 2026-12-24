@@ -35,8 +35,9 @@ does not require it.
 Option 1.
 
 - `fetchPayments` sends the request, and `usePayments` gives the page one state to show.
-- The old rows stay visible only while the page number changes. After a filter change they do not, because
-  they would not match the filter on screen.
+- The old rows stay visible, but faded, while new rows load (`keepPreviousData`). After a filter change they
+  do not match the filter for a moment, and the fade shows that they are old. We first removed them after a
+  filter change, but that needed our own comparison of each filter, which a new filter could break.
 
 **Why React Query with `fetch`.** The starter already includes and connects React Query. `fetch` is part of
 each browser, so it adds nothing to download.

@@ -34,6 +34,7 @@ export function useFilters() {
     applyFilters({ ...filters, currency, page: 1 }, "currency");
   const clearFilters = () =>
     applyFilters({ search: "", currency: "", page: 1 }, "clear");
+  const goToPage = (page: number) => applyFilters({ ...filters, page }, "page");
 
-  return { filters, submitSearch, selectCurrency, clearFilters };
+  return { filters, submitSearch, selectCurrency, clearFilters, goToPage };
 }

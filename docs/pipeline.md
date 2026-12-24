@@ -17,7 +17,7 @@ a task runner.
 | S8    | Verify on the real app    | skill `verify` (axe WCAG 2.2 AA, screenshots at 375 and 1280 px)                          |
 | S9    | Independent review        | pstack `thermos`; `frontend-security`; `web-design-guidelines`                            |
 | S10   | Open the PR               | not in a task session. The owner pushes.                                                  |
-| S11   | CI to green               | `.github/workflows/ci.yml` runs on each push: types, lint, format, `test:ci`, build, and the browser tests in a second job         |
+| S11   | CI to green               | `.github/workflows/ci.yml` runs on each push: `npm run check`, build, and the browser tests in a second job         |
 | S12   | Ship                      | skill `release-checklist` (user-invoked)                                                  |
 | S13   | Observe and learn         | `release-checklist` monitoring; pstack `reflect`, `correct`                               |
 

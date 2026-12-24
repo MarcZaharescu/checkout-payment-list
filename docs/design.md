@@ -65,7 +65,8 @@ The badge always shows its text, so colour is not the only signal.
 - Not found and server error share one box: full width, pale pink background, red text, rounded,
   directly under the filter row. The table, its header and the pagination are hidden. The filter row
   keeps the user's input.
-- The empty state (`I18N.NO_PAYMENTS_FOUND`) uses the starter's `EmptyBox`: grey, centred.
+- The empty state (`I18N.NO_PAYMENTS_FOUND`) is a grey, centred `EmptyBox`. Past page 1 it also has
+  the button `I18N.GO_TO_FIRST_PAGE`.
 
 ## Pagination
 
