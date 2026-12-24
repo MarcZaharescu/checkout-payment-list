@@ -1,27 +1,19 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import type { ReactNode } from "react";
-import { afterAll, afterEach, beforeAll, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { API_URL } from "@constants";
 import { server } from "@mocks/node";
+import { setupMockServer } from "@test/mock-server";
+import { createQueryWrapper } from "@test/query-wrapper";
 import { usePayments } from "./use-payments";
 
-beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+setupMockServer();
 
 function renderUsePayments(initialPage: number) {
-  const client = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
-  });
-  const wrapper = ({ children }: { children: ReactNode }) => (
-    <QueryClientProvider client={client}>{children}</QueryClientProvider>
-  );
   return renderHook(
     (page: number) => usePayments({ search: "", currency: "", page }),
     {
-      wrapper,
+      wrapper: createQueryWrapper(),
       initialProps: initialPage,
     },
   );

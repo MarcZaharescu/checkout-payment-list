@@ -66,6 +66,10 @@ export default tseslint.config(
           message: "Put the effect in a named hook (docs/conventions.md).",
         },
         {
+          selector: "JSXSpreadAttribute",
+          message: "Name each prop, so that a reader sees what is passed.",
+        },
+        {
           selector: "JSXText[value=/\\p{L}/u]",
           message: "Take the text from I18N.",
         },

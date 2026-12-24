@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-/** The text in the search input. It follows the submitted search when that changes, such as after a clear. */
 export function useSearchDraft(submitted: string) {
   const [draft, setDraft] = useState(submitted);
   const [lastSubmitted, setLastSubmitted] = useState(submitted);

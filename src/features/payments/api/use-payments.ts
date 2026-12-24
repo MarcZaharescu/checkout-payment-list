@@ -3,7 +3,7 @@ import {
   useQuery,
   type UseQueryResult,
 } from "@tanstack/react-query";
-import type { Filters } from "@features/payments/lib/query";
+import type { Filters } from "@features/payments/lib/filters";
 import type { PaymentSearchResponse } from "@app-types/payment";
 import { fetchPayments, PaymentsError } from "./payments-client";
 
@@ -30,7 +30,6 @@ export function usePayments(filters: Filters) {
   const query = useQuery({
     queryKey: ["payments", filters],
     queryFn: () => fetchPayments(filters),
-    // Without this, the table and its buttons disappear while the next rows load.
     placeholderData: keepPreviousData,
   });
 

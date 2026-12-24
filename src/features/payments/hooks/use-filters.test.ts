@@ -1,16 +1,10 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { type LogEntry, setLogSink } from "@observability/logger";
+import { afterEach, describe, expect, test } from "vitest";
+import { captureLogsPerTest } from "@test/capture-logs";
 import { useFilters } from "./use-filters";
 
-let entries: LogEntry[] = [];
-
-beforeEach(() => {
-  entries = [];
-  setLogSink((entry) => entries.push(entry));
-});
+const entries = captureLogsPerTest();
 afterEach(() => {
-  setLogSink(() => {});
   window.history.replaceState(null, "", "/");
 });
 

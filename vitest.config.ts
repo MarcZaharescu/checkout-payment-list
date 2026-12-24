@@ -9,7 +9,7 @@ export default defineConfig({
     reporters: ["junit", "verbose"],
     environment: "jsdom",
     globals: true,
-    // Playwright runs these (npm run test:e2e).
+    setupFiles: "src/test/setup.ts",
     exclude: [...configDefaults.exclude, "e2e/**"],
     outputFile: {
       junit: "./junit.xml",

@@ -13,17 +13,18 @@ const siteHeaders = Object.fromEntries(
 const src = (folder: string) =>
   fileURLToPath(new URL(`./src/${folder}`, import.meta.url));
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
       // Not "@types": TypeScript reserves that name.
       "@app-types": src("types"),
+      "@common": src("common"),
       "@constants": src("constants"),
       "@features": src("features"),
       "@mocks": src("mocks"),
       "@observability": src("observability"),
+      "@test": src("test"),
     },
   },
   define: {

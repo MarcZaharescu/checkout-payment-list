@@ -15,11 +15,13 @@
     "jsx": "react-jsx",
     "paths": {
       "@app-types/*": ["./src/types/*"],
+      "@common/*": ["./src/common/*"],
       "@constants": ["./src/constants"],
       "@constants/*": ["./src/constants/*"],
       "@features/*": ["./src/features/*"],
       "@mocks/*": ["./src/mocks/*"],
-      "@observability/*": ["./src/observability/*"]
+      "@observability/*": ["./src/observability/*"],
+      "@test/*": ["./src/test/*"]
     },
 
     /* Linting */

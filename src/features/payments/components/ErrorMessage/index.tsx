@@ -1,8 +1,7 @@
 import { I18N } from "@constants/i18n";
-import { MessageBox } from "@features/payments/components/MessageBox";
+import { MessageBox } from "@common/components/MessageBox";
 
 export interface ErrorMessageProps {
-  /** The status is null when no response arrived. */
   status: number | null;
 }
 

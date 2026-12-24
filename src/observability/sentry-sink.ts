@@ -4,7 +4,6 @@ import type { LogSink } from "./logger";
 interface SentryConfig {
   dsn: string | undefined;
   release: string | undefined;
-  /** Tests give a fake one. */
   transport?: Sentry.BrowserOptions["transport"];
 }
 
@@ -53,7 +52,6 @@ const sink: LogSink = ({ name, fields }) => {
   });
 };
 
-/** Starts Sentry and returns what the app connects to it. Without a DSN, it does nothing. */
 export function startSentry({ dsn, release, transport }: SentryConfig) {
   if (!dsn) return null;
 

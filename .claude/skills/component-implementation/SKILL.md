@@ -17,7 +17,8 @@ Read `docs/design.md` (screens, states, colours) and `docs/architecture.md` (lay
 
 ## 1. Reuse before you build
 
-1. Look in `src/features/payments/components/` first.
+1. Look in `src/common/components/` and `src/features/payments/components/` first. A part that knows nothing about
+   payments goes in `common`.
 2. The starter's styled-components set is gone (ADR 0005). `docs/design.md` has the values to keep from it.
 3. No UI library unless the owner approves it (AGENTS.md rule 5).
 
@@ -40,7 +41,8 @@ src/features/payments/components/PaymentsTable/index.test.tsx  RTL + MSW (see fr
 - `src/features/payments/pages/PaymentsPage.tsx` is the page: `src/App.tsx` imports it. It composes the feature; it holds no
   fetch logic.
 - Each component has its own folder: `index.tsx`, and its test in `index.test.tsx`. Import the folder.
-- A page is one file in `pages/`, with no folder of its own: `PaymentsPage.tsx`, and its test in `PaymentsPage.test.tsx`.
+- A component that only adds styles to one element, such as `TableCell`, needs no test of its own.
+- A page is one file in `pages/`, with no folder of its own: `PaymentsPage.tsx`, and its tests in `PaymentsPage.<topic>.test.tsx`.
 - Props interface is exported as `PaymentsTableProps`. Domain types come from `src/types/payment.ts`
   (the mock data imports `Payment` from there), never re-declared.
 

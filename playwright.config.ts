@@ -1,7 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
 const PORT = 4300;
-// Set it to run the same tests against a server that already runs.
 const externalUrl = process.env.E2E_BASE_URL;
 const isCI = Boolean(process.env.CI);
 

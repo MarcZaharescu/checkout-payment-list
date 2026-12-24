@@ -1,11 +1,9 @@
 import { I18N } from "./constants/i18n";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { MessageBox } from "./features/payments/components/MessageBox";
+import { MessageBox } from "./common/components/MessageBox";
 import { PaymentsPage } from "./features/payments/pages/PaymentsPage";
 import { ErrorBoundary } from "./observability/ErrorBoundary";
 
-// This is required for tests to pass if ReactQuery is used
-// you don't have to use this library in your solution.
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

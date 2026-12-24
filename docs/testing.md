@@ -37,6 +37,12 @@ status mapping) sits in pure functions with fast tests. The components stay thin
 The browser tests are in `e2e/`, one spec for each step. A step that is not built is marked `test.fixme`. Vitest does
 not run them.
 
+The page tests are split by topic: `PaymentsPage.<topic>.test.tsx`. Shared helpers are in `src/test/`:
+
+- `setup.ts` loads the jest-dom matchers for each test file.
+- `setupMockServer()` starts MSW, `captureLogsPerTest()` collects the log events, and `createQueryWrapper()` gives an empty cache.
+- `payments-page.tsx` opens the page at a URL and finds its parts, like `e2e/payments-page.ts`.
+
 ## Principles
 
 - Test behaviour, not implementation. Assert text, roles, and the disabled state. Never assert hook state

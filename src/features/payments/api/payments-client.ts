@@ -5,7 +5,8 @@ import {
 } from "@observability/utils/request-logger";
 import type { PaymentSearchResponse } from "@app-types/payment";
 import { PAGE_SIZE } from "@features/payments/config";
-import { type Filters, toQueryParams } from "@features/payments/lib/query";
+import type { Filters } from "@features/payments/lib/filters";
+import { toQueryParams } from "@features/payments/lib/query";
 
 export class PaymentsError extends Error {
   readonly status: number | null;

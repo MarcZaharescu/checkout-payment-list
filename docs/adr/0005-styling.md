@@ -59,4 +59,4 @@ Negative:
 
 - Long class lists. A repeated list becomes a component, not a copied string.
 - The starter parts are written again. Their colours and sizes stay (`docs/design.md`).
-- `src/index.css` has starter rules for `button`, `span` and `h1`. Remove the ones that change our parts.
+- The starter rules for `button`, `span`, `h1` and other elements in `src/index.css` changed our parts, so they are removed.

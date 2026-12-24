@@ -1,13 +1,13 @@
-import "@testing-library/jest-dom";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import { I18N } from "@constants/i18n";
+import { NO_FILTERS } from "@features/payments/lib/filters";
 import { PaymentFilters, type PaymentFiltersProps } from ".";
 
 function renderFilters(overrides: Partial<PaymentFiltersProps> = {}) {
   const props = {
-    filters: { search: "", currency: "", page: 1 },
+    filters: NO_FILTERS,
     onSearch: vi.fn(),
     onCurrencyChange: vi.fn(),
     onClear: vi.fn(),
