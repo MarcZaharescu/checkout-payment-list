@@ -7,7 +7,8 @@ import type { PaymentSearchResponse } from "@app-types/payment";
 import { PAGE_SIZE } from "@features/payments/config";
 import { type Filters, toQueryParams } from "@features/payments/lib/query";
 
-export type PaymentsResult = { kind: "ok" } & PaymentSearchResponse;
+export type PaymentsResult =
+  ({ kind: "ok" } & PaymentSearchResponse) | { kind: "notFound" };
 
 export class PaymentsError extends Error {
   readonly status: number | null;
@@ -39,6 +40,10 @@ export async function fetchPayments(filters: Filters): Promise<PaymentsResult> {
     (error: Error) => handleFailure(logError, error.name, null),
   );
   const { ok, status } = response;
+  if (status === 404) {
+    logSuccess(status, 0);
+    return { kind: "notFound" };
+  }
   if (!ok) handleFailure(logError, "HttpError", status);
 
   const body: PaymentSearchResponse = await response

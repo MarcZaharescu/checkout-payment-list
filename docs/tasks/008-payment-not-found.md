@@ -1,6 +1,6 @@
 # 008 Payment not found
 
-Status: To do
+Status: In progress
 Needs: 007
 ADRs: 0003, 0005, 0011
 
@@ -27,16 +27,16 @@ A user who searches for an ID that does not exist sees "Payment not found." and 
 
 ## Definition of Done
 
-- [ ] D1 Search `pay_404` → "Payment not found." (RTL + contract)
-- [ ] D2 Search `zzz` (no match) → "Payment not found." (RTL)
-- [ ] D3 The table and pagination are not shown; the input keeps `pay_404` (RTL)
-- [ ] D4 The client maps 404 to `notFound` (unit)
+- [x] D1 Search `pay_404` → "Payment not found." (RTL + contract)
+- [x] D2 Search `zzz` (no match) → "Payment not found." (RTL)
+- [x] D3 The table and pagination are not shown; the input keeps `pay_404` (RTL)
+- [x] D4 The client maps 404 to `notFound` (unit)
 - [ ] D5 keyboard and screen reader work (axe clean, WCAG 2.2 AA); the message is announced
-- [ ] D6 `npm run test:step1` to `test:step4` pass
+- [x] D6 `npm run test:step1` to `test:step4` pass
 - [ ] D7 tests cover each item; `npm run check` passes
 - [ ] D8 the commit is on the current branch. Nobody pushes
-- [ ] D9 `npm run test:ci` also runs step 4: change its last part to `-t "Step [1-4]:"`
-- [ ] D10 The `test.fixme` mark is gone from `e2e/step4-not-found.spec.ts`, and the spec passes at both sizes (e2e)
+- [x] D9 `npm run test:ci` also runs step 4: change its last part to `-t "Step [1-4]:"`
+- [x] D10 The `test.fixme` mark is gone from `e2e/step4-not-found.spec.ts`, and the spec passes at both sizes (e2e)
 
 ## Verification
 
