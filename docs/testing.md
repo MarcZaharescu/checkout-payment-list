@@ -34,8 +34,7 @@ We own every other test. They cover what a payments user would notice and the co
 The pyramid is wide at the bottom on purpose. The logic that can break quietly (formats, page math,
 status mapping) sits in pure functions with fast tests. The components stay thin.
 
-The browser tests are in `e2e/`, one spec for each step. A step that is not built is marked `test.fixme`. Vitest does
-not run them.
+The browser tests are in `e2e/`, one spec for each step. Vitest does not run them.
 
 The page tests are split by topic: `PaymentsPage.<topic>.test.tsx`. Shared helpers are in `src/test-utils/`:
 
@@ -62,7 +61,7 @@ unit test of `formatDate` must not depend on the machine, so it sets `process.en
 
 | Command                        | Runs                                         | When                          |
 | ------------------------------ | -------------------------------------------- | ----------------------------- |
-| `npm run check`                | `tsc -b`, `eslint .`, `vitest run`           | before each commit |
+| `npm run check`                | `tsc -b`, `eslint .`, `prettier --check`, `vitest run` | before each commit |
 | `npm run test:stepN`           | one contract step                            | in each task                  |
 | `npm run test:coverage`        | Vitest with v8 coverage                      | in review                     |
 | `node scripts/check-test-integrity.mjs main` | fails if a test file lost assertions or gained `.only`/`.skip` | in review |
@@ -73,4 +72,4 @@ unit test of `formatDate` must not depend on the machine, so it sets `process.en
 ## Baseline on 22 December 2026
 
 On the untouched starter: 11 of 11 step tests fail, `npm run lint` reports 7 errors and 1 warning, and
-`npm run typecheck` reports 2 errors (unused `React` imports). Task 005 makes `npm run check` pass.
+`npm run typecheck` reports 2 errors (unused `React` imports). All of them pass now, and so does `npm run check`.

@@ -35,16 +35,16 @@ preview, so every later task can be seen online. The payments table is not part 
 
 ## Definition of Done
 
-- [ ] D1 With `VITE_USE_MOCKS=true`, the built app answers `GET /api/payments?page=1&pageSize=5` with 5 payments in `npm run preview` (browser)
-- [ ] D2 A build without the setting does not start the mock (browser)
-- [ ] D3 `npm run dev` still starts the mock
-- [ ] D4 `vercel.json` sends `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy` and the cache headers. The CSP
+- [x] D1 With `VITE_USE_MOCKS=true`, the built app answers `GET /api/payments?page=1&pageSize=5` with 5 payments in `npm run preview` (browser)
+- [x] D2 A build without the setting does not start the mock (browser)
+- [x] D3 `npm run dev` still starts the mock
+- [x] D4 `vercel.json` sends `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy` and the cache headers. The CSP
       has `default-src 'self'`, `worker-src 'self'` and `frame-ancestors 'none'`
-- [ ] D5 With these headers, the page and the mock work in `npm run preview`, and the console has no CSP error (browser)
-- [ ] D6 The preview deployment builds, and the Shareable Link opens it in a private window with no Vercel login
-- [ ] D7 The plain deployment URL asks for a login in a private window
-- [ ] D8 `docs/adr/0001-hosting.md`, `docs/pipeline.md` and the `release-checklist` skill agree with the result
-- [ ] D9 Typecheck, lint, format check and our own tests pass. In `npm run check`, only step tests of later tasks fail
+- [x] D5 With these headers, the page and the mock work in `npm run preview`, and the console has no CSP error (browser)
+- [x] D6 The preview deployment builds, and the Shareable Link opens it in a private window with no Vercel login
+- [x] D7 The plain deployment URL asks for a login in a private window
+- [x] D8 `docs/adr/0001-hosting.md`, `docs/pipeline.md` and the `release-checklist` skill agree with the result
+- [x] D9 Typecheck, lint, format check and our own tests pass. In `npm run check`, only step tests of later tasks fail
 
 ## Verification
 

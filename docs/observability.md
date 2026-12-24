@@ -84,7 +84,18 @@ flowchart LR
 
 A 404 is most often a mistyped ID. A jump in it can mean a fault, such as a wrong API address.
 
-## Alerts and dashboards (when it is hosted)
+## Dashboard
+
+[Payment list health](https://marc-zaharescu.sentry.io/dashboard/7004648/?project=4512646266290256) in Sentry shows the
+requests, errors, "Payment not found" logs and Web Vitals of this page.
+
+- Do not use `failure_rate()` in a widget. It counts a 404 as a failure.
+- The request widgets count only the live address. The other widgets also count previews.
+- Sessions with no crash are not on it. See the Releases page in Sentry.
+
+## Alerts
+
+No alert with these thresholds is set up yet.
 
 | Signal                                 | Threshold, first guess             |
 | -------------------------------------- | ---------------------------------- |

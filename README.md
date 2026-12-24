@@ -1,273 +1,133 @@
-# 💳 Payment Search Challenge
+# Payment list
 
-Welcome to the Payment Search Challenge! This is a frontend coding challenge designed to assess your ability to implement a payment search feature using modern web technologies.
+A page where a merchant finds a payment. It lists payments five at a time, searches by payment ID, filters by
+currency, and says clearly when a payment does not exist or the server fails.
 
-Your task is to build a payment search interface that allows users to:
-- View payment details organised in a table
-- Search for payments by payment ID & currency and clear filters
-- Handle various edge cases and error states
-- Implement pagination for the table
+Built with React 19, TypeScript, Vite and Tailwind CSS. There is no backend: a mock API
+([MSW](https://mswjs.io)) answers `GET /api/payments` in the browser. The original brief is in
+[docs/challenge.md](docs/challenge.md).
 
-## 📑 Table of Contents
+**Live app:** <https://checkout-payment-list.vercel.app/>
 
-- [🛠️ Tech Stack](#️-tech-stack)
-- [📡 API Documentation](#-api-documentation)
-  - [Search Payments Endpoint](#search-payments-endpoint)
-  - [Available Test Data](#available-test-data)
-- [🌐 Localization (i18n)](#-localization-i18n)
-- [📝 Evaluation Criteria](#-evaluation-criteria)
-- [💡 Tips](#-tips)
-- [📋 Implementation Steps](#-implementation-steps)
-  - [Step 1: Basic Payment List](#step-1-basic-payment-list-)
-  - [Step 2: Search by Payment ID](#step-2-search-by-payment-id-)
-  - [Step 3: Clear Filters](#step-3-clear-filters-)
-  - [Step 4: Handle Payment Not Found](#step-4-handle-payment-not-found-)
-  - [Step 5: Handle Server Error](#step-5-handle-server-error-)
-  - [Step 6: Currency Filter](#step-6-currency-filter-)
-  - [Step 7: Combined Currency and Payment ID Filter](#step-7-combined-currency-and-payment-id-filter-)
-  - [Step 8: Pagination](#step-8-pagination-)
+![The payments page: search, table and pagination](docs/wireframes/payments_page.png)
 
-> **Note**: We don't expect candidates to complete all steps. Please work your way through the steps incrementally, focusing on quality over quantity. Each step builds upon the previous one, so take your time to implement each feature properly.
+## Run the app
 
-## 🛠️ Tech Stack
-
-The project comes with the following pre-configured technologies:
-
-- **React 19** - For building the user interface
-- **TypeScript** - For type safety and better developer experience
-- **Tailwind CSS** - For styling and responsive design
-- **MSW (Mock Service Worker)** - For API mocking
-- **Vitest** - For testing
-- **Testing Library** - For component testing
-
-> **Note**: You are free to use additional libraries, packages, or technologies to solve this challenge. Feel free to install and use any dependencies that will help you implement the features more effectively or improve the user experience.
-
-> **Important**: You'll discuss your implementation in a technical interview, including your architectural decisions, trade-offs, and alternative approaches you considered. Make sure you understand every line of code you submit.
-
-## 📡 API Documentation
-
-The project uses MSW to mock the payment search API. The API URL is defined in `src/constants/index.ts` as `API_URL = "/api/payments"`.
-
-### Search Payments Endpoint
-
-**Endpoint:** `GET /api/payments`
-
-**Description:** Search and retrieve payments with filtering and pagination support.
-
-#### Query Parameters
-
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `search` | string | No | `""` | Search term to filter payments (supports Payment ID, Status, Currency, Customer Name) |
-| `currency` | string | No | `""` | Filter by currency code (`USD`, `EUR`, `GBP`, `AUD`, `CAD`, `ZAR`) - available in `src/constants/index.ts` |
-| `page` | number | No | `1` | Page number for pagination |
-| `pageSize` | number | No | `5` | Number of payments per page |
-
-#### Request Examples
+You need Node 24 (see `.nvmrc`). No environment variables are needed.
 
 ```bash
-GET /api/payments?search=pay_134&currency=USD&page=1&pageSize=5
+npm ci
+npm run dev
 ```
 
-#### Response Format
+Open <http://localhost:3000>. Try these searches:
 
-**Success Response (200 OK):**
-```json
-{
-  "payments": [
-    {
-      "id": "pay_123456789",
-      "customerName": "John Doe",
-      "amount": 150.00,
-      "customerAddress": "123 Main St, City, Country",
-      "currency": "USD",
-      "status": "completed",
-      "date": "2024-01-15T10:30:00Z",
-      "description": "Payment for services",
-      "clientId": "cli_123"
-    }
-  ],
-  "total": 25,
-  "page": 1,
-  "pageSize": 5
-}
+| Search      | You see                                          |
+| ----------- | ------------------------------------------------ |
+| `pay_134_1` | one payment                                      |
+| `pay_404`   | "Payment not found."                             |
+| `pay_500`   | "Internal server error. Please try again later." |
+
+**With Docker**, you do not need Node. This runs the built app in nginx on <http://localhost:8080>:
+
+```bash
+docker build -t payment-list .
+docker run --rm -p 8080:8080 payment-list
 ```
 
-#### Available Test Data
+The live app is private, so the link asks for a Vercel login. Without access, ask the owner of the repo for a
+shareable link. [ADR 0001](docs/adr/0001-hosting.md) says why.
 
-The mock API includes the following payment IDs for testing:
-- `pay_134_1`, `pay_134_2`, `pay_134_3`, `pay_134_4`, `pay_134_5` - Various payment statuses
-- `pay_205_1`, `pay_205_2`, `pay_205_3`, `pay_205_4`, `pay_205_5` - Multiple payments with different currencies
-- `pay_404` - Returns `404` error
-- `pay_500` - Returns `500` error
+### Optional settings
 
-## 🌐 Localization (i18n)
+Vite reads both when it starts or builds the app.
 
-**Important**: Use the i18n constants for all user-facing text. All strings can be found in the constants files:
+| Variable          | Effect                                                                                          |
+| ----------------- | ----------------------------------------------------------------------------------------------- |
+| `VITE_USE_MOCKS`  | `true` puts the mock API in a build. `npm run dev` always has it.                               |
+| `VITE_SENTRY_DSN` | Sends errors, logs and timings to Sentry. Without it, `npm run dev` logs events to the console. |
 
-- **Main i18n strings**: `src/constants/i18n.ts` - Contains all user-facing text including labels, buttons, messages, and table headers
+## Test and check
 
-Import the i18n constants like this:
-```typescript
-import { I18N } from './constants/i18n';
+| Command                                          | What it does                                           |
+| ------------------------------------------------ | ------------------------------------------------------ |
+| `npm run check`                                  | Types, lint, format, and all unit and component tests  |
+| `npx vitest run`                                 | Only the unit and component tests                      |
+| `npm run test:step1` … `test:step8`              | The challenge tests, one step at a time, in watch mode |
+| `docker compose up --build --exit-code-from e2e` | Browser tests in Docker, with nothing else to install  |
+| `npm run test:e2e`                               | The same browser tests without Docker                  |
+
+Before the first `npm run test:e2e`, install its packages and browser:
+
+```bash
+npm ci --prefix e2e
+(cd e2e && npx playwright install chromium)
 ```
 
-**Note**: These strings are used by our tests and scoring system, so using the exact i18n constants is required for your solution to pass validation.
+GitHub Actions runs `npm run check`, the build and the Docker browser tests on each push.
 
+## Where things are
 
-## 📝 Evaluation Criteria
+| Path                     | What is in it                                                                      |
+| ------------------------ | ---------------------------------------------------------------------------------- |
+| `src/features/payments/` | The feature: page, components, hooks, API client and pure functions                |
+| `src/common/components/` | Shared UI parts, such as buttons and table cells. They know nothing about payments |
+| `src/observability/`     | The logger, the Sentry connection and the error boundary                           |
+| `src/constants/`         | The texts that the user sees, the currencies and the API URL                       |
+| `src/mocks/`             | The mock API and its data                                                          |
+| `src/App.test.tsx`       | The challenge tests, one block for each step                                       |
+| `e2e/`                   | Browser tests with Playwright, at phone and desktop size                           |
+| `docs/`                  | Requirements, design, decisions and tasks                                          |
 
-Your solution will be evaluated based on:
+## Documentation
 
-- 🧹 Clean, maintainable code
-- 🔒 Proper TypeScript usage
-- 🏗️ Well-structured components
-- 🎯 Efficient state management
+New here? Read the product requirements, then the architecture, then the decisions.
 
-## 💡 Tips
+**The product**
 
-- **Start with Step 1 and work through each step incrementally**
-- Run tests after each step to verify your progress
-- Keep accessibility in mind throughout development
-- Use TypeScript effectively
-- Test with the provided payment IDs to verify error handling
-- Don't hesitate to install additional packages if they help you solve the problem more efficiently
-- Consider using libraries for state management, form handling, or UI components if they improve your solution
+| Document                             | What it answers                                                                     |
+| ------------------------------------ | ----------------------------------------------------------------------------------- |
+| [Challenge brief](docs/challenge.md) | What were we asked to build? The 8 steps and the API description                    |
+| [Product requirements](docs/prd.md)  | What does the page do, for whom, and what did we choose where the brief was silent? |
+| [Design](docs/design.md)             | How must it look? Layout, formats, badge colours and messages                       |
+| [UX scenarios](docs/ux-scenarios.md) | What does the user see after each action, and which test proves it?                 |
 
-## 📋 Implementation Steps
+**How it is built**
 
-This challenge is designed to be completed incrementally. Each step builds upon the previous one, and you can run tests to verify your progress.
+| Document                               | What it answers                                                            |
+| -------------------------------------- | -------------------------------------------------------------------------- |
+| [Architecture](docs/architecture.md)   | What are the layers, where does code go, and how does the mock API behave? |
+| [Flow](docs/flow.md)                   | How does a click become a request, and then a screen?                      |
+| [Tech stack](docs/tech-stack.md)       | Which tools do we use, and why?                                            |
+| [Decisions (ADRs)](docs/adr/README.md) | Which options did we compare, and why did we choose this one?              |
+| [Conventions](docs/conventions.md)     | How do we write code, tests and commits?                                   |
+| [Testing](docs/testing.md)             | Why do the tests have this shape, and what do the challenge tests miss?    |
 
-Good luck! 🚀
+**How it runs**
 
-### Step 1: Basic Payment List ✅
-**Goal**: Fetch and display payments in a table with proper formatting
+| Document                                           | What it answers                                                      |
+| -------------------------------------------------- | -------------------------------------------------------------------- |
+| [Observability](docs/observability.md)             | What do we record, what do we never record, and what are the targets? |
+| [Before production](docs/production-strategy.md)   | What is missing, how do we roll it out, and how do we bring it to merchants? |
 
-**Requirements**:
-- Fetch payments from the API with `page=1` and `pageSize=5`
-- Display payments in a table with headers using i18n strings (see `src/constants/i18n.ts`)
-- Format amounts and dates as per the example in the screenshot
+**How we work with AI agents**
 
-![Payments Page](./docs/wireframes/payments_page.png)
-*The main payments interface showing the search form, filters, and payment table*
+| Document                           | What it answers                                               |
+| ---------------------------------- | ------------------------------------------------------------- |
+| [AGENTS.md](AGENTS.md)             | Which commands and rules must an agent follow?                |
+| [Pipeline](docs/pipeline.md)       | How does a task go from idea to finished change?              |
+| [Tasks](docs/tasks/)               | What was the scope and the Definition of Done of each change? |
+| [Agent notes](docs/agent-notes.md) | Which facts and traps must an agent know first?               |
 
-**Test to pass**: `App - Step 1: Basic Payment List`
+## Monitoring
 
-**Command to run**: `npm run test:step1`
+The [Payment list health dashboard](https://marc-zaharescu.sentry.io/dashboard/7004648/?project=4512646266290256)
+in Sentry (login needed) shows:
 
-### Step 2: Search by Payment ID ✅
-**Goal**: Add search functionality for payment IDs
+- **Requests:** how many, by HTTP status, and how long they take (p50 and p95)
+- **Errors:** by title and by release
+- **Payment not found:** how often. This is not an error, so it has its own chart
+- **Web Vitals:** LCP, INP and CLS at p75
 
-**Requirements**:
-- Add a search input with proper ARIA labels
-- Add a search button
-- Implement search functionality that queries the API
-- Use the i18n strings for labels and placeholders (see `src/constants/i18n.ts`)
-
-![Search by Payment ID](./docs/wireframes/search_by_payment_id.png)
-*Search input for payments by payment ID*
-![Search by Payment ID](./docs/wireframes/search_by_payment_id_with_search.png)
-*Searching for payments by payment ID with results displayed in the table*
-
-**Test to pass**: `App - Step 2: Search by Payment ID`
-
-**Command to run**: `npm run test:step2`
-
-### Step 3: Clear Filters ✅
-**Goal**: Add ability to clear all active filters
-
-**Requirements**:
-- Show a "Clear Filters" button when any filter is active
-- Reset the search input to empty
-- Hide the clear button when no filters are active
-
-![Clear Filters](./docs/wireframes/clear_filters.png)
-*Clear Filters button*
-
-**Test to pass**: `App - Step 3: Clear Filters`
-
-**Command to run**: `npm run test:step3`
-
-### Step 4: Handle Payment Not Found ✅
-**Goal**: Display appropriate error message when payment is not found
-
-**Requirements**:
-- Handle 404 responses from the API (use `pay_404` as the payment ID)
-- Display the error message from i18n constants
-- Show the error message in a user-friendly way
-
-![Payment Not Found](./docs/wireframes/payment_not_found.png)
-*Error message displayed when a payment is not found (404 error)*
-
-**Test to pass**: `App - Step 4: Handle Payment Not Found`
-
-**Command to run**: `npm run test:step4`
-
-### Step 5: Handle Server Error ✅
-**Goal**: Display error message for server errors
-
-**Requirements**:
-- Handle 500 responses from the API (use `pay_500` as the payment ID)
-- Display the appropriate error message from i18n
-- Ensure the error is clearly visible to users
-
-![Internal Server Error](./docs/wireframes/internal_server_error.png)
-*Error message displayed when a server error occurs (500 error)*
-
-**Test to pass**: `App - Step 5: Handle Server Error`
-
-**Command to run**: `npm run test:step5`
-
-### Step 6: Currency Filter ✅
-**Goal**: Add currency filtering functionality
-
-**Requirements**:
-- Add a currency dropdown with all available currencies
-- Filter payments by selected currency
-- Use proper ARIA labels for accessibility
-- Include all currencies: USD, EUR, GBP, AUD, CAD, ZAR (see `src/constants/index.ts`)
-- Clear all filters clicked should clear the currency filter
-
-![Filter by Currency](./docs/wireframes/filter_by_currency.png)
-*Filtering payments by currency using the dropdown selector*
-
-**Test to pass**: `App - Step 6: Currency Filter`
-
-**Command to run**: `npm run test:step6`
-
-### Step 7: Combined Currency and Payment ID Filter ✅
-**Goal**: Ensure currency and payment ID filters work together
-
-**Requirements**:
-- Allow filtering by both currency and payment ID simultaneously
-- Ensure the API receives both filter parameters
-- Display results that match both criteria
-
-![Filter by Payment ID and Currency](./docs/wireframes/filter_by_payment_id_and_currency.png)
-*Filtering payments by payment ID and currency*
-
-**Test to pass**: `App - Step 7: Combined Currency and Payment ID Filter`
-
-**Command to run**: `npm run test:step7`
-
-### Step 8: Pagination ✅
-**Goal**: Implement pagination functionality
-
-**Requirements**:
-- Display pagination controls (Previous/Next buttons) (use the [i18n strings for the buttons](./src/constants/i18n.ts) the icons are unicode characters in the i18n strings)
-- Show current page number (e.g., "Page 1")
-- Disable Previous button on first page
-- Enable Previous button after navigating to next page
-- Show different payments on different pages
-- Allow navigation back to previous pages
-
-### Pagination
-![Paginate Payments](./docs/wireframes/paginate_payments_page_1.png)
-*Pagination controls allowing navigation between pages of results*
-
-![Paginate Payments](./docs/wireframes/paginate_payments_page_2.png)
-*Pagination controls allowing navigation between pages of results*
-
-**Test to pass**: `App - Step 8: Pagination`
-
-**Command to run**: `npm run test:step8`
+The demo uses the mock API, so its request times are not those of a real server. The targets are in
+[Observability](docs/observability.md#success-metrics).

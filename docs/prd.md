@@ -8,7 +8,7 @@ server fails, the page says so in plain words and keeps the user's filters.
 
 The starter is
 [`cko-recruitment/payment-list-challenge-react`](https://github.com/cko-recruitment/payment-list-challenge-react).
-Its README and contract tests are the requirements.
+Its README (now `docs/challenge.md`) and its contract tests are the requirements.
 
 ## Users and their questions
 
@@ -20,7 +20,7 @@ Its README and contract tests are the requirements.
 ## Features
 
 Each feature is one challenge step and one task. The task file holds the Definition of Done.
-Where the challenge left the behaviour open, we made a choice. See [Design choices](#design-choices), DC1 to DC14.
+Where the challenge left the behaviour open, we made a choice. See [Design choices](#design-choices), DC1 to DC15.
 
 | ID  | Feature                         | Task                                     | Contract test            | Status  |
 | --- | ------------------------------- | ---------------------------------------- | ------------------------ | ------- |
@@ -103,12 +103,13 @@ The challenge does not say how to handle these cases. An ADR, where there is one
 | DC6  | F3         | **Clear Filters** moves the focus to the search input.                        | The button disappears, so a keyboard user would lose their place.                     |      |
 | DC7  | F4         | The app treats a 404 as an error. Only the log keeps it apart, as `notFound`. | The page has two outcomes, and a mistyped ID does not raise the error rate.           | 0011 |
 | DC8  | F5         | One general message for every other failure. No automatic retry: a second click on **Search** sends the request again. | The user decides when to try again, and keeps the filters. | 0011 |
-| DC9  | F6         | The select lists all 8 codes in `CURRENCIES`. The README lists 6.             | The README names that file as the source, and the data has `JPY` and `CZK`.           |      |
+| DC9  | F6         | The select lists all 8 codes in `CURRENCIES`. The brief lists 6.             | The brief names that file as the source, and the data has `JPY` and `CZK`.           |      |
 | DC10 | F8         | A page past the end shows a message and a button to page 1. It does not redirect. | A redirect needs an effect and a second request for a rare case.                  | 0004 |
 | DC11 | F6, F7     | A currency applies at once, with no **Search** click. It uses the last submitted search, not the text in the input. | A select has no half-typed value. Text that is not submitted never filters. | |
 | DC12 | F2, F3, F6 | A change of search or currency goes back to page 1.                           | The old page number means nothing in a new list.                                      |      |
 | DC13 | F6, F8     | The old rows stay, faded, until the new rows arrive.                          | The page does not jump, and the fade shows that the rows are old.                     | 0003 |
 | DC14 | F2, F6     | A slow old answer never replaces a newer one.                                 | The rows always match the filters on screen in the end.                               | 0003 |
+| DC15 | F4         | A search or filter with no match shows "Payment not found.". "No payments found." is only for a page past the end. | The API returns 404 for no match. A real API should return an empty list: see `docs/production-strategy.md`. | 0011 |
 
 ## Non-goals
 

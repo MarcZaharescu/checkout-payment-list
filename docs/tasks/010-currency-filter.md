@@ -12,7 +12,7 @@ A finance user picks a currency and sees only the payments in that currency.
 
 - Where: `CurrencySelect/index.tsx`, `PaymentFilters/index.tsx`, `use-filters.ts`, `lib/query.ts`
 - Pattern to copy: the search input in `PaymentFilters/index.tsx`
-- Contract: README step 6; `src/App.test.tsx` "Step 6"; `npm run test:step6`; screenshot `docs/wireframes/filter_by_currency.png`
+- Contract: `docs/challenge.md` step 6; `src/App.test.tsx` "Step 6"; `npm run test:step6`; screenshot `docs/wireframes/filter_by_currency.png`
 - Evidence: the test finds role `combobox` named `I18N.CURRENCY_FILTER_LABEL` and sets the value `USD` with no Search click.
 - Decisions already made:
   - Options: "Currencies" (`I18N.CURRENCIES_OPTION`, value `""`), then each code in `CURRENCIES` (8 codes; docs/prd.md, DC9).
@@ -35,8 +35,8 @@ A finance user picks a currency and sees only the payments in that currency.
 - [x] D9 Opening `/?currency=USD` selects USD; an unknown code is ignored (RTL + unit)
 - [x] D5 keyboard and screen reader work (axe clean, WCAG 2.2 AA)
 - [x] D6 `npm run test:step1` to `test:step6` pass
-- [ ] D7 tests cover each item; `npm run check` passes
-- [ ] D8 the commit is on the current branch. Nobody pushes
+- [x] D7 tests cover each item; `npm run check` passes
+- [x] D8 the commit is on the current branch. Nobody pushes
 - [x] D10 `npm run test:ci` also runs step 6: change its last part to `-t "Step [1-6]:"`
 - [x] D12 `payments.request` also has `currency` (unit)
 - [x] D11 The `test.fixme` mark is gone from `e2e/step6-currency.spec.ts`, and the spec passes at both sizes (e2e)

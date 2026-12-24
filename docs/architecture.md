@@ -1,12 +1,11 @@
 # Architecture
 
-Status: proposed. The layers and the error model are the plan. The ADRs in
-`docs/adr/` hold the decisions.
+Status: built. This page describes the app as it is. The ADRs in `docs/adr/` hold the decisions.
 
 ## Shape of the app
 
-The app is one page: a Vite + React 19 single-page app. It has no server of its own. In development and
-in tests, Mock Service Worker (MSW) answers `GET /api/payments`. The browser uses `src/mocks/browser.ts`,
+The app is one page: a Vite + React 19 single-page app. It has no server of its own. In development,
+in tests and in the hosted demo, Mock Service Worker (MSW) answers `GET /api/payments`. The browser uses `src/mocks/browser.ts`,
 and Vitest uses `src/mocks/node.ts`. Both load the same handlers from `src/mocks/handlers.ts`.
 
 ```mermaid
@@ -15,6 +14,7 @@ flowchart LR
 	Hook --> Client[payments API client]
 	Client -->|GET /api/payments| MSW[(MSW handlers)]
 	Client -.->|events| Obs[observability module]
+	Obs -.->|if a DSN is set| Sentry[(Sentry)]
 	UI -.->|render errors| Obs
 ```
 
@@ -31,7 +31,7 @@ Each layer imports only from the layers below it.
 | API client     | `src/features/payments/api/payments-client.ts` | Builds the request, throws a `PaymentsError` for a failed request, types the body. |
 | Pure logic     | `src/features/payments/utils/`           | `formatAmount`, `formatDate`, `toQueryParams`, page math.            |
 | Domain types   | `src/types/payment.ts`                   | `Payment`, `PaymentSearchResponse`. The mock data imports from here. |
-| Observability  | `src/observability/`                     | Logger, error boundary, Web Vitals. See `docs/observability.md`.     |
+| Observability  | `src/observability/`                     | Logger, Sentry connection, error boundary. See `docs/observability.md`.     |
 | Contract       | `src/constants/i18n.ts`, `src/mocks/`, `src/App.test.tsx` | Fixed by the challenge. Never edit.                          |
 
 ## Module layout
@@ -65,7 +65,8 @@ src/
 		components/EmptyBox/index.tsx       no rows; past page 1, a button to the first page
 		components/ErrorMessage/index.tsx   picks the message for an HTTP status
 	observability/
-		logger.ts
+		logger.ts                        logEvent, setLogSink, and the list of events
+		sentry-sink.ts                   startSentry(): sends the events to Sentry, without personal data
 		utils/request-logger.ts         createRequestLogger() → logRequest, logSuccess, logNotFound, logError
 		ErrorBoundary.tsx
 	test-utils/                      shared test helpers: mock server, log capture, query wrapper, payments page
@@ -79,7 +80,7 @@ The mock is the API. The client treats it like a real service.
 **Request:** `GET /api/payments?search=<term>&currency=<code>&page=<n>&pageSize=5`
 
 - `toQueryParams` leaves out empty values, so the URL has no `search=` with no value.
-- The client always sends `pageSize`. The mock defaults to 10 when it is missing, and the README says 5.
+- The client always sends `pageSize`. The mock defaults to 10 when it is missing, and the challenge brief says 5.
 
 **Response 200:** `{ payments: Payment[], total: number, page: number, pageSize: number }`
 
@@ -113,21 +114,21 @@ not jump. `isShowingOldRows` is true during that time, and the region has `aria-
 
 ## Mock API facts
 
-The README and the handler disagree in places. The handler is what the tests run against.
+The challenge brief (`docs/challenge.md`) and the handler disagree in places. The handler is what the tests run against.
 
 | Fact                                                                          | Source                          |
 | ----------------------------------------------------------------------------- | ------------------------------- |
 | A search or filter with no match returns **404**, not 200 with an empty list. | `handlers.ts`                   |
 | 200 with an empty list happens only for a page past the end.                  | `handlers.ts` (slice)           |
-| `search` matches `id`, `status` and `currency`. It does not match `customerName` (the README says it does). | `handlers.ts` |
+| `search` matches `id`, `status` and `currency`. It does not match `customerName` (the brief says it does). | `handlers.ts` |
 | `search` is lower-cased before the match.                                     | `handlers.ts`                   |
 | `search=pay_404` → 404. `search=pay_500` → 500. `search=401` → 401.           | `handlers.ts`                   |
-| `pageSize` defaults to **10** when missing (the README says 5).               | `handlers.ts`                   |
+| `pageSize` defaults to **10** when missing (the brief says 5).               | `handlers.ts`                   |
 | 77 payments in all, so 16 pages at size 5. The last page has 2 rows.          | `mockPaymentsData.ts`           |
-| No record has `clientId`, although the README example has it.                 | `mockPaymentsData.ts`           |
+| No record has `clientId`, although the example in the brief has it.                 | `mockPaymentsData.ts`           |
 | Statuses: `completed`, `pending`, `failed`, `refunded`.                       | `mockPaymentsData.ts`           |
 | Currencies in the data include `JPY` and `CZK`.                               | `mockPaymentsData.ts`           |
-| MSW starts only when `NODE_ENV` is `development`. A production build has no API. | `src/main.tsx`               |
+| MSW starts in development, and in a build made with `VITE_USE_MOCKS=true` (ADR 0012). Any other build has no API. | `src/main.tsx`               |
 
 ## Why the filtering runs in the API
 
@@ -135,6 +136,6 @@ The server filters and pages. The client sends the filters and renders one page.
 all payments to filter them. That is how a real payments API with millions of rows works, and the tests
 assert that both params reach the API (step 7).
 
-## Decisions still open
+## Decisions
 
-See `docs/tech-stack.md` for the options and `docs/adr/` for each record.
+None is open. See `docs/tech-stack.md` for the options and `docs/adr/` for each record.
