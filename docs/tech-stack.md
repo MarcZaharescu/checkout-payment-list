@@ -79,8 +79,8 @@ ADR: `docs/adr/0005-styling.md`.
 
 | Option              | For                                                                     | Against                                          |
 | ------------------- | ----------------------------------------------------------------------- | ------------------------------------------------ |
-| styled-components   | `src/components/components.tsx` already has every part the screenshots show | Runtime CSS cost; two systems if Tailwind stays |
-| Tailwind CSS        | The README names it; `App.tsx` uses it | Rewrite the starter components                   |
+| styled-components   | The starter's `components.tsx` had every part that the screenshots show | Runtime CSS cost; two systems if Tailwind stays |
+| Tailwind CSS        | The starter's README names it; `App.tsx` uses it | Rewrite the starter components                   |
 | CSS Modules         | Ordinary CSS; built into Vite; no clashes                               | Move the Tailwind layout; define our own colours and sizes |
 
 Decision: Tailwind only. Task 005 removed styled-components.

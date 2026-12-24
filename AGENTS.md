@@ -28,8 +28,7 @@ lock tests: `npm run tests:lock` | unlock (user only): `npm run tests:unlock`
 | --------------------- | ------------------------------------------------------------ |
 | docs/prd.md           | what the product does; the feature list; design choices      |
 | docs/challenge.md     | the original brief: the 8 steps and the API description      |
-| docs/architecture.md  | layers, module layout, API contract, mock API facts          |
-| docs/flow.md          | how a user action becomes a request and a screen             |
+| docs/architecture.md  | layers, module layout, input to screen, API and mock facts   |
 | docs/tech-stack.md    | you pick a library; the choices and why                      |
 | docs/adr/             | a decision with alternatives, and its status                 |
 | docs/production-strategy.md | checklists: before production, rollout, go to market   |

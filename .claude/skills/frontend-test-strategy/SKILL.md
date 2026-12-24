@@ -66,12 +66,11 @@ The `verify` skill says how to run and write the browser tests.
 - React Query: each test renders with `createQueryWrapper()`, a new `QueryClient` with `retry: false` (the contract tests need it, see
   `src/App.tsx`), so cache state does not leak between tests.
 
-## 5. E2E conventions (when ADR 0007 is Accepted)
+## 5. E2E conventions (ADR 0007)
 
-- Projects `desktop` (1280 px) and `mobile` (375 px) both run every spec.
-- Each journey runs `AxeBuilder().withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"])` and
-  asserts zero violations.
-- The dev server (MSW) is the backend. Never call a real service.
+- Projects `phone-375` and `desktop-1280` both run every spec.
+- Import `test` from `e2e/fixtures.ts`. It fails a test on an axe violation (WCAG 2.2 AA) or a console error.
+- The tests run the production build with the mock API. Never call a real service.
 
 ## 6. When a test may be skipped
 

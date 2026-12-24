@@ -52,7 +52,6 @@ Option 1.
 - Session replay is off. The search term is removed from each URL before it is sent, because the filters
   are in the URL (ADR 0004).
 - `web-vitals` is not added. The Sentry SDK measures them.
-- Task 003 adds the logger and the Sentry sink, task 005 the payments events, and task 009 the error boundary.
 
 **Why Sentry.** It is built around errors: each problem is one entry, with its cause, how often it happens,
 and who it affects. We can use it on the first day, with no dashboard to build.

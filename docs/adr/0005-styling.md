@@ -8,7 +8,7 @@ Date: 2026-12-22
 The page needs a consistent look that matches the design screenshots. The starter came with two different
 tools for this:
 
-- **Tailwind.** Short class names in the markup. The page header used it, and the README names it.
+- **Tailwind.** Short class names in the markup. The page header used it, and the starter's README names it.
 - **styled-components.** Styles written in JavaScript. A file of ready-made parts used it: the table, the
   buttons, the badge and the message boxes.
 
@@ -21,7 +21,7 @@ download and run in the browser.
 ## Decision drivers
 
 - One styling system. Two systems mean two places to look for each style.
-- The README lists Tailwind for styling. It does not list styled-components.
+- The starter's README (`docs/challenge.md`) lists Tailwind for styling. It does not list styled-components.
 - A strict Content Security Policy.
 - The page matches the design screenshots.
 

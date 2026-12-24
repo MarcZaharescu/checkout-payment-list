@@ -36,9 +36,6 @@ If Playwright says that the browser is missing, that is a FAIL. Ask the owner to
 | `step7-combined`     | `pay_134` + USD → Search → request has both params; rows match both   | 011  |
 | `step8-pagination`   | Previous disabled → Next → "Page 2", other rows → Previous → "Page 1" | 012  |
 
-A step that is not built yet is marked `test.fixme`, and the run shows it as skipped. Report it as "not built". The
-task that builds the step removes the mark.
-
 ## 3. Write a spec
 
 - Import `test` and `expect` from `e2e/fixtures.ts`, not from Playwright. That `test` also fails on an axe violation
