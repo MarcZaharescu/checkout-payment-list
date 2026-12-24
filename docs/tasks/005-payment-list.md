@@ -26,7 +26,7 @@ dates and statuses. Tests in a real browser prove it on a phone and on a desktop
   - The client always sends `page=1&pageSize=5` on load (the mock defaults to 10 rows).
   - Show the payments in the order of the API (the mock does not sort by date).
   - Amount: `amount.toFixed(2)`, no symbol. Date: date-fns `dd/MM/yyyy, HH:mm:ss`, local time (same as the contract test's helper).
-  - `clientId` is optional (no mock record has it). `status` is a string (a new status must not break the list).
+  - `clientId` is not in the type (no mock record has it, and the app does not use it). `status` is the union `PaymentStatus`; `StatusBadge` shows an unknown status in grey, so a new one does not break the list.
   - `refunded` is neutral grey (a refund is not a failure).
   - Tailwind only (ADR 0005). `src/components/components.tsx`, `styled-components` and its types stay removed.
   - With `styled-components` gone, remove the `sha256-47DEQ...` value from `style-src` in `vercel.json`. Only that library needs it.

@@ -26,6 +26,7 @@ export async function search(page: Page, text: string) {
 
 /** The text of each cell below a header. */
 export async function columnValues(page: Page, header: string) {
+  await expect(dataRows(page).first()).toBeVisible();
   const headers = await page.getByRole("columnheader").allTextContents();
   const index = headers.findIndex((text) => text.trim() === header);
   if (index === -1) throw new Error(`No column "${header}"`);

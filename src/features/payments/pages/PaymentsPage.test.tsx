@@ -270,3 +270,77 @@ test("opens a link with an unknown currency with all payments", async () => {
   expect(currencySelect()).toHaveDisplayValue(I18N.CURRENCIES_OPTION);
   await waitFor(() => expect(new Set(currencies()).size).toBeGreaterThan(1));
 });
+
+const searchFor = (term: string) =>
+  userEvent.type(searchBox(), `${term}{Enter}`);
+const pickCurrency = (currency: string) =>
+  userEvent.selectOptions(currencySelect(), currency);
+
+test.each([
+  [
+    "a search, then a currency",
+    async () => {
+      await searchFor("pay_134");
+      await pickCurrency("USD");
+    },
+  ],
+  [
+    "a currency, then a search",
+    async () => {
+      await pickCurrency("USD");
+      await searchFor("pay_134");
+    },
+  ],
+])(
+  "sends both filters in one request and shows only matching rows after %s",
+  async (_name, applyFilters) => {
+    let lastParams = new URLSearchParams();
+    server.events.on("request:start", ({ request }) => {
+      lastParams = new URL(request.url).searchParams;
+    });
+    renderPage();
+
+    await applyFilters();
+
+    await waitFor(() => expect(paymentIds()).toEqual(["pay_134_1"]));
+    expect(currencies()).toEqual(["USD"]);
+    expect(lastParams.get("search")).toBe("pay_134");
+    expect(lastParams.get("currency")).toBe("USD");
+  },
+);
+
+test("shows the 2 EUR payments of pay_205", async () => {
+  renderPage();
+
+  await searchFor("pay_205");
+  await pickCurrency("EUR");
+
+  await waitFor(() =>
+    expect(paymentIds()).toEqual(["pay_205_2", "pay_205_13"]),
+  );
+  expect(currencies()).toEqual(["EUR", "EUR"]);
+});
+
+test("keeps the newer rows when a slow older response arrives after them", async () => {
+  let olderResponseSent = false;
+  server.use(
+    http.get(`*${API_URL}`, async ({ request }) => {
+      const { searchParams } = new URL(request.url);
+      if (searchParams.get("search") && !searchParams.get("currency")) {
+        await delay(300);
+        olderResponseSent = true;
+      }
+    }),
+  );
+  renderPage();
+
+  await searchFor("pay_205");
+  await pickCurrency("EUR");
+  await waitFor(() => expect(paymentIds()).toHaveLength(2));
+  expect(olderResponseSent).toBe(false);
+
+  await waitFor(() => expect(olderResponseSent).toBe(true));
+  await act(() => delay(50));
+
+  expect(paymentIds()).toEqual(["pay_205_2", "pay_205_13"]);
+});
