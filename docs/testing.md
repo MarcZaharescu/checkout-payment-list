@@ -68,8 +68,3 @@ unit test of `formatDate` must not depend on the machine, so it sets `process.en
 | `npm run test:e2e`             | the built app in Chromium at 375 and 1280 px, with axe and console checks | S8 of each task, and CI (ADR 0007) |
 
 `npm test` runs `npm install` first (starter script). Use `npx vitest run` in loops.
-
-## Baseline on 22 December 2026
-
-On the untouched starter: 11 of 11 step tests fail, `npm run lint` reports 7 errors and 1 warning, and
-`npm run typecheck` reports 2 errors (unused `React` imports). All of them pass now, and so does `npm run check`.

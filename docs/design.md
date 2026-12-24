@@ -78,11 +78,9 @@ The badge always shows its text, so colour is not the only signal.
 ## Colours
 
 The values come from the starter's ready-made parts (for example **Search** `rgb(61, 108, 209)`, error box
-`#fee2e2` and `#b91c1c`). Task 005 removed those parts, and we use Tailwind (ADR 0005).
-Check contrast with axe: the grey **Clear Filters** button (`#6b7280` on white text) is close to the
-4.5:1 limit.
-
-Values to keep from the starter parts, for the Tailwind classes:
+`#fee2e2` and `#b91c1c`). Those parts are gone, and Tailwind classes follow their values (ADR 0005).
+The browser tests check the contrast with axe. The grey **Clear Filters** button (white text on `#6b7280`) is close
+to the 4.5:1 limit.
 
 | Part             | Values                                                                                       |
 | ---------------- | -------------------------------------------------------------------------------------------- |

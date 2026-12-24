@@ -16,7 +16,7 @@ payments.
 - Contract: `docs/challenge.md` step 2; `src/App.test.tsx` "Step 2"; `npm run test:step2`; screenshots `docs/wireframes/search_by_payment_id.png`, `docs/wireframes/search_by_payment_id_with_search.png`
 - Evidence: the test finds the input by placeholder `I18N.SEARCH_PLACEHOLDER` or role `searchbox` named `I18N.SEARCH_LABEL`, and the button by role `button` named `I18N.SEARCH_BUTTON`.
 - Decisions already made:
-  - The input holds a draft. Only submit (button or Enter) sends `search` (docs/flow.md).
+  - The input holds a draft. Only submit (button or Enter) sends `search` (docs/architecture.md).
   - `<form role="search">`, `<input type="search" aria-label={I18N.SEARCH_LABEL}>`.
   - Submit resets the page to 1.
   - The submitted search and the page live in the URL (ADR 0004). `useFilters` parses, validates and writes them.

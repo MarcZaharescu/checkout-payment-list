@@ -22,12 +22,12 @@ pstack is the process layer. This repo adds a thin frontend layer: six project s
 
 Small task rule: if you can describe the diff in one sentence, skip S1 and S5.
 
-## Before the first task
+## Before a task
 
-1. Accept the ADRs in `docs/adr/` that the tasks name. A task whose ADR is `Proposed` cannot start.
-2. Playwright is installed (ADR 0007). On a new machine, run `npm ci --prefix e2e`, then
+1. The ADRs that the task names are `Accepted`. A task whose ADR is `Proposed` cannot start.
+2. On a new machine, run `npm ci`. For the browser tests (ADR 0007), also run `npm ci --prefix e2e`, then
    `npx playwright install chromium` in `e2e/`.
-3. Run `npx vitest run` and `npm run check` to see the baseline (`docs/testing.md`).
+3. `npm run check` passes before you start.
 
 ## Deterministic gates
 

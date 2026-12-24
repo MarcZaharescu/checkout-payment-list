@@ -73,6 +73,38 @@ src/
 	types/payment.ts
 ```
 
+## From input to screen
+
+How a user action becomes a request, and how the response becomes a screen. The reasons for this behaviour are in
+[Design choices](prd.md#design-choices) in the PRD.
+
+```mermaid
+flowchart TD
+	Load([Page load]) --> Filters
+	Type[User types in the search input] --> Draft[draft search term<br/>no request]
+	Draft -->|Search button or Enter| Submit[submitted search = draft]
+	Pick[User picks a currency] --> Cur[currency = choice]
+	Clear[User clicks Clear Filters] --> Reset[search = empty, currency = empty]
+	Next[User clicks Next or Previous] --> Page[page = page ± 1]
+
+	Submit --> Page1[page = 1]
+	Cur --> Page1
+	Reset --> Page1
+	Page1 --> Filters
+	Page --> Filters
+
+	Filters[filters: search, currency, page] --> Params[toQueryParams<br/>search, currency, page, pageSize=5<br/>empty values left out]
+	Params --> Req[GET /api/payments?...]
+	Req --> API{{MSW handler}}
+
+	API -->|200, rows| Ok[table + pagination]
+	API -->|200, no rows| Empty[empty box<br/>NO_PAYMENTS_FOUND]
+	API -->|404| NF[message box<br/>PAYMENT_NOT_FOUND]
+	API -->|500| SE[message box<br/>INTERNAL_SERVER_ERROR]
+	API -->|401, other, network error| Other[message box<br/>SOMETHING_WENT_WRONG]
+	Req -.->|while waiting| Loading[aria-busy<br/>old rows stay, faded]
+```
+
 ## API contract (client side)
 
 The mock is the API. The client treats it like a real service.

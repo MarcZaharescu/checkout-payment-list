@@ -9,18 +9,6 @@ disable-model-invocation: true
 Run only when the user asks to release. Every step that pushes, deploys or messages anyone outside this
 repo needs the user's explicit confirmation at that moment.
 
-## Not set up yet (fill in when the ADRs are Accepted)
-
-| Item             | Decided in                              | Status   |
-| ---------------- | --------------------------------------- | -------- |
-| Hosting          | `docs/adr/0001-hosting.md`               | Accepted |
-| Packaging        | `docs/adr/0009-packaging.md`             | Accepted |
-| Error monitoring | `docs/adr/0002-observability.md`         | Accepted |
-| Web Vitals sink  | `docs/adr/0002-observability.md`         | Accepted |
-| E2E in CI        | `docs/adr/0007-e2e-tests.md`             | Accepted |
-
-Until these are Accepted, steps marked ⛔ cannot run: stop and tell the user.
-
 ## 1. Before release
 
 - [ ] `npm run check` passes on the head commit. Show the output.

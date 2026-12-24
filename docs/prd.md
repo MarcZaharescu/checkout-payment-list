@@ -20,7 +20,7 @@ Its README (now `docs/challenge.md`) and its contract tests are the requirements
 ## Features
 
 Each feature is one challenge step and one task. The task file holds the Definition of Done.
-Where the challenge left the behaviour open, we made a choice. See [Design choices](#design-choices), DC1 to DC14.
+Where the challenge left the behaviour open, we made a choice. See [Design choices](#design-choices), DC1 to DC15.
 
 | ID  | Feature                         | Task                                     | Contract test            | Status  |
 | --- | ------------------------------- | ---------------------------------------- | ------------------------ | ------- |
@@ -109,6 +109,7 @@ The challenge does not say how to handle these cases. An ADR, where there is one
 | DC12 | F2, F3, F6 | A change of search or currency goes back to page 1.                           | The old page number means nothing in a new list.                                      |      |
 | DC13 | F6, F8     | The old rows stay, faded, until the new rows arrive.                          | The page does not jump, and the fade shows that the rows are old.                     | 0003 |
 | DC14 | F2, F6     | A slow old answer never replaces a newer one.                                 | The rows always match the filters on screen in the end.                               | 0003 |
+| DC15 | F4         | A search or filter with no match shows "Payment not found.". "No payments found." is only for a page past the end. | The API returns 404 for no match. A real API should return an empty list: see `docs/production-strategy.md`. | 0011 |
 
 ## Non-goals
 
@@ -116,7 +117,3 @@ The challenge does not say how to handle these cases. An ADR, where there is one
 - No real backend and no authentication. MSW is the API.
 - No change to the challenge contract: `src/App.test.tsx`, `src/constants/i18n.ts`,
   and `src/mocks/**`. One exception, which the owner asked for: `GO_TO_FIRST_PAGE` in `i18n.ts` (DC10).
-
-## Open questions for the owner
-
-None now.

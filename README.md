@@ -96,8 +96,7 @@ New here? Read the product requirements, then the architecture, then the decisio
 
 | Document                               | What it answers                                                            |
 | -------------------------------------- | -------------------------------------------------------------------------- |
-| [Architecture](docs/architecture.md)   | What are the layers, where does code go, and how does the mock API behave? |
-| [Flow](docs/flow.md)                   | How does a click become a request, and then a screen?                      |
+| [Architecture](docs/architecture.md)   | Where does code go, how does a click become a screen, and how does the mock API behave? |
 | [Tech stack](docs/tech-stack.md)       | Which tools do we use, and why?                                            |
 | [Decisions (ADRs)](docs/adr/README.md) | Which options did we compare, and why did we choose this one?              |
 | [Conventions](docs/conventions.md)     | How do we write code, tests and commits?                                   |

@@ -28,8 +28,4 @@ names the layer that proves it. "Contract" means `src/App.test.tsx`.
 | S21 | screen reader    | open the page                                   | input named "Search payments", select named "Filter by currency", error read as an alert, page change announced | manual |
 | S22 | 375 px phone     | open the page                                   | filter row stacks; table scrolls inside its card                 | verify              |
 
-## Decisions
-
-- S16: a search with no match shows "Payment not found.", because the API returns 404. "No payments found." is
-  only for a page past the end. For a real API, see the contract item in `docs/production-strategy.md`.
-- S3: Enter submits the search. The filters are in a `<form role="search">`.
+The reasons for these behaviours are in [Design choices](prd.md#design-choices) in the PRD.
