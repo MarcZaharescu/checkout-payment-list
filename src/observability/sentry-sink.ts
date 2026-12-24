@@ -35,6 +35,10 @@ function withoutSearchTerm<T>(value: T): T {
 }
 
 const sink: LogSink = ({ name, fields }) => {
+  if (name === "payments.response" && fields.resultKind === "notFound") {
+    Sentry.logger.info("Payment not found", { ...fields });
+    return;
+  }
   if (name !== "payments.response" || fields.resultKind !== "error") {
     Sentry.addBreadcrumb({ category: name, data: { ...fields } });
     return;
@@ -42,7 +46,8 @@ const sink: LogSink = ({ name, fields }) => {
   const { requestId, status, errorName } = fields;
   const cause = `${status ?? "no response"}, ${errorName}`;
   Sentry.captureException(new Error(`Payments request failed (${cause})`), {
-    tags: { requestId },
+    // Sentry can filter by a tag, but not by a context.
+    tags: { requestId, status: status ?? "none" },
     contexts: { payments: { ...fields } },
     fingerprint: [name, cause],
   });
@@ -69,6 +74,7 @@ export function startSentry({ dsn, release, transport }: SentryConfig) {
       sdkProcessingMetadata,
     }),
     beforeSendSpan: withoutSearchTerm,
+    beforeSendLog: withoutSearchTerm,
     beforeBreadcrumb: withoutSearchTerm,
   });
 

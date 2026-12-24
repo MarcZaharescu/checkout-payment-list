@@ -22,9 +22,19 @@ export function createRequestLogger() {
         fields: {
           requestId,
           durationMs: getDurationMs(),
-          resultKind: "ok",
+          resultKind: "success",
           status,
           rowCount,
+        },
+      }),
+    logNotFound: () =>
+      logEvent({
+        name: "payments.response",
+        fields: {
+          requestId,
+          durationMs: getDurationMs(),
+          resultKind: "notFound",
+          status: 404,
         },
       }),
     logError: (status: number | null, errorName: string) =>
@@ -41,4 +51,4 @@ export function createRequestLogger() {
   };
 }
 
-export type LogError = ReturnType<typeof createRequestLogger>["logError"];
+export type RequestLogger = ReturnType<typeof createRequestLogger>;

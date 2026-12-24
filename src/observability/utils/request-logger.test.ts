@@ -41,7 +41,7 @@ test("logs a request and its success with one ID and the duration", () => {
       fields: {
         requestId,
         durationMs: 250,
-        resultKind: "ok",
+        resultKind: "success",
         status: 200,
         rowCount: 5,
       },
@@ -56,6 +56,17 @@ test.each([500, null])("logs an error with the status %s", (status) => {
     {
       name: "payments.response",
       fields: { resultKind: "error", status, errorName: "SomeError" },
+    },
+  ]);
+});
+
+test("logs a search with no match as notFound, not as an error", () => {
+  createRequestLogger().logNotFound();
+
+  expect(entries).toMatchObject([
+    {
+      name: "payments.response",
+      fields: { resultKind: "notFound", status: 404 },
     },
   ]);
 });

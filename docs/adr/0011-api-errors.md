@@ -1,7 +1,7 @@
 # 0011 API errors
 
 Status: Accepted
-Date: 2026-12-22
+Date: 2026-12-22, changed 2026-12-24
 
 ## Context
 
@@ -17,41 +17,47 @@ The user sees "Payment not found." in both cases.
 
 ## Decision drivers
 
-- The error log has real faults only.
-- The types name each case, so the page cannot forget one.
-- One place reads the HTTP status.
+- The code that reads the result is short, with few cases.
+- One rule for each failed request.
+- The error rate has real faults only, and we can still count the searches with no match.
 
 ## Options
 
 1. **Throw on every status that is not a success.** One rule, and common in other projects. But each mistyped
    ID is an error in the log, and a rule for second tries must skip 404.
-2. **Return a 404 as a result, and throw on the rest.** The log stays clean. But a real fault that answers
-   404, such as a wrong API address, looks like "no match".
+2. **Return a 404 as a result, and throw on the rest.** The log stays clean. But there is one more kind of
+   result, and a real fault that answers 404, such as a wrong API address, looks like "no match".
 3. **Never throw. Return every case as a result.** All cases are in the types. But React Query then sees a
    server failure as a good answer: it keeps it, and does not report it.
 
 ## Decision
 
-Option 2. `fetchPayments` returns `ok` or `notFound`. It throws a `PaymentsError` for each other failure:
-other 4xx, 5xx, a network error, or a body that is not valid.
+Option 1. `fetchPayments` returns the payments, or throws a `PaymentsError` with the status: any 4xx or 5xx,
+a network error (`null`), or a body that is not JSON. `ErrorMessage` picks the message from the status.
 
-**Why.** When a search has no match, the API worked and the user got an answer. Other failures give the user
-no answer.
+**The app code treats a 404 as an error. Only the log treats it differently**, because a search with no match is not
+a fault. `handleFailure` logs a 404 as `notFound` and every other failure as `error`. In Sentry, a `notFound` goes to
+Logs and an `error` to Issues.
+
+This replaces option 2, which we used in task 008.
+
+**Why.** The page has two outcomes, success and error, and one table from status to message. A 404 is
+special only in the log.
 
 **Why not the others:**
 
-- **Throw on everything** makes each mistyped ID look like a fault, and real faults are hard to see. It is
-  the better choice when a 404 is never expected.
+- **A 404 as a result** adds a type and a branch for a case that only changes the message.
 - **Never throw** hides real failures from React Query.
 
 ## Consequences
 
 Positive:
 
-- A 404 counts as a success in our metrics (ADR 0002).
-- If second tries come on later, 404 never gets one.
+- A new message for a status is one line in one table.
+- A mistyped ID does not raise the error rate.
 
 Negative:
 
-- A wrong API address can show "Payment not found." to every user. The client logs the status of each
-  answer, so a rise in 404s is visible.
+- A wrong API address, which answers 404, is not in the errors. Watch the share of `notFound` for a jump
+  (`docs/observability.md`).
+- If second tries come on later, they must skip 404.

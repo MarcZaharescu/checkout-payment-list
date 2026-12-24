@@ -21,18 +21,20 @@ Each event is one structured object, not a free-text string.
 | Event                    | When                                     | Fields                                                        |
 | ------------------------ | ---------------------------------------- | ------------------------------------------------------------- |
 | `payments.request`       | the client sends `GET /api/payments`     | `requestId`, `hasSearch`, `currency`, `page`, `pageSize`      |
-| `payments.response`      | the request ends, with or without a response | `requestId`, `durationMs`, `resultKind`, `status`, and `rowCount` (`ok`) or `errorName` (`error`) |
+| `payments.response`      | the request ends, with or without a response | `requestId`, `durationMs`, `resultKind`, `status`, and `rowCount` (`success`) or `errorName` (`error`) |
 | `ui.filter_changed`      | the user submits a search, picks a currency, clears, or pages | `action`, `page`                         |
 | `ui.render_error`        | the error boundary catches an error      | `errorName`, `message`, `componentStack`                      |
 | `web_vitals`             | LCP, INP, CLS are final                  | `name`, `value`, `rating`                                     |
 
 Each event in Sentry also carries `release`: the git SHA of the Vercel build, or `local` for other builds.
 
-A request ends as `ok` or `error`. A 404 is `ok` with `status: 404`. An `error` is a 4xx or 5xx other than 404, a
+A request ends as `success`, `notFound` (a 404) or `error`. An `error` is any other 4xx or 5xx, a
 body that is not JSON, or no response (`status: null`).
 
 In Sentry, a `payments.response` with `resultKind: "error"` is an error.
-Every other event is a breadcrumb, the short history that Sentry shows with an error. A 404 is not an error (ADR 0011).
+Each error has a `status` tag, to filter by. With `resultKind: "notFound"`, it goes to Sentry Logs as info: we can
+search and count it, and it is not in the error rate (ADR 0011).
+Every other event is a breadcrumb, the short history that Sentry shows with an error.
 
 ## What never to emit
 
@@ -53,8 +55,8 @@ The `frontend-security` skill checks these rules in review.
 
 ```mermaid
 flowchart LR
-	Client[payments-client.ts] -->|log.event| Logger[observability/logger.ts]
-	Boundary[ErrorBoundary.tsx] -->|log.error| Logger
+	Client[payments-client.ts] -->|logEvent| Logger[observability/logger.ts]
+	Boundary[ErrorBoundary.tsx] -->|logEvent| Logger
 	Logger --> Sink{{sink}}
 	Sink --> Console[console in dev]
 	Sink --> Vendor[Sentry, if VITE_SENTRY_DSN is set]
@@ -69,20 +71,18 @@ flowchart LR
 - The id is not sent to the API, because the mock does not read it. When a real backend can log it, send it as the
   `X-Request-Id` header.
 - `ErrorBoundary` wraps `PaymentsPage`. It shows `I18N.SOMETHING_WENT_WRONG` and reports the error.
-- React Query reports through a `QueryCache` `onError` callback, so failed queries
-  reach the logger in one place.
 
 ## Success metrics
 
 | Question                      | Metric                             | First target           |
 | ----------------------------- | ---------------------------------- | ---------------------- |
-| Do searches work?             | `ok` ÷ all requests | 99.5 %                 |
+| Do searches work?             | `success` ÷ (`success` + `error`)  | 99.5 %                 |
 | Is it fast enough?            | p95 of `durationMs`                | under 1,000 ms         |
 | Does the page stay up?        | sessions with no crash             | 99.9 %                 |
 | Does it feel quick?           | LCP, INP, CLS at p75               | "good" range           |
-| Do users find what they need? | `status: 404` ÷ all requests       | none; watch for a jump |
+| Do users find what they need? | `notFound` ÷ all requests          | none; watch for a jump |
 
-A 404 is a success for the system. A jump in it can still mean a fault, such as a wrong API address.
+A 404 is most often a mistyped ID. A jump in it can mean a fault, such as a wrong API address.
 
 ## Alerts and dashboards (when it is hosted)
 

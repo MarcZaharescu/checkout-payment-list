@@ -1,6 +1,6 @@
 # 009 Server error
 
-Status: To do
+Status: In progress
 Needs: 008
 ADRs: 0002, 0003, 0005, 0011
 
@@ -14,9 +14,11 @@ When the server fails, the user sees a clear message, the failure is reported, a
 - Pattern to copy: the not-found path from task 008
 - Contract: README step 5; `src/App.test.tsx` "Step 5"; `npm run test:step5`; screenshot `docs/wireframes/internal_server_error.png`
 - Evidence: `search=pay_500` returns 500. `search=401` returns 401. `retry: false` in `src/App.tsx`.
-- To decide: after an error, **Search** with the same term sends no request, because the query key is the same.
-  Proposal: call `refetch()` when the submitted term did not change.
 - Decisions already made:
+  - A 404 is an error for the page: `usePayments` has only `loading`, `success` and `error`. The log keeps it apart as
+    `notFound`, so it is not in the error rate (ADR 0011, changed in this task).
+  - **Search** with the same term sends a new request: the page calls `refetch()` when the submitted term did not
+    change, because the query key is the same.
   - 500 → `I18N.INTERNAL_SERVER_ERROR`. 401, other statuses, a network error, or a body that is not JSON → `I18N.SOMETHING_WENT_WRONG`.
   - An `ErrorBoundary` around the feature shows `I18N.SOMETHING_WENT_WRONG` and emits `ui.render_error`.
   - Failed requests emit `payments.response` with `resultKind: "error"`, and `status: null` if no response arrived (docs/observability.md).
@@ -29,18 +31,18 @@ When the server fails, the user sees a clear message, the failure is reported, a
 
 ## Definition of Done
 
-- [ ] D1 Search `pay_500` → "Internal server error. Please try again later." (RTL + contract)
-- [ ] D2 Search `401` → "Something went wrong!" (RTL)
-- [ ] D3 A network error (`server.use` with `HttpResponse.error()`) → "Something went wrong!" (unit + RTL)
-- [ ] D4 A 200 with a body that is not JSON → `error` (unit)
-- [ ] D5 A component that throws inside the boundary shows "Something went wrong!" and emits `ui.render_error` (RTL)
-- [ ] D6 A 500 emits `payments.response` with `status: 500`, `resultKind: "error"` (unit, memory sink)
+- [x] D1 Search `pay_500` → "Internal server error. Please try again later." (RTL + contract)
+- [x] D2 Search `401` → "Something went wrong!" (RTL)
+- [x] D3 A network error (`server.use` with `HttpResponse.error()`) → "Something went wrong!" (unit + RTL)
+- [x] D4 A 200 with a body that is not JSON → `error` (unit)
+- [x] D5 A component that throws inside the boundary shows "Something went wrong!" and emits `ui.render_error` (RTL)
+- [x] D6 A 500 emits `payments.response` with `status: 500`, `resultKind: "error"` (unit, memory sink)
 - [ ] D7 keyboard and screen reader work (axe clean, WCAG 2.2 AA)
-- [ ] D8 `npm run test:step1` to `test:step5` pass
+- [x] D8 `npm run test:step1` to `test:step5` pass
 - [ ] D9 tests cover each item; `npm run check` passes
 - [ ] D10 the commit is on the current branch. Nobody pushes
-- [ ] D11 `npm run test:ci` also runs step 5: change its last part to `-t "Step [1-5]:"`
-- [ ] D12 The `test.fixme` mark is gone from `e2e/step5-server-error.spec.ts`, and the spec passes at both sizes (e2e)
+- [x] D11 `npm run test:ci` also runs step 5: change its last part to `-t "Step [1-5]:"`
+- [x] D12 The `test.fixme` mark is gone from `e2e/step5-server-error.spec.ts`, and the spec passes at both sizes (e2e)
 
 ## Verification
 

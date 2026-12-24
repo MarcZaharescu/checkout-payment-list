@@ -27,7 +27,7 @@ Each layer imports only from the layers below it.
 | Page           | `src/features/payments/pages/PaymentsPage.tsx` | Composes the feature. `src/App.tsx` imports it. No fetch logic.      |
 | Components     | `src/features/payments/components/`      | Table, filters, pagination, status badge, message box. Props in, events out. |
 | State and data | `src/features/payments/api/use-payments.ts`, `src/features/payments/lib/use-filters.ts` | The filter state and the fetch state.          |
-| API client     | `src/features/payments/api/payments-client.ts` | Builds the request, maps the HTTP status to a result, types the body. |
+| API client     | `src/features/payments/api/payments-client.ts` | Builds the request, throws a `PaymentsError` for a failed request, types the body. |
 | Pure logic     | `src/features/payments/lib/`             | `formatAmount`, `formatDate`, `toQueryParams`, page math.            |
 | Domain types   | `src/types/payment.ts`                   | `Payment`, `PaymentSearchResponse`. The mock data imports from here. |
 | Observability  | `src/observability/`                     | Logger, error boundary, Web Vitals. See `docs/observability.md`.     |
@@ -40,8 +40,8 @@ src/
 	App.tsx                          QueryClientProvider + layout
 	features/payments/
 		config.ts                        PAGE_SIZE = 5
-		api/payments-client.ts           fetchPayments(filters, signal) → PaymentsResult, throws PaymentsError
-		api/use-payments.ts              usePayments(filters) → FetchState
+		api/payments-client.ts           fetchPayments(filters) → PaymentSearchResponse, throws PaymentsError
+		api/use-payments.ts              usePayments(filters) → { state, refetch }
 		lib/format.ts                    formatAmount, formatDate
 		lib/query.ts                     toQueryParams(filters)
 		lib/filters-url.ts               reads, checks and writes the filters in the URL (ADR 0004)
@@ -53,9 +53,10 @@ src/
 		components/Pagination/index.tsx
 		components/StatusBadge/index.tsx
 		components/MessageBox/index.tsx
+		components/ErrorMessage/index.tsx   picks the message for an HTTP status
 	observability/
 		logger.ts
-		utils/request-logger.ts         createRequestLogger() → logRequest, logSuccess, logError
+		utils/request-logger.ts         createRequestLogger() → logRequest, logSuccess, logNotFound, logError
 		ErrorBoundary.tsx
 	types/payment.ts
 ```
@@ -71,21 +72,17 @@ The mock is the API. The client treats it like a real service.
 
 **Response 200:** `{ payments: Payment[], total: number, page: number, pageSize: number }`
 
-**Result type.** The client returns an answer or throws a failure (ADR 0011). A 404 is an answer: the API
-uses it for a search with no match. Components never see HTTP.
+**Result type.** The client returns the payments or throws a `PaymentsError` with the HTTP status (ADR 0011).
+A 404 is an error too: the API uses it for a search with no match. Only the log keeps it apart, as `notFound`.
 
 ```ts
-type PaymentsResult =
-	| { kind: "ok"; payments: Payment[]; total: number; page: number; pageSize: number }
-	| { kind: "notFound" };                      // 404
-
 class PaymentsError extends Error {
-	status: number | null;                        // 5xx, 401, other 4xx; null when no response arrived
+	status: number | null;                        // any 4xx or 5xx; null when no response arrived
 }
 
-type FetchState =                               // what usePayments returns
+type FetchState =                               // the state that usePayments returns
 	| { kind: "loading" }
-	| PaymentsResult
+	| { kind: "success"; payments: Payment[]; total: number; page: number; pageSize: number }
 	| { kind: "error"; status: number | null };
 ```
 
@@ -94,9 +91,9 @@ type FetchState =                               // what usePayments returns
 | Fetch state                     | Screen                                     | Text                                |
 | ------------------------------- | ------------------------------------------ | ----------------------------------- |
 | `loading` (first load)          | table area with `aria-busy`, spinner       | none                                |
-| `ok` with rows                  | table and pagination                       | data                                |
-| `ok` with no rows               | empty box                                  | `I18N.NO_PAYMENTS_FOUND`            |
-| `notFound`                      | message box in place of the table          | `I18N.PAYMENT_NOT_FOUND`            |
+| `success` with rows             | table and pagination                       | data                                |
+| `success` with no rows          | empty box                                  | `I18N.NO_PAYMENTS_FOUND`            |
+| `error` with status 404         | message box in place of the table          | `I18N.PAYMENT_NOT_FOUND`            |
 | `error` with status 500         | message box in place of the table          | `I18N.INTERNAL_SERVER_ERROR`        |
 | `error`, other status           | message box in place of the table          | `I18N.SOMETHING_WENT_WRONG`         |
 

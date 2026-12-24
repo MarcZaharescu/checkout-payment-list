@@ -6,7 +6,7 @@ const entry: LogEntry = {
   fields: {
     requestId: "req-1",
     durationMs: 12,
-    resultKind: "ok",
+    resultKind: "success",
     status: 200,
     rowCount: 5,
   },

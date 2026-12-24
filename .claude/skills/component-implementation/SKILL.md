@@ -46,7 +46,7 @@ src/features/payments/components/PaymentsTable/index.test.tsx  RTL + MSW (see fr
 
 ## 4. State and data
 
-- Model fetch state as a discriminated union (`loading | success | empty | notFound | error`), not booleans.
+- Model fetch state as a discriminated union (`loading | success | error`), not booleans.
   Map HTTP status to that union in one place: the API client.
 - Components never call `fetch` or `axios`. Data comes through `src/features/payments/api/`.
 - Filters (`search`, `currency`, `page`) are one object of one type. Changing a filter sets `page` to 1.
