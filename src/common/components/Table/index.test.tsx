@@ -12,9 +12,7 @@ test("has a named scroll area with keyboard focus, column headers and cells", as
   render(
     <Table ariaLabel="Fruit">
       <TableHead>
-        <tr>
-          <TableHeader>Name</TableHeader>
-        </tr>
+        <TableHeader>Name</TableHeader>
       </TableHead>
       <TableBody>
         <TableRow>

@@ -9,6 +9,14 @@ import { openPage } from "@test/payments-page";
 
 setupMockServer();
 
+test("has its title as a level 2 heading", () => {
+  openPage();
+
+  expect(
+    screen.getByRole("heading", { level: 2, name: I18N.PAGE_TITLE }),
+  ).toBeInTheDocument();
+});
+
 test("has aria-busy=true and no table while it loads, then aria-busy=false and 5 payments", async () => {
   server.use(
     http.get(`*${API_URL}`, async () => {
