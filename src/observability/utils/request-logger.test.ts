@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { captureLogsPerTest, requestIdOf } from "@test/capture-logs";
+import { captureLogsPerTest, requestIdOf } from "@test-utils/capture-logs";
 import { createRequestLogger } from "./request-logger";
 
 const entries = captureLogsPerTest();

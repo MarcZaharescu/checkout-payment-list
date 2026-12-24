@@ -24,7 +24,7 @@ export default defineConfig({
       "@features": src("features"),
       "@mocks": src("mocks"),
       "@observability": src("observability"),
-      "@test": src("test"),
+      "@test-utils": src("test-utils"),
     },
   },
   define: {

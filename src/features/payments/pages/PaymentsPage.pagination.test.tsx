@@ -2,7 +2,7 @@ import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import { I18N } from "@constants/i18n";
-import { setupMockServer } from "@test/mock-server";
+import { setupMockServer } from "@test-utils/mock-server";
 import {
   currencies,
   nextButton,
@@ -13,7 +13,7 @@ import {
   previousButton,
   region,
   slowAfterFirstRequest,
-} from "@test/payments-page";
+} from "@test-utils/payments-page";
 
 setupMockServer();
 

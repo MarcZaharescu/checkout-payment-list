@@ -2,13 +2,13 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import { I18N } from "@constants/i18n";
-import { setupMockServer } from "@test/mock-server";
+import { setupMockServer } from "@test-utils/mock-server";
 import {
   failNextRequest,
   openPage,
   paymentIds,
   searchBox,
-} from "@test/payments-page";
+} from "@test-utils/payments-page";
 
 setupMockServer();
 

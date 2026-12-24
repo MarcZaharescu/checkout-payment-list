@@ -10,15 +10,15 @@ Read `docs/testing.md` first. It holds the reasons; this skill holds the rules.
 ## 0. The contract tests are fixed
 
 `src/App.test.tsx` holds the step tests (`describe("App - Step N: …")`). `npm run test:stepN` runs one step.
-They are the challenge contract: never edit them, and never edit `src/constants/i18n.ts`,
-`src/constants/index.ts` or `src/mocks/**` (the PreToolUse hook blocks it). Your own tests go next to the
+They are the challenge contract: never edit them, and never edit `src/constants/i18n.ts`
+or `src/mocks/**` (the PreToolUse hook blocks it). Your own tests go next to the
 code. They add the cases that the step tests leave out (for example, Next disabled on the last page).
 
 ## 1. Map each Done item to one layer
 
 | Done item is about…                                     | Layer       | Tool               | File                                   |
 | ------------------------------------------------------- | ----------- | ------------------ | -------------------------------------- |
-| pure logic (format amount/date, build query, page math) | Unit        | Vitest             | `src/features/payments/lib/*.test.ts`  |
+| pure logic (format amount/date, build query, page math) | Unit        | Vitest             | `src/features/payments/utils/*.test.ts` |
 | the API client (status → result, params sent)           | Unit        | Vitest + MSW node  | `src/features/payments/api/*.test.ts`  |
 | what a user sees/does in one component tree, all states | Integration | Vitest + RTL + MSW | `src/features/payments/**/X.test.tsx` |
 | the whole page against the challenge contract           | Contract    | `src/App.test.tsx` | fixed: run `npm run test:stepN`        |
@@ -61,7 +61,7 @@ The `verify` skill says how to run and write the browser tests.
 - Override per test with `server.use(...)`: one handler for a slow response (loading state), one for an
   error the mock cannot produce (for example a network error).
 - The contract test file calls `server.listen()` with the default `onUnhandledRequest: "warn"`. In your own
-  test files call `setupMockServer()` from `@test/mock-server`, which fails on an unhandled request.
+  test files call `setupMockServer()` from `@test-utils/mock-server`, which fails on an unhandled request.
 - Never mock our own modules (`vi.mock("../api/...")`). Mock HTTP only.
 - React Query: each test renders with `createQueryWrapper()`, a new `QueryClient` with `retry: false` (the contract tests need it, see
   `src/App.tsx`), so cache state does not leak between tests.

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import { I18N } from "@constants/i18n";
-import { captureLogsPerTest } from "@test/capture-logs";
+import { captureLogsPerTest } from "@test-utils/capture-logs";
 import { ErrorBoundary } from "./ErrorBoundary";
 
 const entries = captureLogsPerTest();

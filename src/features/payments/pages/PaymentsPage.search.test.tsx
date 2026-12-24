@@ -4,13 +4,13 @@ import { delay } from "msw";
 import { expect, test } from "vitest";
 import { I18N } from "@constants/i18n";
 import { server } from "@mocks/node";
-import { setupMockServer } from "@test/mock-server";
+import { setupMockServer } from "@test-utils/mock-server";
 import {
   clearButton,
   openPage,
   paymentIds,
   searchBox,
-} from "@test/payments-page";
+} from "@test-utils/payments-page";
 
 setupMockServer();
 

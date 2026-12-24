@@ -5,7 +5,8 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
-const TEST_FILE_RE = /(^|\/)(tests\/|src\/test\/)|\.(test|spec)\.[cm]?[jt]sx?$/;
+const TEST_FILE_RE =
+  /(^|\/)(tests\/|src\/test-utils\/)|\.(test|spec)\.[cm]?[jt]sx?$/;
 const MARKER_RE =
   /\b(?:it|test|describe)\.(only|skip|todo|fixme)\b|\b(?:xit|xdescribe|fit|fdescribe)\(/g;
 const ASSERT_RE = /\bexpect(?:\.poll)?\(|\bassert\w*\(/g;

@@ -1,7 +1,7 @@
 import { Button } from "@common/components/Button";
 import { PaginationRow } from "@common/components/PaginationRow";
 import { I18N } from "@constants/i18n";
-import { hasNext, hasPrevious } from "@features/payments/lib/pages";
+import { hasNext, hasPrevious } from "@features/payments/utils/pagination";
 
 export interface PaginationProps {
   page: number;

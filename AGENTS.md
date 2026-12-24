@@ -13,7 +13,7 @@ task runner: `python3 scripts/run_tasks.py --dry-run` | its tests: `python3 -m u
 ## Rules
 
 1. Run `npm run check` before you say that you are done. Show the output.
-2. Never edit the challenge contract: `src/App.test.tsx`, `src/constants/i18n.ts`, `src/constants/index.ts`,
+2. Never edit the challenge contract: `src/App.test.tsx`, `src/constants/i18n.ts`,
    `src/mocks/**`, `public/mockServiceWorker.js`. The PreToolUse hook blocks it. If one seems wrong, stop and tell the user.
 3. Every user-facing string comes from `I18N` in `src/constants/i18n.ts`. The contract tests match the exact text.
 4. Tests never call a real service. They talk to MSW.

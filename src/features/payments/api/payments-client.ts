@@ -1,12 +1,11 @@
-import { API_URL } from "@constants";
+import { API_URL, PAGE_SIZE } from "@constants";
 import {
   createRequestLogger,
   type RequestLogger,
 } from "@observability/utils/request-logger";
 import type { PaymentSearchResponse } from "@app-types/payment";
-import { PAGE_SIZE } from "@features/payments/config";
-import type { Filters } from "@features/payments/lib/filters";
-import { toQueryParams } from "@features/payments/lib/query";
+import type { Filters } from "@features/payments/utils/filters";
+import { toQueryParams } from "@features/payments/utils/query";
 
 export class PaymentsError extends Error {
   readonly status: number | null;

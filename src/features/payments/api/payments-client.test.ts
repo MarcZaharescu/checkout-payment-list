@@ -2,9 +2,9 @@ import { http, HttpResponse } from "msw";
 import { describe, expect, test } from "vitest";
 import { API_URL } from "@constants";
 import { server } from "@mocks/node";
-import { NO_FILTERS } from "@features/payments/lib/filters";
-import { captureLogsPerTest, requestIdOf } from "@test/capture-logs";
-import { setupMockServer } from "@test/mock-server";
+import { NO_FILTERS } from "@features/payments/utils/filters";
+import { captureLogsPerTest, requestIdOf } from "@test-utils/capture-logs";
+import { setupMockServer } from "@test-utils/mock-server";
 import { fetchPayments } from "./payments-client";
 
 setupMockServer();

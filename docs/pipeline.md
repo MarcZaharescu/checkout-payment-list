@@ -44,7 +44,7 @@ commits on the current branch and never pushes. `main` gets one commit for each 
 
 | Gate                 | Where                               | What it does                                                                         |
 | -------------------- | ----------------------------------- | ------------------------------------------------------------------------------------ |
-| PreToolUse contract  | `.claude/hooks/test-lock.mjs`       | Always blocks writes to `src/App.test.tsx`, `src/constants/i18n.ts`, `src/constants/index.ts`, `src/mocks/**`, `public/mockServiceWorker.js`. |
+| PreToolUse contract  | `.claude/hooks/test-lock.mjs`       | Always blocks writes to `src/App.test.tsx`, `src/constants/i18n.ts`, `src/mocks/**`, `public/mockServiceWorker.js`. |
 | PreToolUse test lock | `.claude/hooks/test-lock.mjs`       | While `.claude/tests.lock` exists, blocks writes to test files and to the lock.      |
 | PostToolUse          | `.claude/hooks/format-and-lint.mjs` | Prettier (ADR 0006) and ESLint `--fix` on the edited file. Lint errors go back to the agent. |
 | Stop                 | `.claude/hooks/typecheck.mjs`       | `tsc -b`. Errors block the stop once for each turn.                                  |

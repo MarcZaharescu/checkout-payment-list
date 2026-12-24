@@ -20,26 +20,27 @@ Its README and contract tests are the requirements.
 ## Features
 
 Each feature is one challenge step and one task. The task file holds the Definition of Done.
+Where the challenge left the behaviour open, we made a choice. See [Design choices](#design-choices), DC1 to DC14.
 
 | ID  | Feature                         | Task                                     | Contract test            | Status  |
 | --- | ------------------------------- | ---------------------------------------- | ------------------------ | ------- |
-| F1  | Payment list table              | `docs/tasks/005-payment-list.md`         | `npm run test:step1`     | Planned |
-| F2  | Search by payment ID            | `docs/tasks/006-search-by-id.md`         | `npm run test:step2`     | Planned |
-| F3  | Clear filters                   | `docs/tasks/007-clear-filters.md`        | `npm run test:step3`     | Planned |
-| F4  | Payment not found (404)         | `docs/tasks/008-payment-not-found.md`    | `npm run test:step4`     | Planned |
-| F5  | Server error (500)              | `docs/tasks/009-server-error.md`         | `npm run test:step5`     | Planned |
-| F6  | Currency filter                 | `docs/tasks/010-currency-filter.md`      | `npm run test:step6`     | Planned |
-| F7  | Combined search and currency    | `docs/tasks/011-combined-filters.md`     | `npm run test:step7`     | Planned |
-| F8  | Pagination                      | `docs/tasks/012-pagination.md`           | `npm run test:step8`     | Planned |
+| F1  | Payment list table              | `docs/tasks/005-payment-list.md`         | `npm run test:step1`     | Built   |
+| F2  | Search by payment ID            | `docs/tasks/006-search-by-id.md`         | `npm run test:step2`     | Built   |
+| F3  | Clear filters                   | `docs/tasks/007-clear-filters.md`        | `npm run test:step3`     | Built   |
+| F4  | Payment not found (404)         | `docs/tasks/008-payment-not-found.md`    | `npm run test:step4`     | Built   |
+| F5  | Server error (500)              | `docs/tasks/009-server-error.md`         | `npm run test:step5`     | Built   |
+| F6  | Currency filter                 | `docs/tasks/010-currency-filter.md`      | `npm run test:step6`     | Built   |
+| F7  | Combined search and currency    | `docs/tasks/011-combined-filters.md`     | `npm run test:step7`     | Built   |
+| F8  | Pagination                      | `docs/tasks/012-pagination.md`           | `npm run test:step8`     | Built   |
 
 Setup tasks come before and after the features. They add no feature.
 
 | Task                                     | What it adds                                | Status  |
 | ---------------------------------------- | ------------------------------------------- | ------- |
-| `docs/tasks/001-hosting.md`              | Private Vercel previews with mock payments  | Planned |
-| `docs/tasks/002-github-actions.md`       | Checks on each push                         | Planned |
-| `docs/tasks/003-sentry.md`               | Faults of the page in Sentry                | Planned |
-| `docs/tasks/004-e2e-playwright-setup.md` | Browser tests with the Playwright runner    | Planned |
+| `docs/tasks/001-hosting.md`              | Private Vercel previews with mock payments  | Built   |
+| `docs/tasks/002-github-actions.md`       | Checks on each push                         | Built   |
+| `docs/tasks/003-sentry.md`               | Faults of the page in Sentry                | Built   |
+| `docs/tasks/004-e2e-playwright-setup.md` | Browser tests with the Playwright runner    | Built   |
 | `docs/tasks/013-docker.md`               | The same app as a Docker image              | Planned |
 
 ### F1 Payment list table
@@ -69,6 +70,7 @@ Setup tasks come before and after the features. They add no feature.
 ### F5 Server error
 
 - A 500 shows "Internal server error. Please try again later." in place of the table. The filters stay.
+- Any other failure, such as no network, shows "Something went wrong!" (DC8).
 
 ### F6 Currency filter
 
@@ -85,15 +87,36 @@ Setup tasks come before and after the features. They add no feature.
 - **◀ Previous**, "Page N", and **Next ▶** below the table.
 - **◀ Previous** is disabled on page 1. **Next ▶** is disabled on the last page (`page * pageSize >= total`).
 - Each page shows different payments. Going back shows the earlier page again.
+- A page past the end shows "No payments found." and a button to page 1 (DC10).
+
+## Design choices
+
+The challenge does not say how to handle these cases. An ADR, where there is one, has the other options.
+
+| ID   | Feature    | Design choice                                                                 | Why                                                                                   | ADR  |
+| ---- | ---------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ---- |
+| DC1  | F1         | An empty customer or currency shows "—". Amounts have no thousands separator. | An empty cell looks like a fault. No screenshot shows a separator.                    |      |
+| DC2  | F1         | `refunded` and any unknown status get a grey badge. The badge always has text. | A refund is not a failure, and a new status from the API must not break the list.     |      |
+| DC3  | F1         | On a narrow screen the table scrolls inside its card, also with the keyboard. | All six columns stay, and the page itself does not move sideways.                     |      |
+| DC4  | F2, F6, F8 | The search, currency and page are in the URL. An invalid value becomes the default. | Refresh, back and shared links work. Anyone can edit a URL.                     | 0004 |
+| DC5  | F2         | A search has at most 100 characters, in the input and in the URL.             | The two limits agree, so a refresh never loses a search.                              | 0004 |
+| DC6  | F3         | **Clear Filters** moves the focus to the search input.                        | The button disappears, so a keyboard user would lose their place.                     |      |
+| DC7  | F4         | The app treats a 404 as an error. Only the log keeps it apart, as `notFound`. | The page has two outcomes, and a mistyped ID does not raise the error rate.           | 0011 |
+| DC8  | F5         | One general message for every other failure. No automatic retry: a second click on **Search** sends the request again. | The user decides when to try again, and keeps the filters. | 0011 |
+| DC9  | F6         | The select lists all 8 codes in `CURRENCIES`. The README lists 6.             | The README names that file as the source, and the data has `JPY` and `CZK`.           |      |
+| DC10 | F8         | A page past the end shows a message and a button to page 1. It does not redirect. | A redirect needs an effect and a second request for a rare case.                  | 0004 |
+| DC11 | F6, F7     | A currency applies at once, with no **Search** click. It uses the last submitted search, not the text in the input. | A select has no half-typed value. Text that is not submitted never filters. | |
+| DC12 | F2, F3, F6 | A change of search or currency goes back to page 1.                           | The old page number means nothing in a new list.                                      |      |
+| DC13 | F6, F8     | The old rows stay, faded, until the new rows arrive.                          | The page does not jump, and the fade shows that the rows are old.                     | 0003 |
+| DC14 | F2, F6     | A slow old answer never replaces a newer one.                                 | The rows always match the filters on screen in the end.                               | 0003 |
 
 ## Non-goals
 
 - No payment detail view, sorting, export, or editing.
 - No real backend and no authentication. MSW is the API.
 - No change to the challenge contract: `src/App.test.tsx`, `src/constants/i18n.ts`,
-  `src/constants/index.ts`, and `src/mocks/**`.
+  and `src/mocks/**`. One exception, which the owner asked for: `GO_TO_FIRST_PAGE` in `i18n.ts` (DC10).
 
 ## Open questions for the owner
 
-1. `CURRENCIES` has 8 codes (it adds `JPY` and `CZK`). The README lists 6. The plan uses the constant,
-   because the README says the codes are in `src/constants/index.ts`.
+None now.

@@ -3,8 +3,8 @@ import { http, HttpResponse } from "msw";
 import { expect, test } from "vitest";
 import { API_URL } from "@constants";
 import { server } from "@mocks/node";
-import { setupMockServer } from "@test/mock-server";
-import { createQueryWrapper } from "@test/query-wrapper";
+import { setupMockServer } from "@test-utils/mock-server";
+import { createQueryWrapper } from "@test-utils/query-wrapper";
 import { usePayments } from "./use-payments";
 
 setupMockServer();

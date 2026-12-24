@@ -1,4 +1,4 @@
-import { PAGE_SIZE } from "@features/payments/config";
+import { PAGE_SIZE } from "@constants";
 import type { Filters } from "./filters";
 
 export function toQueryParams({

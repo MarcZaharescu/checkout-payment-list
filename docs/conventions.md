@@ -8,7 +8,7 @@
   `CURRENCIES`. Text from the URL or the select becomes a `CurrencyFilter` through `parseCurrency`.
 - Use a discriminated union, not several booleans (`kind: "loading" | "success" | "error"`).
 - Trust the API contract: the API client types the response and does not check its shape at runtime.
-- Pure logic goes in `src/features/payments/lib/` and gets unit tests. Components stay thin.
+- Pure logic goes in `src/features/payments/utils/` and gets unit tests. Components stay thin.
 - Effects live in a named hook (`usePayments`), never inline in a component. First ask if the effect is
   needed at all.
 - A hook has one job. Return a raw setter only if a change needs nothing else, such as a URL update.
@@ -52,6 +52,7 @@ See `.claude/skills/frontend-test-strategy/SKILL.md` and `docs/testing.md`.
 
 - Never mock our own modules. Mock the HTTP boundary with MSW.
 - No `.only` and no `.skip` in committed tests.
+- Never assert class names. ESLint rejects all three.
 
 ## Commits
 

@@ -1,4 +1,4 @@
-import { MAX_SEARCH_LENGTH } from "@features/payments/config";
+import { MAX_SEARCH_LENGTH } from "@constants";
 import { type Filters, parseCurrency } from "./filters";
 
 /** Anyone can edit the URL, so an invalid value becomes the default (ADR 0004). */

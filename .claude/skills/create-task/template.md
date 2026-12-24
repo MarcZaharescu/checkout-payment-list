@@ -52,7 +52,7 @@ Hard limits on the solution. Start from the AGENTS.md rules; add only what is sp
 
 - Must: <design-system components, conventions>
 - Ask first: <new dependency, API change, message outside this repo>
-- Never: <edit tests after lock, edit src/App.test.tsx, src/constants/*.ts or src/mocks/**, touch generated files>
+- Never: <edit tests after lock, edit src/App.test.tsx, src/constants/i18n.ts or src/mocks/**, touch generated files>
 
 ## Definition of Done
 

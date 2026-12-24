@@ -15,7 +15,7 @@ A finance user picks a currency and sees only the payments in that currency.
 - Contract: README step 6; `src/App.test.tsx` "Step 6"; `npm run test:step6`; screenshot `docs/wireframes/filter_by_currency.png`
 - Evidence: the test finds role `combobox` named `I18N.CURRENCY_FILTER_LABEL` and sets the value `USD` with no Search click.
 - Decisions already made:
-  - Options: "Currencies" (`I18N.CURRENCIES_OPTION`, value `""`), then each code in `CURRENCIES` (8 codes; docs/prd.md, open question 1).
+  - Options: "Currencies" (`I18N.CURRENCIES_OPTION`, value `""`), then each code in `CURRENCIES` (8 codes; docs/prd.md, DC9).
   - A native `<select>`. The contract test changes its value directly, which a custom pop-up list does not support.
   - A change sends the request at once, with the last submitted search, and resets the page to 1.
   - **Clear Filters** also resets the currency, and shows while a currency is set.

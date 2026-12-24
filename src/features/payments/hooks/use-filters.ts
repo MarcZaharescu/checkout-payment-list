@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import type { CurrencyFilter } from "@app-types/payment";
 import { logEvent, type LogEvents } from "@observability/logger";
-import { type Filters, NO_FILTERS } from "@features/payments/lib/filters";
+import { type Filters, NO_FILTERS } from "@features/payments/utils/filters";
 import {
   readFilters,
   pushFiltersIfChanged,
-} from "@features/payments/lib/filters-url";
+} from "@features/payments/utils/filters-url";
 
 type FilterAction = LogEvents["ui.filter_changed"]["action"];
 
