@@ -11,6 +11,8 @@ export interface LogEvents {
   "payments.request": {
     requestId: string;
     hasSearch: boolean;
+    /** Empty for all currencies. */
+    currency: string;
     page: number;
     pageSize: number;
   };
@@ -19,7 +21,7 @@ export interface LogEvents {
     durationMs: number;
   } & RequestOutcome;
   "ui.filter_changed": {
-    action: "search" | "clear";
+    action: "search" | "currency" | "clear";
     page: number;
   };
   "ui.render_error": {

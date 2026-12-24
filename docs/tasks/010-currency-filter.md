@@ -1,6 +1,6 @@
 # 010 Currency filter
 
-Status: To do
+Status: In progress
 Needs: 009
 ADRs: 0003, 0004, 0005
 
@@ -10,7 +10,7 @@ A finance user picks a currency and sees only the payments in that currency.
 
 ## Context
 
-- Where: `PaymentFilters/index.tsx`, `use-filters.ts`, `lib/query.ts`
+- Where: `CurrencySelect/index.tsx`, `PaymentFilters/index.tsx`, `use-filters.ts`, `lib/query.ts`
 - Pattern to copy: the search input in `PaymentFilters/index.tsx`
 - Contract: README step 6; `src/App.test.tsx` "Step 6"; `npm run test:step6`; screenshot `docs/wireframes/filter_by_currency.png`
 - Evidence: the test finds role `combobox` named `I18N.CURRENCY_FILTER_LABEL` and sets the value `USD` with no Search click.
@@ -28,18 +28,18 @@ A finance user picks a currency and sees only the payments in that currency.
 
 ## Definition of Done
 
-- [ ] D1 The select exists with the accessible name "Filter by currency" (RTL + contract)
-- [ ] D2 Choosing USD shows only USD rows (RTL: every Currency cell is USD)
-- [ ] D3 Choosing a currency on page 3 shows page 1 (RTL)
-- [ ] D4 **Clear Filters** appears with a currency set and resets it to "Currencies" (RTL)
-- [ ] D9 Opening `/?currency=USD` selects USD; an unknown code is ignored (RTL + unit)
-- [ ] D5 keyboard and screen reader work (axe clean, WCAG 2.2 AA)
-- [ ] D6 `npm run test:step1` to `test:step6` pass
+- [x] D1 The select exists with the accessible name "Filter by currency" (RTL + contract)
+- [x] D2 Choosing USD shows only USD rows (RTL: every Currency cell is USD)
+- [x] D3 Choosing a currency on page 3 shows page 1 (RTL)
+- [x] D4 **Clear Filters** appears with a currency set and resets it to "Currencies" (RTL)
+- [x] D9 Opening `/?currency=USD` selects USD; an unknown code is ignored (RTL + unit)
+- [x] D5 keyboard and screen reader work (axe clean, WCAG 2.2 AA)
+- [x] D6 `npm run test:step1` to `test:step6` pass
 - [ ] D7 tests cover each item; `npm run check` passes
 - [ ] D8 the commit is on the current branch. Nobody pushes
-- [ ] D10 `npm run test:ci` also runs step 6: change its last part to `-t "Step [1-6]:"`
-- [ ] D12 `payments.request` also has `currency` (unit)
-- [ ] D11 The `test.fixme` mark is gone from `e2e/step6-currency.spec.ts`, and the spec passes at both sizes (e2e)
+- [x] D10 `npm run test:ci` also runs step 6: change its last part to `-t "Step [1-6]:"`
+- [x] D12 `payments.request` also has `currency` (unit)
+- [x] D11 The `test.fixme` mark is gone from `e2e/step6-currency.spec.ts`, and the spec passes at both sizes (e2e)
 
 ## Verification
 

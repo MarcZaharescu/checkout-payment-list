@@ -26,8 +26,23 @@ describe("submitSearch", () => {
 
     const result = submit("  pay_134_1 ");
 
-    expect(result.current.filters).toEqual({ search: "pay_134_1", page: 1 });
+    expect(result.current.filters).toEqual({
+      search: "pay_134_1",
+      currency: "",
+      page: 1,
+    });
     expect(window.location.search).toBe("?search=pay_134_1");
+  });
+
+  test("keeps the currency", () => {
+    window.history.replaceState(null, "", "/?currency=USD");
+
+    const result = submit("pay_1");
+
+    expect(result.current.filters).toMatchObject({
+      search: "pay_1",
+      currency: "USD",
+    });
   });
 
   test("leaves no search in the URL for a term of spaces", () => {
@@ -56,14 +71,37 @@ describe("submitSearch", () => {
   });
 });
 
+describe("selectCurrency", () => {
+  test("keeps the search, goes to page 1, writes the URL and logs the action", () => {
+    window.history.replaceState(null, "", "/?search=pay_1&page=3");
+    const { result } = renderHook(() => useFilters());
+
+    act(() => result.current.selectCurrency("USD"));
+
+    expect(result.current.filters).toEqual({
+      search: "pay_1",
+      currency: "USD",
+      page: 1,
+    });
+    expect(window.location.search).toBe("?search=pay_1&currency=USD");
+    expect(entries).toEqual([
+      { name: "ui.filter_changed", fields: { action: "currency", page: 1 } },
+    ]);
+  });
+});
+
 describe("clearFilters", () => {
   test("empties the filters and the URL, and logs the action", () => {
-    window.history.replaceState(null, "", "/?search=pay_1&page=3");
+    window.history.replaceState(null, "", "/?search=pay_1&currency=USD&page=3");
     const { result } = renderHook(() => useFilters());
 
     act(() => result.current.clearFilters());
 
-    expect(result.current.filters).toEqual({ search: "", page: 1 });
+    expect(result.current.filters).toEqual({
+      search: "",
+      currency: "",
+      page: 1,
+    });
     expect(window.location.href).toBe(`${window.location.origin}/`);
     expect(entries).toEqual([
       { name: "ui.filter_changed", fields: { action: "clear", page: 1 } },
@@ -77,6 +115,10 @@ test("restores the earlier filters when the user goes back", async () => {
   act(() => window.history.back());
 
   await waitFor(() =>
-    expect(result.current.filters).toEqual({ search: "", page: 1 }),
+    expect(result.current.filters).toEqual({
+      search: "",
+      currency: "",
+      page: 1,
+    }),
   );
 });

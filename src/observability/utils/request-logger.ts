@@ -9,12 +9,13 @@ export function createRequestLogger() {
   return {
     logRequest: ({
       hasSearch,
+      currency,
       page,
       pageSize,
     }: Omit<LogEvents["payments.request"], "requestId">) =>
       logEvent({
         name: "payments.request",
-        fields: { requestId, hasSearch, page, pageSize },
+        fields: { requestId, hasSearch, currency, page, pageSize },
       }),
     logSuccess: (status: number, rowCount: number) =>
       logEvent({

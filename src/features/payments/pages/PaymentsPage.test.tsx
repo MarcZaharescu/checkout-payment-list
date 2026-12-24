@@ -217,3 +217,56 @@ test.each([
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   },
 );
+
+const currencySelect = () =>
+  screen.getByRole("combobox", { name: I18N.CURRENCY_FILTER_LABEL });
+const currencies = () =>
+  screen
+    .queryAllByRole("row")
+    .slice(1)
+    .map((row) => row.children[4].textContent);
+const FIVE_USD = Array(5).fill("USD");
+
+test("shows only USD payments from page 1 when the user picks USD on page 3, with no Search click", async () => {
+  window.history.replaceState(null, "", "/?page=3");
+  renderPage();
+  await waitFor(() => expect(paymentIds()).toHaveLength(5));
+  expect(paymentIds()).not.toContain("pay_134_1");
+
+  await userEvent.selectOptions(currencySelect(), "USD");
+
+  await waitFor(() => expect(currencies()).toEqual(FIVE_USD));
+  expect(paymentIds()).toContain("pay_134_1");
+  expect(window.location.search).toBe("?currency=USD");
+});
+
+test("shows Clear Filters with a currency, and a click resets it to Currencies", async () => {
+  renderPage();
+  await waitFor(() => expect(paymentIds()).toHaveLength(5));
+  expect(clearButton()).not.toBeInTheDocument();
+  await userEvent.selectOptions(currencySelect(), "USD");
+
+  await userEvent.click(
+    screen.getByRole("button", { name: I18N.CLEAR_FILTERS }),
+  );
+
+  expect(currencySelect()).toHaveDisplayValue(I18N.CURRENCIES_OPTION);
+  await waitFor(() => expect(new Set(currencies()).size).toBeGreaterThan(1));
+  expect(clearButton()).not.toBeInTheDocument();
+});
+
+test("opens /?currency=USD with USD selected and only USD payments", async () => {
+  window.history.replaceState(null, "", "/?currency=USD");
+  renderPage();
+
+  expect(currencySelect()).toHaveValue("USD");
+  await waitFor(() => expect(currencies()).toEqual(FIVE_USD));
+});
+
+test("opens a link with an unknown currency with all payments", async () => {
+  window.history.replaceState(null, "", "/?currency=XXX");
+  renderPage();
+
+  expect(currencySelect()).toHaveDisplayValue(I18N.CURRENCIES_OPTION);
+  await waitFor(() => expect(new Set(currencies()).size).toBeGreaterThan(1));
+});

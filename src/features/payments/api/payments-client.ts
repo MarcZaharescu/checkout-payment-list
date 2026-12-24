@@ -33,6 +33,7 @@ export async function fetchPayments(
   const logger = createRequestLogger();
   logger.logRequest({
     hasSearch: filters.search !== "",
+    currency: filters.currency,
     page: filters.page,
     pageSize: PAGE_SIZE,
   });
