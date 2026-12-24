@@ -129,3 +129,48 @@ test("shows Clear Filters only after a submit, and a click brings back the full 
   expect(clearButton()).not.toBeInTheDocument();
   expect(window.location.search).toBe("");
 });
+
+test.each(["pay_404", "zzz"])(
+  "shows the alert Payment not found and no table after a search for %s, and keeps the term",
+  async (term) => {
+    renderPage();
+    await waitFor(() => expect(paymentIds()).toHaveLength(5));
+
+    await userEvent.type(searchBox(), `${term}{Enter}`);
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      I18N.PAYMENT_NOT_FOUND,
+    );
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+    expect(searchBox()).toHaveValue(term);
+  },
+);
+
+test.each([
+  [
+    "a new search",
+    async () => {
+      await userEvent.clear(searchBox());
+      await userEvent.type(searchBox(), "pay_134_1{Enter}");
+    },
+    1,
+  ],
+  [
+    "Clear Filters",
+    () =>
+      userEvent.click(screen.getByRole("button", { name: I18N.CLEAR_FILTERS })),
+    5,
+  ],
+])(
+  "replaces the alert with payments after %s",
+  async (_name, recover, count) => {
+    window.history.replaceState(null, "", "/?search=pay_404");
+    renderPage();
+    await screen.findByRole("alert");
+
+    await recover();
+
+    await waitFor(() => expect(paymentIds()).toHaveLength(count));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  },
+);

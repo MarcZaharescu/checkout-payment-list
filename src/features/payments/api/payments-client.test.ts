@@ -38,7 +38,17 @@ describe("fetchPayments", () => {
     server.events.removeAllListeners();
     expect(new URL(url).search).toBe("?page=1&pageSize=5");
     expect(result).toMatchObject({ kind: "ok", total: 77, page: 1 });
-    expect(result.payments).toHaveLength(5);
+    expect(result).toHaveProperty("payments.length", 5);
+  });
+
+  test("returns notFound for a 404, and logs it as an answer with 0 rows", async () => {
+    const result = await fetchPayments({ search: "pay_404", page: 1 });
+
+    expect(result).toEqual({ kind: "notFound" });
+    expect(entries.at(-1)).toMatchObject({
+      name: "payments.response",
+      fields: { resultKind: "ok", status: 404, rowCount: 0 },
+    });
   });
 
   test.each([401, 500])("throws for the status %d", async (status) => {

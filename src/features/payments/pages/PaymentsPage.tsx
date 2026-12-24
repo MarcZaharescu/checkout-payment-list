@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { I18N } from "@constants/i18n";
 import { usePayments } from "@features/payments/api/use-payments";
+import { MessageBox } from "@features/payments/components/MessageBox";
 import { PaymentFilters } from "@features/payments/components/PaymentFilters";
 import { PaymentsTable } from "@features/payments/components/PaymentsTable";
 import { Spinner } from "@features/payments/components/Spinner";
@@ -21,14 +22,18 @@ export const PaymentsPage = () => {
         onSearch={submitSearch}
         onClear={clearFilters}
       />
-      <section
-        aria-labelledby={titleId}
-        aria-busy={state.kind === "loading"}
-        className="overflow-hidden rounded-md border border-gray-200 bg-white"
-      >
-        {state.kind === "loading" && <Spinner />}
-        {state.kind === "ok" && <PaymentsTable payments={state.payments} />}
-      </section>
+      {state.kind === "notFound" ? (
+        <MessageBox>{I18N.PAYMENT_NOT_FOUND}</MessageBox>
+      ) : (
+        <section
+          aria-labelledby={titleId}
+          aria-busy={state.kind === "loading"}
+          className="overflow-hidden rounded-md border border-gray-200 bg-white"
+        >
+          {state.kind === "loading" && <Spinner />}
+          {state.kind === "ok" && <PaymentsTable payments={state.payments} />}
+        </section>
+      )}
     </div>
   );
 };
