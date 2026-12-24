@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, test } from "vitest";
-import { captureLogsPerTest } from "@test/capture-logs";
+import { captureLogsPerTest } from "@test-utils/capture-logs";
 import { useFilters } from "./use-filters";
 
 const entries = captureLogsPerTest();

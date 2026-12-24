@@ -4,8 +4,8 @@ import { expect, test } from "vitest";
 import { API_URL } from "@constants";
 import { I18N } from "@constants/i18n";
 import { server } from "@mocks/node";
-import { setupMockServer } from "@test/mock-server";
-import { openPage } from "@test/payments-page";
+import { setupMockServer } from "@test-utils/mock-server";
+import { openPage } from "@test-utils/payments-page";
 
 setupMockServer();
 

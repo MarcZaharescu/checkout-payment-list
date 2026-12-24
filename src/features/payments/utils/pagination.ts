@@ -1,4 +1,4 @@
-import { PAGE_SIZE } from "@features/payments/config";
+import { PAGE_SIZE } from "@constants";
 
 export function hasPrevious(page: number): boolean {
   return page > 1;

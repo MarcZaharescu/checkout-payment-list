@@ -3,7 +3,7 @@ import {
   useQuery,
   type UseQueryResult,
 } from "@tanstack/react-query";
-import type { Filters } from "@features/payments/lib/filters";
+import type { Filters } from "@features/payments/utils/filters";
 import type { PaymentSearchResponse } from "@app-types/payment";
 import { fetchPayments, PaymentsError } from "./payments-client";
 

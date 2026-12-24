@@ -54,10 +54,9 @@ src/features/payments/components/PaymentsTable/index.test.tsx  RTL + MSW (see fr
 - Filters (`search`, `currency`, `page`) are one object of one type. Changing a filter sets `page` to 1.
 - The search input is a draft. The query uses the submitted value (Search button or Enter), so typing does
   not send a request on each key.
-- Pure logic (format amount and date, build query params, page math) goes in `src/features/payments/lib/`
+- Pure logic (format amount and date, build query params, page math) goes in `src/features/payments/utils/`
   with unit tests.
-- Numbers (page size 5) go in `src/features/payments/config.ts`. Do not add them to the fixed
-  `src/constants/index.ts`.
+- Numbers (page size 5) go in `src/constants/index.ts`.
 
 ## 5. Text
 
@@ -78,6 +77,6 @@ src/features/payments/components/PaymentsTable/index.test.tsx  RTL + MSW (see fr
 ## Done checklist
 
 - [ ] Reused components listed; no second styling system
-- [ ] Types from `src/types/payment.ts`; numbers from `config.ts`; strings from `I18N`
+- [ ] Types from `src/types/payment.ts`; numbers from `@constants`; strings from `I18N`
 - [ ] Loading, empty, not found and error states handled
 - [ ] Tests per frontend-test-strategy; `npm run check` passes

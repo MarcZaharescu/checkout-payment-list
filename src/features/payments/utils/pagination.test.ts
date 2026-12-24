@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { hasNext, hasPrevious } from "./pages";
+import { hasNext, hasPrevious } from "./pagination";
 
 test.each([
   [1, 0, false],

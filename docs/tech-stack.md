@@ -13,7 +13,7 @@ The starter fixes most of the stack. Each other choice has an ADR in `docs/adr/`
 | Tests         | Vitest ^3.1.3, jsdom, Testing Library 16, jest-dom          | `jest` ^29 is installed but no script uses it       |
 | Mock API      | MSW ^2.8.2, worker in `public/mockServiceWorker.js`         | browser in dev, node in tests                       |
 | Dates         | date-fns ^4.1.0                                             | the tests format dates with `format()`              |
-| Lint          | ESLint ^9.21 with typescript-eslint, react-hooks            | `npm run lint`                                      |
+| Lint          | ESLint ^9.21 with typescript-eslint, react-hooks, jsx-a11y  | `npm run lint`                                      |
 | Node          | `.nvmrc` says 24                                            |                                                     |
 | Installed, use open | `@tanstack/react-query` ^5, Tailwind CSS ^3.4 | see the choices below    |
 

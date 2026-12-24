@@ -29,10 +29,10 @@ Each layer imports only from the layers below it.
 | Common components | `src/common/components/`              | Button, input, select, table parts, layout, message box, spinner. They know nothing about payments. |
 | State and data | `src/features/payments/api/use-payments.ts`, `src/features/payments/hooks/` | The filter state and the fetch state.          |
 | API client     | `src/features/payments/api/payments-client.ts` | Builds the request, throws a `PaymentsError` for a failed request, types the body. |
-| Pure logic     | `src/features/payments/lib/`             | `formatAmount`, `formatDate`, `toQueryParams`, page math.            |
+| Pure logic     | `src/features/payments/utils/`           | `formatAmount`, `formatDate`, `toQueryParams`, page math.            |
 | Domain types   | `src/types/payment.ts`                   | `Payment`, `PaymentSearchResponse`. The mock data imports from here. |
 | Observability  | `src/observability/`                     | Logger, error boundary, Web Vitals. See `docs/observability.md`.     |
-| Contract       | `src/constants/`, `src/mocks/`, `src/App.test.tsx` | Fixed by the challenge. Never edit.                          |
+| Contract       | `src/constants/i18n.ts`, `src/mocks/`, `src/App.test.tsx` | Fixed by the challenge. Never edit.                          |
 
 ## Module layout
 
@@ -45,14 +45,13 @@ src/
 		Container/  Title/  FilterRow/  PaginationRow/
 		Table/  TableHead/  TableHeader/  TableBody/  TableRow/  TableCell/
 	features/payments/
-		config.ts                        PAGE_SIZE = 5
 		api/payments-client.ts           fetchPayments(filters) → PaymentSearchResponse, throws PaymentsError
 		api/use-payments.ts              usePayments(filters) → { state, isShowingOldRows, refetch }
-		lib/format.ts                    formatAmount, formatDate
-		lib/filters.ts                   Filters, NO_FILTERS, hasActiveFilters
-		lib/query.ts                     toQueryParams(filters)
-		lib/filters-url.ts               reads, checks and writes the filters in the URL (ADR 0004)
-		lib/pages.ts                     hasPrevious, hasNext
+		utils/format.ts                  formatAmount, formatDate
+		utils/filters.ts                 Filters, NO_FILTERS, parseCurrency, hasActiveFilters
+		utils/query.ts                   toQueryParams(filters)
+		utils/filters-url.ts             reads, checks and writes the filters in the URL (ADR 0004)
+		utils/pagination.ts              hasPrevious, hasNext
 		hooks/use-filters.ts             useFilters() → submitted filters; follows back and forward
 		hooks/use-search-draft.ts        useSearchDraft(submitted) → the text in the search input
 		pages/PaymentsPage.tsx  composition only
@@ -69,7 +68,7 @@ src/
 		logger.ts
 		utils/request-logger.ts         createRequestLogger() → logRequest, logSuccess, logNotFound, logError
 		ErrorBoundary.tsx
-	test/                            shared test helpers: mock server, log capture, query wrapper, payments page
+	test-utils/                      shared test helpers: mock server, log capture, query wrapper, payments page
 	types/payment.ts
 ```
 

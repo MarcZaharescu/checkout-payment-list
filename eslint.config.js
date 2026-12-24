@@ -1,6 +1,7 @@
 import js from "@eslint/js";
 import prettier from "eslint-config-prettier";
 import globals from "globals";
+import jsxA11y from "eslint-plugin-jsx-a11y";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
@@ -25,6 +26,10 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
     },
+  },
+  {
+    ...jsxA11y.flatConfigs.recommended,
+    files: ["src/**/*.tsx"],
   },
   {
     files: ["src/**/*.{ts,tsx}", "e2e/**/*.ts"],
@@ -84,6 +89,27 @@ export default tseslint.config(
         {
           selector: "CallExpression[arguments.0.value=/^D\\d+/]",
           message: "Name the input and the expected result, not the item id.",
+        },
+        {
+          selector:
+            "MemberExpression[property.name=/^(className|classList|toHaveClass)$/]",
+          message: "Assert what the user sees, such as text, role or state.",
+        },
+        {
+          selector:
+            "CallExpression[callee.object.name='vi'][callee.property.name=/^(mock|doMock)$/]:matches([arguments.0.value=/^(\\.|@(app-types|common|constants|features|mocks|observability|test-utils)\\b)/], [arguments.0.source.value=/^(\\.|@(app-types|common|constants|features|mocks|observability|test-utils)\\b)/])",
+          message: "Mock HTTP with MSW, not our own modules.",
+        },
+        {
+          selector:
+            ":matches(MemberExpression[object.name=/^(test|it|describe)$/], MemberExpression[object.property.name='describe'])[property.name=/^(only|todo)$/]",
+          message: "Remove it, so that every test runs.",
+        },
+        {
+          // Playwright's test.skip(condition, reason) is fine, because it skips on one screen size only.
+          selector:
+            ":matches(CallExpression[arguments.0.type=/^(Literal|TemplateLiteral)$/] > MemberExpression.callee, MemberExpression > MemberExpression.object)[object.name=/^(test|it|describe)$/][property.name='skip']",
+          message: "Fix or delete the test. Do not skip it.",
         },
       ],
     },

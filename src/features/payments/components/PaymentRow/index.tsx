@@ -3,7 +3,7 @@ import { TableCell } from "@common/components/TableCell";
 import { TableRow } from "@common/components/TableRow";
 import { I18N } from "@constants/i18n";
 import { StatusBadge } from "@features/payments/components/StatusBadge";
-import { formatAmount, formatDate } from "@features/payments/lib/format";
+import { formatAmount, formatDate } from "@features/payments/utils/format";
 
 export interface PaymentRowProps {
   payment: Payment;

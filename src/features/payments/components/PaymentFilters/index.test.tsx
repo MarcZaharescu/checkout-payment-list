@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
+import { MAX_SEARCH_LENGTH } from "@constants";
 import { I18N } from "@constants/i18n";
-import { MAX_SEARCH_LENGTH } from "@features/payments/config";
-import { NO_FILTERS } from "@features/payments/lib/filters";
+import { NO_FILTERS } from "@features/payments/utils/filters";
 import { PaymentFilters, type PaymentFiltersProps } from ".";
 
 function renderFilters(overrides: Partial<PaymentFiltersProps> = {}) {

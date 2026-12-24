@@ -5,7 +5,7 @@ import { expect, test } from "vitest";
 import { API_URL } from "@constants";
 import { I18N } from "@constants/i18n";
 import { server } from "@mocks/node";
-import { setupMockServer } from "@test/mock-server";
+import { setupMockServer } from "@test-utils/mock-server";
 import {
   clearButton,
   currencies,
@@ -16,7 +16,7 @@ import {
   region,
   searchFor,
   slowAfterFirstRequest,
-} from "@test/payments-page";
+} from "@test-utils/payments-page";
 
 setupMockServer();
 

@@ -9,7 +9,7 @@ export default defineConfig({
     reporters: ["junit", "verbose"],
     environment: "jsdom",
     globals: true,
-    setupFiles: "src/test/setup.ts",
+    setupFiles: "src/test-utils/setup.ts",
     exclude: [...configDefaults.exclude, "e2e/**"],
     outputFile: {
       junit: "./junit.xml",

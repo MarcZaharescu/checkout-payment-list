@@ -2,7 +2,7 @@ import type { CurrencyFilter } from "@app-types/payment";
 import { Select } from "@common/components/Select";
 import { CURRENCIES } from "@constants";
 import { I18N } from "@constants/i18n";
-import { parseCurrency } from "@features/payments/lib/filters";
+import { parseCurrency } from "@features/payments/utils/filters";
 
 export interface CurrencySelectProps {
   currency: CurrencyFilter;

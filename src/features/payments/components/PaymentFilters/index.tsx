@@ -3,10 +3,13 @@ import type { CurrencyFilter } from "@app-types/payment";
 import { Button } from "@common/components/Button";
 import { FilterRow } from "@common/components/FilterRow";
 import { Input } from "@common/components/Input";
+import { MAX_SEARCH_LENGTH } from "@constants";
 import { I18N } from "@constants/i18n";
 import { CurrencySelect } from "@features/payments/components/CurrencySelect";
-import { MAX_SEARCH_LENGTH } from "@features/payments/config";
-import { type Filters, hasActiveFilters } from "@features/payments/lib/filters";
+import {
+  type Filters,
+  hasActiveFilters,
+} from "@features/payments/utils/filters";
 import { useSearchDraft } from "@features/payments/hooks/use-search-draft";
 
 export interface PaymentFiltersProps {

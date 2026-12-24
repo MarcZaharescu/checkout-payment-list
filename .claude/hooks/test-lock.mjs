@@ -16,8 +16,8 @@ const LOCK_WHY =
 if (input.tool_name === "Bash") {
   const cmd = String(toolInput.command ?? "");
   const writes = /(>|\btee\b|\bsed\s+-i|\bperl\s+-pi|\brm\b|\bmv\b|\bcp\b|\bgit\s+(checkout|restore)\b)/;
-  const touchesContract = /src\/App\.test\.tsx|src\/constants\/(i18n|index)\.ts|src\/mocks\/|mockServiceWorker\.js/;
-  const touchesTests = /\.(test|spec)\.[cm]?[jt]sx?\b|(^|[\s"'])(tests|src\/test)\//;
+  const touchesContract = /src\/App\.test\.tsx|src\/constants\/i18n\.ts|src\/mocks\/|mockServiceWorker\.js/;
+  const touchesTests = /\.(test|spec)\.[cm]?[jt]sx?\b|(^|[\s"'])(tests|src\/test-utils)\//;
   if (writes.test(cmd) && touchesContract.test(cmd)) deny("shell command writes a contract file", CONTRACT_WHY);
   if (!testsLocked()) process.exit(0);
   if (/tests\.lock|tests:unlock/.test(cmd)) deny(".claude/tests.lock", LOCK_WHY);

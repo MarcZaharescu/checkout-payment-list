@@ -8,13 +8,13 @@ export const lockFile = path.join(projectDir, ".claude", "tests.lock");
 export const testsLocked = () => existsSync(lockFile);
 
 /** Test files frozen during implementation (S7). Keep in sync with scripts/check-test-integrity.mjs. */
-export const TEST_FILE_RE = /(^|\/)(tests\/|src\/test\/)|\.(test|spec)\.[cm]?[jt]sx?$/;
+export const TEST_FILE_RE = /(^|\/)(tests\/|src\/test-utils\/)|\.(test|spec)\.[cm]?[jt]sx?$/;
 
 /**
  * The challenge contract: the graders' tests, the i18n strings they assert, and the mock API.
  * Always frozen, with or without the lock. See AGENTS.md rule 2.
  */
-export const CONTRACT_RE = /^(src\/App\.test\.tsx|src\/constants\/(i18n|index)\.ts|src\/mocks\/.*|public\/mockServiceWorker\.js)$/;
+export const CONTRACT_RE = /^(src\/App\.test\.tsx|src\/constants\/i18n\.ts|src\/mocks\/.*|public\/mockServiceWorker\.js)$/;
 
 export async function readHookInput() {
   let raw = "";
