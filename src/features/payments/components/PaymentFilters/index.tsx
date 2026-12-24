@@ -1,14 +1,18 @@
 import { useRef } from "react";
+import type { CurrencyFilter } from "@app-types/payment";
+import { Button } from "@common/components/Button";
+import { FilterRow } from "@common/components/FilterRow";
+import { Input } from "@common/components/Input";
 import { I18N } from "@constants/i18n";
 import { CurrencySelect } from "@features/payments/components/CurrencySelect";
 import { MAX_SEARCH_LENGTH } from "@features/payments/config";
-import { type Filters, hasActiveFilters } from "@features/payments/lib/query";
-import { useSearchDraft } from "@features/payments/lib/use-search-draft";
+import { type Filters, hasActiveFilters } from "@features/payments/lib/filters";
+import { useSearchDraft } from "@features/payments/hooks/use-search-draft";
 
 export interface PaymentFiltersProps {
   filters: Filters;
   onSearch: (term: string) => void;
-  onCurrencyChange: (currency: string) => void;
+  onCurrencyChange: (currency: CurrencyFilter) => void;
   onClear: () => void;
 }
 
@@ -33,34 +37,32 @@ export function PaymentFilters({
         event.preventDefault();
         onSearch(draft);
       }}
-      className="mb-6 flex flex-col gap-4 md:flex-row md:items-center"
     >
-      <input
-        ref={searchInput}
-        type="search"
-        aria-label={I18N.SEARCH_LABEL}
-        placeholder={I18N.SEARCH_PLACEHOLDER}
-        maxLength={MAX_SEARCH_LENGTH}
-        value={draft}
-        onChange={(event) => setDraft(event.target.value)}
-        className="w-full rounded-md border border-gray-300 bg-white px-4 py-2 shadow-sm placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring focus:ring-blue-500/40 md:w-1/2"
-      />
-      <CurrencySelect currency={filters.currency} onChange={onCurrencyChange} />
-      <button
-        type="submit"
-        className="rounded-md bg-[#3d6cd1] px-4 py-2 text-white hover:bg-[#21419a]"
-      >
-        {I18N.SEARCH_BUTTON}
-      </button>
-      {hasActiveFilters(filters) && (
-        <button
-          type="button"
-          onClick={clearAndFocusSearch}
-          className="rounded-md bg-gray-500 px-4 py-2 text-white hover:bg-gray-600"
-        >
-          {I18N.CLEAR_FILTERS}
-        </button>
-      )}
+      <FilterRow>
+        <div className="md:w-1/2">
+          <Input
+            ref={searchInput}
+            type="search"
+            ariaLabel={I18N.SEARCH_LABEL}
+            placeholder={I18N.SEARCH_PLACEHOLDER}
+            maxLength={MAX_SEARCH_LENGTH}
+            value={draft}
+            onChange={setDraft}
+          />
+        </div>
+        <CurrencySelect
+          currency={filters.currency}
+          onChange={onCurrencyChange}
+        />
+        <Button type="submit" variant="primary">
+          {I18N.SEARCH_BUTTON}
+        </Button>
+        {hasActiveFilters(filters) && (
+          <Button variant="secondary" onClick={clearAndFocusSearch}>
+            {I18N.CLEAR_FILTERS}
+          </Button>
+        )}
+      </FilterRow>
     </form>
   );
 }

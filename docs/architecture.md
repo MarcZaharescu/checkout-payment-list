@@ -25,8 +25,9 @@ Each layer imports only from the layers below it.
 | Layer          | Folder                                   | Owns                                                                 |
 | -------------- | ---------------------------------------- | -------------------------------------------------------------------- |
 | Page           | `src/features/payments/pages/PaymentsPage.tsx` | Composes the feature. `src/App.tsx` imports it. No fetch logic.      |
-| Components     | `src/features/payments/components/`      | Table, filters, pagination, status badge, message box. Props in, events out. |
-| State and data | `src/features/payments/api/use-payments.ts`, `src/features/payments/lib/use-filters.ts` | The filter state and the fetch state.          |
+| Components     | `src/features/payments/components/`      | Results, table, filters, pagination, status badge. Props in, events out. |
+| Common components | `src/common/components/`              | Button, input, select, table parts, layout, message box, spinner. They know nothing about payments. |
+| State and data | `src/features/payments/api/use-payments.ts`, `src/features/payments/hooks/` | The filter state and the fetch state.          |
 | API client     | `src/features/payments/api/payments-client.ts` | Builds the request, throws a `PaymentsError` for a failed request, types the body. |
 | Pure logic     | `src/features/payments/lib/`             | `formatAmount`, `formatDate`, `toQueryParams`, page math.            |
 | Domain types   | `src/types/payment.ts`                   | `Payment`, `PaymentSearchResponse`. The mock data imports from here. |
@@ -38,29 +39,37 @@ Each layer imports only from the layers below it.
 ```
 src/
 	App.tsx                          QueryClientProvider + layout
+	common/components/               one folder each
+		Button/                          default, primary, secondary, outline
+		Input/  Select/  MessageBox/  Spinner/
+		Container/  Title/  FilterRow/  PaginationRow/
+		Table/  TableHead/  TableHeader/  TableBody/  TableRow/  TableCell/
 	features/payments/
 		config.ts                        PAGE_SIZE = 5
 		api/payments-client.ts           fetchPayments(filters) → PaymentSearchResponse, throws PaymentsError
 		api/use-payments.ts              usePayments(filters) → { state, isShowingOldRows, refetch }
 		lib/format.ts                    formatAmount, formatDate
+		lib/filters.ts                   Filters, NO_FILTERS, hasActiveFilters
 		lib/query.ts                     toQueryParams(filters)
 		lib/filters-url.ts               reads, checks and writes the filters in the URL (ADR 0004)
 		lib/pages.ts                     hasPrevious, hasNext
-		lib/use-filters.ts               useFilters() → submitted filters; follows back and forward
-		lib/use-search-draft.ts          useSearchDraft(submitted) → the text in the search input
+		hooks/use-filters.ts             useFilters() → submitted filters; follows back and forward
+		hooks/use-search-draft.ts        useSearchDraft(submitted) → the text in the search input
 		pages/PaymentsPage.tsx  composition only
+		components/PaymentResults/index.tsx  one of: spinner, table and pagination, EmptyBox, ErrorMessage
 		components/PaymentsTable/index.tsx
+		components/PaymentRow/index.tsx
 		components/PaymentFilters/index.tsx
 		components/CurrencySelect/index.tsx
 		components/Pagination/index.tsx
 		components/StatusBadge/index.tsx
-		components/MessageBox/index.tsx
 		components/EmptyBox/index.tsx       no rows; past page 1, a button to the first page
 		components/ErrorMessage/index.tsx   picks the message for an HTTP status
 	observability/
 		logger.ts
 		utils/request-logger.ts         createRequestLogger() → logRequest, logSuccess, logNotFound, logError
 		ErrorBoundary.tsx
+	test/                            shared test helpers: mock server, log capture, query wrapper, payments page
 	types/payment.ts
 ```
 

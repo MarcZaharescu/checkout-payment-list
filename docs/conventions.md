@@ -4,8 +4,8 @@
 
 - TypeScript `strict`. No `any`. No non-null `!` except in tests and in the starter's `src/main.tsx`.
 - Model the domain first, in `src/types/payment.ts`. The mock data imports `Payment` from there.
-- Derive types from constants: `type Currency = (typeof CURRENCIES)[number]` needs `as const`, which the
-  fixed `src/constants/index.ts` does not have. Keep `string` for the param, and validate against the list.
+- Derive types from constants: `type Currency = (typeof CURRENCIES)[number]`. A new currency goes only in
+  `CURRENCIES`. Text from the URL or the select becomes a `CurrencyFilter` through `parseCurrency`.
 - Use a discriminated union, not several booleans (`kind: "loading" | "success" | "error"`).
 - Trust the API contract: the API client types the response and does not check its shape at runtime.
 - Pure logic goes in `src/features/payments/lib/` and gets unit tests. Components stay thin.
@@ -14,6 +14,7 @@
 - A hook has one job. Return a raw setter only if a change needs nothing else, such as a URL update.
 - Keep functions flat: handle the failure and stop, then continue. Put helpers at module level, unless they need the
   state of one call. A name says everything that the function does. A type lives in the file of the thing it describes.
+- Hooks go in `src/features/payments/hooks/`. `usePayments` stays in `api/`, next to its client.
 - A hook file has only hooks. Its plain functions go in their own file, such as `filters-url.ts` for `use-filters.ts`.
 - Files: `kebab-case.ts` for modules. For components and pages, see the `component-implementation` skill.
 - Imports in `src/` and `e2e/`: an alias for a file in another folder, `./` for the same folder or below. ESLint rejects `../`.

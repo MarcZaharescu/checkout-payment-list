@@ -24,7 +24,6 @@ export async function search(page: Page, text: string) {
   await button(page, I18N.SEARCH_BUTTON).click();
 }
 
-/** The text of each cell below a header. */
 export async function columnValues(page: Page, header: string) {
   await expect(dataRows(page).first()).toBeVisible();
   const headers = await page.getByRole("columnheader").allTextContents();

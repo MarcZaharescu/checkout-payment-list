@@ -1,4 +1,5 @@
-/** How a request ended. */
+import type { CurrencyFilter } from "@app-types/payment";
+
 export type RequestOutcome =
   | { resultKind: "success"; status: number; rowCount: number }
   /** A search with no match. It is not a fault, so it stays out of the error rate (ADR 0011). */
@@ -11,8 +12,7 @@ export interface LogEvents {
   "payments.request": {
     requestId: string;
     hasSearch: boolean;
-    /** Empty for all currencies. */
-    currency: string;
+    currency: CurrencyFilter;
     page: number;
     pageSize: number;
   };

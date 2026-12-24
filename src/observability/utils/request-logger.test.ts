@@ -1,17 +1,9 @@
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { type LogEntry, setLogSink } from "@observability/logger";
+import { afterEach, expect, test, vi } from "vitest";
+import { captureLogsPerTest, requestIdOf } from "@test/capture-logs";
 import { createRequestLogger } from "./request-logger";
 
-let entries: LogEntry[] = [];
-const requestIdOf = (entry: LogEntry) =>
-  "requestId" in entry.fields ? entry.fields.requestId : undefined;
-
-beforeEach(() => {
-  entries = [];
-  setLogSink((entry) => entries.push(entry));
-});
+const entries = captureLogsPerTest();
 afterEach(() => {
-  setLogSink(() => {});
   vi.restoreAllMocks();
 });
 
@@ -101,7 +93,7 @@ test("does not log a field that is not part of the request event", () => {
     page: 1,
     pageSize: 5,
     search: "pay_1",
-  };
+  } as const;
 
   createRequestLogger().logRequest(request);
 

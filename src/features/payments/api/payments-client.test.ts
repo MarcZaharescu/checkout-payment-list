@@ -1,30 +1,14 @@
 import { http, HttpResponse } from "msw";
-import {
-  afterAll,
-  afterEach,
-  beforeAll,
-  beforeEach,
-  describe,
-  expect,
-  test,
-} from "vitest";
+import { describe, expect, test } from "vitest";
 import { API_URL } from "@constants";
 import { server } from "@mocks/node";
-import { type LogEntry, setLogSink } from "@observability/logger";
+import { NO_FILTERS } from "@features/payments/lib/filters";
+import { captureLogsPerTest, requestIdOf } from "@test/capture-logs";
+import { setupMockServer } from "@test/mock-server";
 import { fetchPayments } from "./payments-client";
 
-const FIRST_PAGE = { search: "", currency: "", page: 1 };
-let entries: LogEntry[] = [];
-const requestId = (entry: LogEntry) =>
-  "requestId" in entry.fields ? entry.fields.requestId : undefined;
-
-beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
-beforeEach(() => {
-  entries = [];
-  setLogSink((entry) => entries.push(entry));
-});
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+setupMockServer();
+const entries = captureLogsPerTest();
 
 describe("fetchPayments", () => {
   test("sends page=1 and pageSize=5, and returns 5 payments, the total and the page", async () => {
@@ -33,9 +17,8 @@ describe("fetchPayments", () => {
       url = request.url;
     });
 
-    const result = await fetchPayments(FIRST_PAGE);
+    const result = await fetchPayments(NO_FILTERS);
 
-    server.events.removeAllListeners();
     expect(new URL(url).search).toBe("?page=1&pageSize=5");
     expect(result).toMatchObject({ total: 77, page: 1 });
     expect(result).toHaveProperty("payments.length", 5);
@@ -46,7 +29,7 @@ describe("fetchPayments", () => {
       http.get(`*${API_URL}`, () => new HttpResponse(null, { status })),
     );
 
-    await expect(fetchPayments(FIRST_PAGE)).rejects.toMatchObject({
+    await expect(fetchPayments(NO_FILTERS)).rejects.toMatchObject({
       name: "PaymentsError",
       status,
     });
@@ -69,7 +52,7 @@ describe("fetchPayments", () => {
   test("throws with no status for a network error", async () => {
     server.use(http.get(`*${API_URL}`, () => HttpResponse.error()));
 
-    await expect(fetchPayments(FIRST_PAGE)).rejects.toMatchObject({
+    await expect(fetchPayments(NO_FILTERS)).rejects.toMatchObject({
       name: "PaymentsError",
       status: null,
     });
@@ -82,7 +65,7 @@ describe("fetchPayments", () => {
   test("throws with the HTTP status when the body is not JSON", async () => {
     server.use(http.get(`*${API_URL}`, () => HttpResponse.text("<html>")));
 
-    await expect(fetchPayments(FIRST_PAGE)).rejects.toMatchObject({
+    await expect(fetchPayments(NO_FILTERS)).rejects.toMatchObject({
       name: "PaymentsError",
       status: 200,
     });
@@ -95,7 +78,7 @@ describe("fetchPayments", () => {
 
 describe("telemetry", () => {
   test("logs payments.request and payments.response with the same requestId", async () => {
-    await fetchPayments({ ...FIRST_PAGE, currency: "USD" });
+    await fetchPayments({ ...NO_FILTERS, currency: "USD" });
 
     expect(entries).toMatchObject([
       {
@@ -107,8 +90,8 @@ describe("telemetry", () => {
         fields: { status: 200, resultKind: "success", rowCount: 5 },
       },
     ]);
-    expect(requestId(entries[0])).toBe(requestId(entries[1]));
-    expect(requestId(entries[0])).toBeTruthy();
+    expect(requestIdOf(entries[0])).toBe(requestIdOf(entries[1]));
+    expect(requestIdOf(entries[0])).toBeTruthy();
   });
 
   test("logs that there is a search, and no term, customer name or address", async () => {

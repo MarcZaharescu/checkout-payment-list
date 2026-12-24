@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
+import type { CurrencyFilter } from "@app-types/payment";
 import { logEvent, type LogEvents } from "@observability/logger";
-import { readFilters, writeFilters } from "./filters-url";
-import type { Filters } from "./query";
+import { type Filters, NO_FILTERS } from "@features/payments/lib/filters";
+import {
+  readFilters,
+  pushFiltersIfChanged,
+} from "@features/payments/lib/filters-url";
 
 type FilterAction = LogEvents["ui.filter_changed"]["action"];
 
@@ -13,14 +17,13 @@ function useOnBrowserNavigation(onFilters: (filters: Filters) => void) {
   }, [onFilters]);
 }
 
-/** The submitted filters, which live in the URL. */
 export function useFilters() {
   const [filters, setFilters] = useState(readFilters);
 
   useOnBrowserNavigation(setFilters);
 
   const applyFilters = (next: Filters, action: FilterAction) => {
-    writeFilters(next);
+    pushFiltersIfChanged(next);
     setFilters(next);
     logEvent({
       name: "ui.filter_changed",
@@ -30,10 +33,9 @@ export function useFilters() {
 
   const submitSearch = (term: string) =>
     applyFilters({ ...filters, search: term.trim(), page: 1 }, "search");
-  const selectCurrency = (currency: string) =>
+  const selectCurrency = (currency: CurrencyFilter) =>
     applyFilters({ ...filters, currency, page: 1 }, "currency");
-  const clearFilters = () =>
-    applyFilters({ search: "", currency: "", page: 1 }, "clear");
+  const clearFilters = () => applyFilters(NO_FILTERS, "clear");
   const goToPage = (page: number) => applyFilters({ ...filters, page }, "page");
 
   return { filters, submitSearch, selectCurrency, clearFilters, goToPage };

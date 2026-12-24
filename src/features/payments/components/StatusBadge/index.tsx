@@ -10,7 +10,6 @@ const COLOURS: Record<PaymentStatus, string> = {
   completed: "bg-emerald-100 text-green-800",
   pending: "bg-amber-100 text-amber-800",
   failed: "bg-red-100 text-red-700",
-  // A refund is not a failure, so it is grey, not red.
   refunded: NEUTRAL,
 };
 

@@ -61,9 +61,9 @@ The `verify` skill says how to run and write the browser tests.
 - Override per test with `server.use(...)`: one handler for a slow response (loading state), one for an
   error the mock cannot produce (for example a network error).
 - The contract test file calls `server.listen()` with the default `onUnhandledRequest: "warn"`. In your own
-  test files use `server.listen({ onUnhandledRequest: "error" })`.
+  test files call `setupMockServer()` from `@test/mock-server`, which fails on an unhandled request.
 - Never mock our own modules (`vi.mock("../api/...")`). Mock HTTP only.
-- React Query: each test renders with a new `QueryClient` with `retry: false` (the contract tests need it, see
+- React Query: each test renders with `createQueryWrapper()`, a new `QueryClient` with `retry: false` (the contract tests need it, see
   `src/App.tsx`), so cache state does not leak between tests.
 
 ## 5. E2E conventions (when ADR 0007 is Accepted)

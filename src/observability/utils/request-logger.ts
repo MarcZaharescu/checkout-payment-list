@@ -1,6 +1,5 @@
 import { logEvent, type LogEvents } from "@observability/logger";
 
-/** Creates the log functions for one request. They share its ID and start time. */
 export function createRequestLogger() {
   const requestId = crypto.randomUUID();
   const startedAt = performance.now();

@@ -1,7 +1,7 @@
-import "@testing-library/jest-dom";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
+import type { CurrencyFilter } from "@app-types/payment";
 import { CURRENCIES } from "@constants";
 import { I18N } from "@constants/i18n";
 import { CurrencySelect } from ".";
@@ -18,7 +18,7 @@ test("offers Currencies and then each code, and shows the chosen one", () => {
   expect(currencySelect()).toHaveValue("EUR");
 });
 
-test.each([
+test.each<[CurrencyFilter, string, CurrencyFilter]>([
   ["", "USD", "USD"],
   ["USD", I18N.CURRENCIES_OPTION, ""],
 ])("from '%s', a choice of %s reports '%s'", async (currency, option, code) => {

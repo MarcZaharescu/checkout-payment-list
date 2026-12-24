@@ -1,16 +1,14 @@
-import { CURRENCIES } from "@constants";
 import { MAX_SEARCH_LENGTH } from "@features/payments/config";
-import type { Filters } from "./query";
+import { type Filters, parseCurrency } from "./filters";
 
 /** Anyone can edit the URL, so an invalid value becomes the default (ADR 0004). */
 export function parseFilters(queryString: string): Filters {
   const params = new URLSearchParams(queryString);
   const search = params.get("search")?.trim() ?? "";
-  const currency = params.get("currency") ?? "";
   const page = Number(params.get("page"));
   return {
     search: search.length <= MAX_SEARCH_LENGTH ? search : "",
-    currency: CURRENCIES.includes(currency) ? currency : "",
+    currency: parseCurrency(params.get("currency") ?? ""),
     page: Number.isSafeInteger(page) && page > 0 ? page : 1,
   };
 }
@@ -27,8 +25,7 @@ export function readFilters(): Filters {
   return parseFilters(window.location.search);
 }
 
-/** Adds a history entry, unless the URL already has these filters. */
-export function writeFilters(filters: Filters) {
+export function pushFiltersIfChanged(filters: Filters) {
   const url = toUrl(filters);
   if (url !== toUrl(readFilters())) window.history.pushState(null, "", url);
 }

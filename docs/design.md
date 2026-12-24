@@ -66,7 +66,7 @@ The badge always shows its text, so colour is not the only signal.
   directly under the filter row. The table, its header and the pagination are hidden. The filter row
   keeps the user's input.
 - The empty state (`I18N.NO_PAYMENTS_FOUND`) is a grey, centred `EmptyBox`. Past page 1 it also has
-  the button `I18N.GO_TO_FIRST_PAGE`.
+  the `default` button `I18N.GO_TO_FIRST_PAGE`.
 
 ## Pagination
 
@@ -89,6 +89,7 @@ Values to keep from the starter parts, for the Tailwind classes:
 | Input, select    | border `#d1d5db`, radius 0.375rem, focus ring 3px `rgba(59, 130, 246, 0.4)`                  |
 | **Search**       | `rgb(61, 108, 209)`, hover `rgb(33, 65, 154)`, white text                                    |
 | **Clear Filters** | `#6b7280`, hover `#4b5563`, white text                                                      |
+| Default button   | starter `#7f8ca8` has a contrast of 3.4:1 with white text, so we use slate-500 `#64748b`, hover slate-600 |
 | Table            | header `#f3f4f6`, border `#e5e7eb`, row hover `#f1f5f9`, cells 1rem padding, 0.875rem text   |
 | Badge            | completed `#d1fae5` and `#15803d`; pending `#fef3c7` and `#92400e`; other `#fee2e2` and `#b91c1c` |
 | Error box        | `#fee2e2` and `#b91c1c`, padding 1rem, radius 0.375rem                                       |
