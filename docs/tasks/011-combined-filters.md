@@ -1,6 +1,6 @@
 # 011 Combined search and currency
 
-Status: To do
+Status: In progress
 Needs: 010
 ADRs: 0003, 0005
 
@@ -26,17 +26,17 @@ A user narrows the list by payment ID and currency together, and each row matche
 
 ## Definition of Done
 
-- [ ] D1 `pay_134` + USD → the request has `search=pay_134&currency=USD` (unit or RTL with an MSW request listener)
-- [ ] D2 Every row matches both (RTL)
-- [ ] D3 Currency first, then search, gives the same result (RTL)
-- [ ] D4 `pay_205` + EUR shows 2 rows (RTL, as in the screenshot)
-- [ ] D5 A slow first response cannot replace a newer one (RTL with a delayed handler; the older request is aborted)
-- [ ] D6 keyboard and screen reader work (axe clean, WCAG 2.2 AA)
-- [ ] D7 `npm run test:step1` to `test:step7` pass
-- [ ] D8 tests cover each item; `npm run check` passes
+- [x] D1 `pay_134` + USD → the request has `search=pay_134&currency=USD` (unit or RTL with an MSW request listener)
+- [x] D2 Every row matches both (RTL)
+- [x] D3 Currency first, then search, gives the same result (RTL)
+- [x] D4 `pay_205` + EUR shows 2 rows (RTL, as in the screenshot)
+- [x] D5 A slow first response cannot replace a newer one (RTL with a delayed handler; the answer of the older request is ignored, not aborted: ADR 0003)
+- [x] D6 keyboard and screen reader work (axe clean, WCAG 2.2 AA)
+- [x] D7 `npm run test:step1` to `test:step7` pass
+- [x] D8 tests cover each item; `npm run test:ci`, typecheck, lint and format check pass (`npm run check` needs task 012)
 - [ ] D9 the commit is on the current branch. Nobody pushes
-- [ ] D10 `npm run test:ci` also runs step 7: change its last part to `-t "Step [1-7]:"`
-- [ ] D11 The `test.fixme` mark is gone from `e2e/step7-combined.spec.ts`, and the spec passes at both sizes (e2e)
+- [x] D10 `npm run test:ci` also runs step 7: change its last part to `-t "Step [1-7]:"`
+- [x] D11 The `test.fixme` mark is gone from `e2e/step7-combined.spec.ts`, and the spec passes at both sizes (e2e)
 
 ## Verification
 

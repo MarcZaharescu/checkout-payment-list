@@ -8,9 +8,7 @@ import {
   searchBox,
 } from "./payments-page";
 
-test.fixme("a search and a currency filter the list together", async ({
-  page,
-}) => {
+test("a search and a currency filter the list together", async ({ page }) => {
   await openList(page);
   const combinedRequest = page.waitForRequest((request) => {
     const { searchParams } = new URL(request.url());

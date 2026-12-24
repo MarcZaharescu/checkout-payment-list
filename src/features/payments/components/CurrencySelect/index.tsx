@@ -13,7 +13,7 @@ export function CurrencySelect({ currency, onChange }: CurrencySelectProps) {
       aria-label={I18N.CURRENCY_FILTER_LABEL}
       value={currency}
       onChange={(event) => onChange(event.target.value)}
-      className="rounded-md border border-gray-300 bg-white px-4 py-2 shadow-sm focus:border-blue-600 focus:outline-none focus:ring focus:ring-blue-500/40 md:self-stretch"
+      className="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 shadow-sm focus:border-blue-600 focus:outline-none focus:ring focus:ring-blue-500/40 md:self-stretch"
     >
       <option value="">{I18N.CURRENCIES_OPTION}</option>
       {CURRENCIES.map((code) => (
