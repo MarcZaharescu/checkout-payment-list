@@ -53,6 +53,9 @@ Setup tasks come before and after the features. They add no feature.
 
 - A search input with the placeholder "Enter payment ID" and an accessible name.
 - The **Search** button (or Enter) sends the term as `search`. Typing alone sends nothing.
+- The API matches the term anywhere in the payment ID, status or currency. So `d` also finds `completed`
+  payments, and `usd` finds USD payments. We accept this: the page shows what the API returns, and does not
+  filter again or add `pay_` to the term.
 
 ### F3 Clear filters
 

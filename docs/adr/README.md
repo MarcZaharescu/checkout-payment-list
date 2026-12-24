@@ -22,6 +22,7 @@ not `Accepted`.
 | 0013 | CI/CD                        | Accepted | 002                 |
 | 0014 | Unit and component tests     | Accepted | 002                 |
 | 0015 | Build tool                   | Accepted | none                |
+| 0016 | Form management              | Accepted | none                |
 
 To accept: change the `Status:` line, fill **Decision**, and update the row above and the matching
 section in `docs/tech-stack.md`.

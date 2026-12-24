@@ -5,6 +5,10 @@ export interface Filters {
   page: number;
 }
 
+export function hasActiveFilters({ search }: Filters): boolean {
+  return search !== "";
+}
+
 export function toQueryParams({ search, page }: Filters): URLSearchParams {
   return new URLSearchParams({
     ...(search && { search }),

@@ -8,7 +8,7 @@ import { useFilters } from "@features/payments/lib/use-filters";
 
 export const PaymentsPage = () => {
   const titleId = useId();
-  const { filters, draft, setDraft, submitSearch } = useFilters();
+  const { filters, submitSearch, clearFilters } = useFilters();
   const state = usePayments(filters);
 
   return (
@@ -17,9 +17,9 @@ export const PaymentsPage = () => {
         {I18N.PAGE_TITLE}
       </h2>
       <PaymentFilters
-        draft={draft}
-        onDraftChange={setDraft}
-        onSubmit={submitSearch}
+        filters={filters}
+        onSearch={submitSearch}
+        onClear={clearFilters}
       />
       <section
         aria-labelledby={titleId}

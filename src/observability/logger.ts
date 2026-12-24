@@ -17,7 +17,7 @@ export interface LogEvents {
     durationMs: number;
   } & RequestOutcome;
   "ui.filter_changed": {
-    action: "search";
+    action: "search" | "clear";
     page: number;
   };
 }
