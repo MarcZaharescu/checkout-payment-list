@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import { I18N } from "@constants/i18n";
+import { MAX_SEARCH_LENGTH } from "@features/payments/config";
 import { NO_FILTERS } from "@features/payments/lib/filters";
 import { PaymentFilters, type PaymentFiltersProps } from ".";
 
@@ -25,6 +26,21 @@ test("shows the submitted search in a named search input with a placeholder", ()
 
   expect(searchBox()).toHaveValue("pay_1");
   expect(searchBox()).toHaveAttribute("placeholder", I18N.SEARCH_PLACEHOLDER);
+});
+
+test("is a search landmark", () => {
+  renderFilters();
+
+  expect(screen.getByRole("search")).toContainElement(searchBox());
+});
+
+test("keeps only the first characters of a search that is too long", async () => {
+  renderFilters();
+
+  await userEvent.click(searchBox());
+  await userEvent.paste("a".repeat(MAX_SEARCH_LENGTH + 1));
+
+  expect(searchBox()).toHaveValue("a".repeat(MAX_SEARCH_LENGTH));
 });
 
 test("shows the typed text and does not search", async () => {

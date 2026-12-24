@@ -23,11 +23,9 @@ export function PaymentsTable({ payments }: PaymentsTableProps) {
   return (
     <Table ariaLabel={I18N.PAGE_TITLE}>
       <TableHead>
-        <tr>
-          {HEADERS.map((header) => (
-            <TableHeader key={header}>{header}</TableHeader>
-          ))}
-        </tr>
+        {HEADERS.map((header) => (
+          <TableHeader key={header}>{header}</TableHeader>
+        ))}
       </TableHead>
       <TableBody>
         {payments.map((payment) => (
