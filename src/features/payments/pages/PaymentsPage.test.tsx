@@ -2,7 +2,7 @@ import "@testing-library/jest-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { delay, http } from "msw";
+import { delay, http, HttpResponse } from "msw";
 import { afterAll, afterEach, beforeAll, expect, test } from "vitest";
 import { API_URL } from "@constants";
 import { I18N } from "@constants/i18n";
@@ -130,17 +130,20 @@ test("shows Clear Filters only after a submit, and a click brings back the full 
   expect(window.location.search).toBe("");
 });
 
-test.each(["pay_404", "zzz"])(
-  "shows the alert Payment not found and no table after a search for %s, and keeps the term",
-  async (term) => {
+test.each([
+  ["pay_404", I18N.PAYMENT_NOT_FOUND],
+  ["zzz", I18N.PAYMENT_NOT_FOUND],
+  ["pay_500", I18N.INTERNAL_SERVER_ERROR],
+  ["401", I18N.SOMETHING_WENT_WRONG],
+])(
+  "after a search for %s shows the alert %s and no table, and keeps the term",
+  async (term, message) => {
     renderPage();
     await waitFor(() => expect(paymentIds()).toHaveLength(5));
 
     await userEvent.type(searchBox(), `${term}{Enter}`);
 
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      I18N.PAYMENT_NOT_FOUND,
-    );
+    expect(await screen.findByRole("alert")).toHaveTextContent(message);
     expect(screen.queryByRole("table")).not.toBeInTheDocument();
     expect(searchBox()).toHaveValue(term);
   },
@@ -169,6 +172,46 @@ test.each([
     await screen.findByRole("alert");
 
     await recover();
+
+    await waitFor(() => expect(paymentIds()).toHaveLength(count));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  },
+);
+
+const failNextRequest = () =>
+  server.use(
+    http.get(`*${API_URL}`, () => HttpResponse.error(), { once: true }),
+  );
+
+test("shows Something went wrong for a network error, and a new search still works", async () => {
+  failNextRequest();
+  renderPage();
+
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    I18N.SOMETHING_WENT_WRONG,
+  );
+  expect(screen.queryByRole("table")).not.toBeInTheDocument();
+
+  await userEvent.type(searchBox(), "pay_134_1{Enter}");
+
+  await waitFor(() => expect(paymentIds()).toEqual(["pay_134_1"]));
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+});
+
+test.each([
+  ["", 5],
+  ["pay_134_1", 1],
+])(
+  "loads again when the user searches for the same term '%s' after an error",
+  async (term, count) => {
+    window.history.replaceState(null, "", `/?search=${term}`);
+    failNextRequest();
+    renderPage();
+    await screen.findByRole("alert");
+
+    await userEvent.click(
+      screen.getByRole("button", { name: I18N.SEARCH_BUTTON }),
+    );
 
     await waitFor(() => expect(paymentIds()).toHaveLength(count));
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();

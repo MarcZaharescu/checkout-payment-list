@@ -60,7 +60,7 @@ ADRs: `0003-data-fetching.md`, `0010-state-management.md` and `0011-api-errors.m
 | React Query + `axios`                  | Interceptors for logging                                        | Adds `axios` again, and bundle size, for one GET |
 | `fetch` + `useReducer` in a custom hook | No library; full control; shows the state machine directly     | You write abort, race and cache handling  |
 
-Decision: React Query with `fetch`. A 404 is a result; every other failure is a thrown error.
+Decision: React Query with `fetch`. Every failure is a thrown error, a 404 too.
 
 ### 4. Filter state in the URL: decided
 

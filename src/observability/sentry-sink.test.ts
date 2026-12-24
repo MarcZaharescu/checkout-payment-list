@@ -76,7 +76,7 @@ describe("log events", () => {
     expect(errors).toHaveLength(1);
     expect(errors[0]).toMatchObject({
       release: "abc123",
-      tags: { requestId: "req-1" },
+      tags: { requestId: "req-1", status: 500 },
       contexts: { payments: { status: 500 } },
     });
   });
@@ -97,16 +97,16 @@ describe("log events", () => {
     const errors = await sent("event");
     expect(errors).toHaveLength(1);
     expect(errors[0]).toMatchObject({
-      tags: { requestId: "req-2" },
+      tags: { requestId: "req-2", status: "none" },
       contexts: { payments: { errorName: "TypeError" } },
     });
   });
 
-  it("sends no error for a 404, and shows it as a breadcrumb of the next error", async () => {
+  it("sends no error for a 200, and shows it as a breadcrumb of the next error", async () => {
     start();
     logEvent({
       name: "payments.response",
-      fields: { ...response, status: 404, resultKind: "ok", rowCount: 0 },
+      fields: { ...response, status: 200, resultKind: "success", rowCount: 5 },
     });
     expect(await sent("event")).toEqual([]);
 
@@ -115,9 +115,38 @@ describe("log events", () => {
     expect(error.breadcrumbs).toContainEqual(
       expect.objectContaining({
         category: "payments.response",
-        data: expect.objectContaining({ status: 404 }),
+        data: expect.objectContaining({ status: 200 }),
       }),
     );
+  });
+});
+
+describe("a search with no match", () => {
+  it("goes to Sentry Logs with its status and request id, and is not an error", async () => {
+    window.history.replaceState(null, "", "/?search=pay_404");
+    start();
+    logEvent({
+      name: "payments.response",
+      fields: { ...response, resultKind: "notFound", status: 404 },
+    });
+
+    expect(await sent("event")).toEqual([]);
+    const logs = await sent("log");
+    expect(logs).toMatchObject([
+      {
+        items: [
+          {
+            level: "info",
+            body: "Payment not found",
+            attributes: {
+              requestId: { value: "req-1" },
+              status: { value: 404 },
+            },
+          },
+        ],
+      },
+    ]);
+    expect(JSON.stringify(logs)).not.toContain("pay_404");
   });
 });
 

@@ -15,7 +15,7 @@ A user who searches for an ID that does not exist sees "Payment not found." and 
 - Contract: README step 4; `src/App.test.tsx` "Step 4"; `npm run test:step4`; screenshot `docs/wireframes/payment_not_found.png`
 - Evidence: `search=pay_404` returns 404. Any search with no match also returns 404 (docs/architecture.md, "Mock API facts").
 - Decisions already made:
-  - The client maps 404 to `{ kind: "notFound" }`. The view shows `I18N.PAYMENT_NOT_FOUND` in place of the table and pagination.
+  - The client throws a `PaymentsError` with status 404 (changed in task 009). The view shows `I18N.PAYMENT_NOT_FOUND` in place of the table and pagination.
   - The message box has `role="alert"`.
   - The filter row stays, with the user's input.
 
@@ -30,7 +30,7 @@ A user who searches for an ID that does not exist sees "Payment not found." and 
 - [x] D1 Search `pay_404` → "Payment not found." (RTL + contract)
 - [x] D2 Search `zzz` (no match) → "Payment not found." (RTL)
 - [x] D3 The table and pagination are not shown; the input keeps `pay_404` (RTL)
-- [x] D4 The client maps 404 to `notFound` (unit)
+- [x] D4 The client throws for a 404 with its status (unit)
 - [ ] D5 keyboard and screen reader work (axe clean, WCAG 2.2 AA); the message is announced
 - [x] D6 `npm run test:step1` to `test:step4` pass
 - [ ] D7 tests cover each item; `npm run check` passes

@@ -71,7 +71,7 @@ and who it affects. We can use it on the first day, with no dashboard to build.
 Positive:
 
 - One place to see a failure, its cause and its release.
-- A 404 counts as a success (ADR 0011), so a mistyped ID does not lower the success rate.
+- A mistyped ID goes to Sentry Logs, not to the errors (ADR 0011), so it does not raise the error rate.
 
 Negative:
 

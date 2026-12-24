@@ -37,18 +37,8 @@ describe("fetchPayments", () => {
 
     server.events.removeAllListeners();
     expect(new URL(url).search).toBe("?page=1&pageSize=5");
-    expect(result).toMatchObject({ kind: "ok", total: 77, page: 1 });
+    expect(result).toMatchObject({ total: 77, page: 1 });
     expect(result).toHaveProperty("payments.length", 5);
-  });
-
-  test("returns notFound for a 404, and logs it as an answer with 0 rows", async () => {
-    const result = await fetchPayments({ search: "pay_404", page: 1 });
-
-    expect(result).toEqual({ kind: "notFound" });
-    expect(entries.at(-1)).toMatchObject({
-      name: "payments.response",
-      fields: { resultKind: "ok", status: 404, rowCount: 0 },
-    });
   });
 
   test.each([401, 500])("throws for the status %d", async (status) => {
@@ -63,6 +53,16 @@ describe("fetchPayments", () => {
     expect(entries.at(-1)).toMatchObject({
       name: "payments.response",
       fields: { resultKind: "error", status, errorName: "HttpError" },
+    });
+  });
+
+  test("throws for a 404, and logs it as notFound", async () => {
+    await expect(
+      fetchPayments({ search: "pay_404", page: 1 }),
+    ).rejects.toMatchObject({ name: "PaymentsError", status: 404 });
+    expect(entries.at(-1)).toMatchObject({
+      name: "payments.response",
+      fields: { resultKind: "notFound", status: 404 },
     });
   });
 
@@ -104,7 +104,7 @@ describe("telemetry", () => {
       },
       {
         name: "payments.response",
-        fields: { status: 200, resultKind: "ok", rowCount: 5 },
+        fields: { status: 200, resultKind: "success", rowCount: 5 },
       },
     ]);
     expect(requestId(entries[0])).toBe(requestId(entries[1]));

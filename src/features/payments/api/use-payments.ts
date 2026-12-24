@@ -1,22 +1,16 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 import type { Filters } from "@features/payments/lib/query";
-import {
-  fetchPayments,
-  PaymentsError,
-  type PaymentsResult,
-} from "./payments-client";
+import type { PaymentSearchResponse } from "@app-types/payment";
+import { fetchPayments, PaymentsError } from "./payments-client";
 
 export type FetchState =
   | { kind: "loading" }
-  | PaymentsResult
+  | ({ kind: "success" } & PaymentSearchResponse)
   | { kind: "error"; status: PaymentsError["status"] };
 
-export function usePayments(filters: Filters): FetchState {
-  const query = useQuery({
-    queryKey: ["payments", filters],
-    queryFn: () => fetchPayments(filters),
-  });
-
+function toFetchState(
+  query: UseQueryResult<PaymentSearchResponse>,
+): FetchState {
   if (query.isPending) return { kind: "loading" };
   if (query.isError) {
     const { error } = query;
@@ -25,5 +19,14 @@ export function usePayments(filters: Filters): FetchState {
       status: error instanceof PaymentsError ? error.status : null,
     };
   }
-  return query.data;
+  return { kind: "success", ...query.data };
+}
+
+export function usePayments(filters: Filters) {
+  const query = useQuery({
+    queryKey: ["payments", filters],
+    queryFn: () => fetchPayments(filters),
+  });
+
+  return { state: toFetchState(query), refetch: query.refetch };
 }

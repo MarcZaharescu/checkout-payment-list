@@ -1,6 +1,8 @@
 import { I18N } from "./constants/i18n";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MessageBox } from "./features/payments/components/MessageBox";
 import { PaymentsPage } from "./features/payments/pages/PaymentsPage";
+import { ErrorBoundary } from "./observability/ErrorBoundary";
 
 // This is required for tests to pass if ReactQuery is used
 // you don't have to use this library in your solution.
@@ -25,7 +27,11 @@ function App() {
           </div>
         </header>
         <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
-          <PaymentsPage />
+          <ErrorBoundary
+            fallback={<MessageBox>{I18N.SOMETHING_WENT_WRONG}</MessageBox>}
+          >
+            <PaymentsPage />
+          </ErrorBoundary>
         </main>
       </div>
     </QueryClientProvider>

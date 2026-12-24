@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { I18N } from "@constants/i18n";
 import { usePayments } from "@features/payments/api/use-payments";
-import { MessageBox } from "@features/payments/components/MessageBox";
+import { ErrorMessage } from "@features/payments/components/ErrorMessage";
 import { PaymentFilters } from "@features/payments/components/PaymentFilters";
 import { PaymentsTable } from "@features/payments/components/PaymentsTable";
 import { Spinner } from "@features/payments/components/Spinner";
@@ -10,7 +10,13 @@ import { useFilters } from "@features/payments/lib/use-filters";
 export const PaymentsPage = () => {
   const titleId = useId();
   const { filters, submitSearch, clearFilters } = useFilters();
-  const state = usePayments(filters);
+  const { state, refetch } = usePayments(filters);
+
+  const searchOrRetry = (term: string) => {
+    submitSearch(term);
+    // Lets the user retry after an error: for the same term, React Query sends no new request.
+    if (term.trim() === filters.search) refetch();
+  };
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10">
@@ -19,11 +25,11 @@ export const PaymentsPage = () => {
       </h2>
       <PaymentFilters
         filters={filters}
-        onSearch={submitSearch}
+        onSearch={searchOrRetry}
         onClear={clearFilters}
       />
-      {state.kind === "notFound" ? (
-        <MessageBox>{I18N.PAYMENT_NOT_FOUND}</MessageBox>
+      {state.kind === "error" ? (
+        <ErrorMessage status={state.status} />
       ) : (
         <section
           aria-labelledby={titleId}
@@ -31,7 +37,9 @@ export const PaymentsPage = () => {
           className="overflow-hidden rounded-md border border-gray-200 bg-white"
         >
           {state.kind === "loading" && <Spinner />}
-          {state.kind === "ok" && <PaymentsTable payments={state.payments} />}
+          {state.kind === "success" && (
+            <PaymentsTable payments={state.payments} />
+          )}
         </section>
       )}
     </div>

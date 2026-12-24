@@ -6,7 +6,7 @@
 - Model the domain first, in `src/types/payment.ts`. The mock data imports `Payment` from there.
 - Derive types from constants: `type Currency = (typeof CURRENCIES)[number]` needs `as const`, which the
   fixed `src/constants/index.ts` does not have. Keep `string` for the param, and validate against the list.
-- Use a discriminated union, not several booleans (`kind: "ok" | "notFound" | "error"`).
+- Use a discriminated union, not several booleans (`kind: "loading" | "success" | "error"`).
 - Trust the API contract: the API client types the response and does not check its shape at runtime.
 - Pure logic goes in `src/features/payments/lib/` and gets unit tests. Components stay thin.
 - Effects live in a named hook (`usePayments`), never inline in a component. First ask if the effect is

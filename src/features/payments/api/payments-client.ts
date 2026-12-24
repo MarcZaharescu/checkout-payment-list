@@ -1,14 +1,11 @@
 import { API_URL } from "@constants";
 import {
   createRequestLogger,
-  type LogError,
+  type RequestLogger,
 } from "@observability/utils/request-logger";
 import type { PaymentSearchResponse } from "@app-types/payment";
 import { PAGE_SIZE } from "@features/payments/config";
 import { type Filters, toQueryParams } from "@features/payments/lib/query";
-
-export type PaymentsResult =
-  ({ kind: "ok" } & PaymentSearchResponse) | { kind: "notFound" };
 
 export class PaymentsError extends Error {
   readonly status: number | null;
@@ -21,34 +18,33 @@ export class PaymentsError extends Error {
 }
 
 function handleFailure(
-  logError: LogError,
+  { logError, logNotFound }: RequestLogger,
   errorName: string,
   status: number | null,
 ): never {
-  logError(status, errorName);
+  if (status === 404) logNotFound();
+  else logError(status, errorName);
   throw new PaymentsError(status);
 }
 
-export async function fetchPayments(filters: Filters): Promise<PaymentsResult> {
-  const { logRequest, logSuccess, logError } = createRequestLogger();
-  logRequest({
+export async function fetchPayments(
+  filters: Filters,
+): Promise<PaymentSearchResponse> {
+  const logger = createRequestLogger();
+  logger.logRequest({
     hasSearch: filters.search !== "",
     page: filters.page,
     pageSize: PAGE_SIZE,
   });
   const response = await fetch(`${API_URL}?${toQueryParams(filters)}`).catch(
-    (error: Error) => handleFailure(logError, error.name, null),
+    (error: Error) => handleFailure(logger, error.name, null),
   );
   const { ok, status } = response;
-  if (status === 404) {
-    logSuccess(status, 0);
-    return { kind: "notFound" };
-  }
-  if (!ok) handleFailure(logError, "HttpError", status);
+  if (!ok) handleFailure(logger, "HttpError", status);
 
   const body: PaymentSearchResponse = await response
     .json()
-    .catch((error: Error) => handleFailure(logError, error.name, status));
-  logSuccess(status, body.payments.length);
-  return { kind: "ok", ...body };
+    .catch((error: Error) => handleFailure(logger, error.name, status));
+  logger.logSuccess(status, body.payments.length);
+  return body;
 }

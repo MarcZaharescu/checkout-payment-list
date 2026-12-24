@@ -1,6 +1,8 @@
-/** How a request ended. A 404 is "ok": it is a normal answer (ADR 0011). */
+/** How a request ended. */
 export type RequestOutcome =
-  | { resultKind: "ok"; status: number; rowCount: number }
+  | { resultKind: "success"; status: number; rowCount: number }
+  /** A search with no match. It is not a fault, so it stays out of the error rate (ADR 0011). */
+  | { resultKind: "notFound"; status: 404 }
   /** The status is null when no response arrived. */
   | { resultKind: "error"; status: number | null; errorName: string };
 
@@ -19,6 +21,11 @@ export interface LogEvents {
   "ui.filter_changed": {
     action: "search" | "clear";
     page: number;
+  };
+  "ui.render_error": {
+    errorName: string;
+    message: string;
+    componentStack: string;
   };
 }
 
