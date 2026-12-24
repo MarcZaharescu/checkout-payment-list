@@ -7,8 +7,9 @@ import { PaymentFilters, type PaymentFiltersProps } from ".";
 
 function renderFilters(overrides: Partial<PaymentFiltersProps> = {}) {
   const props = {
-    filters: { search: "", page: 1 },
+    filters: { search: "", currency: "", page: 1 },
     onSearch: vi.fn(),
+    onCurrencyChange: vi.fn(),
     onClear: vi.fn(),
     ...overrides,
   };
@@ -20,7 +21,7 @@ const searchBox = () =>
   screen.getByRole("searchbox", { name: I18N.SEARCH_LABEL });
 
 test("shows the submitted search in a named search input with a placeholder", () => {
-  renderFilters({ filters: { search: "pay_1", page: 1 } });
+  renderFilters({ filters: { search: "pay_1", currency: "", page: 1 } });
 
   expect(searchBox()).toHaveValue("pay_1");
   expect(searchBox()).toHaveAttribute("placeholder", I18N.SEARCH_PLACEHOLDER);
@@ -65,7 +66,7 @@ test("has no Clear Filters button without an active filter", () => {
 
 test("clears with the Clear Filters button, does not search, and focuses the input", async () => {
   const { onClear, onSearch } = renderFilters({
-    filters: { search: "pay_1", page: 1 },
+    filters: { search: "pay_1", currency: "", page: 1 },
   });
 
   await userEvent.click(

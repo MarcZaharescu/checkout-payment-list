@@ -25,7 +25,7 @@ test("logs a request and its success with one ID and the duration", () => {
   const now = vi.spyOn(performance, "now").mockReturnValue(1000);
   const { logRequest, logSuccess } = createRequestLogger();
 
-  logRequest({ hasSearch: true, page: 2, pageSize: 5 });
+  logRequest({ hasSearch: true, currency: "USD", page: 2, pageSize: 5 });
   now.mockReturnValue(1250.4);
   logSuccess(200, 5);
 
@@ -34,7 +34,13 @@ test("logs a request and its success with one ID and the duration", () => {
   expect(entries).toEqual([
     {
       name: "payments.request",
-      fields: { requestId, hasSearch: true, page: 2, pageSize: 5 },
+      fields: {
+        requestId,
+        hasSearch: true,
+        currency: "USD",
+        page: 2,
+        pageSize: 5,
+      },
     },
     {
       name: "payments.response",
@@ -89,7 +95,13 @@ test("gives each request its own ID and start time", () => {
 });
 
 test("does not log a field that is not part of the request event", () => {
-  const request = { hasSearch: true, page: 1, pageSize: 5, search: "pay_1" };
+  const request = {
+    hasSearch: true,
+    currency: "USD",
+    page: 1,
+    pageSize: 5,
+    search: "pay_1",
+  };
 
   createRequestLogger().logRequest(request);
 

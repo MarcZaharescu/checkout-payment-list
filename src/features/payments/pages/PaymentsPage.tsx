@@ -9,7 +9,7 @@ import { useFilters } from "@features/payments/lib/use-filters";
 
 export const PaymentsPage = () => {
   const titleId = useId();
-  const { filters, submitSearch, clearFilters } = useFilters();
+  const { filters, submitSearch, selectCurrency, clearFilters } = useFilters();
   const { state, refetch } = usePayments(filters);
 
   const searchOrRetry = (term: string) => {
@@ -26,6 +26,7 @@ export const PaymentsPage = () => {
       <PaymentFilters
         filters={filters}
         onSearch={searchOrRetry}
+        onCurrencyChange={selectCurrency}
         onClear={clearFilters}
       />
       {state.kind === "error" ? (

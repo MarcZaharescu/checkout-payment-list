@@ -29,8 +29,11 @@ export function useFilters() {
   };
 
   const submitSearch = (term: string) =>
-    applyFilters({ search: term.trim(), page: 1 }, "search");
-  const clearFilters = () => applyFilters({ search: "", page: 1 }, "clear");
+    applyFilters({ ...filters, search: term.trim(), page: 1 }, "search");
+  const selectCurrency = (currency: string) =>
+    applyFilters({ ...filters, currency, page: 1 }, "currency");
+  const clearFilters = () =>
+    applyFilters({ search: "", currency: "", page: 1 }, "clear");
 
-  return { filters, submitSearch, clearFilters };
+  return { filters, submitSearch, selectCurrency, clearFilters };
 }

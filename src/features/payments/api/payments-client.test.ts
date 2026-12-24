@@ -13,7 +13,7 @@ import { server } from "@mocks/node";
 import { type LogEntry, setLogSink } from "@observability/logger";
 import { fetchPayments } from "./payments-client";
 
-const FIRST_PAGE = { search: "", page: 1 };
+const FIRST_PAGE = { search: "", currency: "", page: 1 };
 let entries: LogEntry[] = [];
 const requestId = (entry: LogEntry) =>
   "requestId" in entry.fields ? entry.fields.requestId : undefined;
@@ -58,7 +58,7 @@ describe("fetchPayments", () => {
 
   test("throws for a 404, and logs it as notFound", async () => {
     await expect(
-      fetchPayments({ search: "pay_404", page: 1 }),
+      fetchPayments({ search: "pay_404", currency: "", page: 1 }),
     ).rejects.toMatchObject({ name: "PaymentsError", status: 404 });
     expect(entries.at(-1)).toMatchObject({
       name: "payments.response",
@@ -95,12 +95,12 @@ describe("fetchPayments", () => {
 
 describe("telemetry", () => {
   test("logs payments.request and payments.response with the same requestId", async () => {
-    await fetchPayments(FIRST_PAGE);
+    await fetchPayments({ ...FIRST_PAGE, currency: "USD" });
 
     expect(entries).toMatchObject([
       {
         name: "payments.request",
-        fields: { hasSearch: false, page: 1, pageSize: 5 },
+        fields: { hasSearch: false, currency: "USD", page: 1, pageSize: 5 },
       },
       {
         name: "payments.response",
@@ -112,7 +112,7 @@ describe("telemetry", () => {
   });
 
   test("logs that there is a search, and no term, customer name or address", async () => {
-    await fetchPayments({ search: "pay_134_1", page: 1 });
+    await fetchPayments({ search: "pay_134_1", currency: "", page: 1 });
 
     const log = JSON.stringify(entries);
     expect(entries).toHaveLength(2);

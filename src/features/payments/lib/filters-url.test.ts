@@ -2,9 +2,10 @@ import { describe, expect, test } from "vitest";
 import { parseFilters } from "./filters-url";
 
 describe("parseFilters", () => {
-  test("reads the search, without spaces around it, and the page", () => {
-    expect(parseFilters("?search=%20pay_1%20&page=3")).toEqual({
+  test("reads the search, without spaces around it, the currency and the page", () => {
+    expect(parseFilters("?search=%20pay_1%20&currency=USD&page=3")).toEqual({
       search: "pay_1",
+      currency: "USD",
       page: 3,
     });
   });
@@ -13,6 +14,13 @@ describe("parseFilters", () => {
     'uses page 1 for the page "%s"',
     (page) => {
       expect(parseFilters(`?page=${page}`).page).toBe(1);
+    },
+  );
+
+  test.each(["", "XXX", "usd", "USD,EUR"])(
+    'ignores the unknown currency "%s"',
+    (currency) => {
+      expect(parseFilters(`?currency=${currency}`).currency).toBe("");
     },
   );
 

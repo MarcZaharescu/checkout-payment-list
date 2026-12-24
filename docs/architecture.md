@@ -50,6 +50,7 @@ src/
 		pages/PaymentsPage.tsx  composition only
 		components/PaymentsTable/index.tsx
 		components/PaymentFilters/index.tsx
+		components/CurrencySelect/index.tsx
 		components/Pagination/index.tsx
 		components/StatusBadge/index.tsx
 		components/MessageBox/index.tsx
