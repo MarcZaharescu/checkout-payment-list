@@ -1,6 +1,6 @@
 # 013 Docker image
 
-Status: To do
+Status: Done
 Needs: 001, 012
 ADRs: 0009, 0012
 
@@ -17,7 +17,10 @@ If the live link fails, a reviewer can still run the same app on their own machi
   - Two stages (ADR 0009): the first builds the app with Vite, the second has only nginx and the built files.
   - The nginx image does not run as root, and it listens on port 8080.
   - The image is a demo, so its build has `VITE_USE_MOCKS=true` (ADR 0012).
-  - The security headers are the same as in `vercel.json`.
+  - The headers come from `vercel.json`: `scripts/nginx-headers.mjs` makes the nginx rules in the build. A 404 has no `Cache-Control`, so that a browser never
+    keeps a missing asset for a year.
+  - The browser tests also run in Docker: `compose.yaml` starts the app image and a Playwright container. They share
+    a network, because the mock API needs `localhost`.
 
 ## Constraints
 
@@ -27,14 +30,15 @@ If the live link fails, a reviewer can still run the same app on their own machi
 
 ## Definition of Done
 
-- [ ] D1 `docker build` completes from a clean copy of the repo
-- [ ] D2 The container serves the app at `http://localhost:8080`, and the page shows 5 payments
-- [ ] D3 The process in the container does not run as root
-- [ ] D4 The security and cache headers are equal to those in `vercel.json`
-- [ ] D5 All browser tests pass against the container
-- [ ] D6 The final image has no Node, no source code and no `.env` file
-- [ ] D7 The `release-checklist` skill has the two commands, and they work as written
-- [ ] D8 `npm run check` passes
+- [x] D1 `docker build` completes from a clean copy of the repo
+- [x] D2 The container serves the app at `http://localhost:8080`, and the page shows 5 payments
+- [x] D3 The process in the container does not run as root
+- [x] D4 The security and cache headers are equal to those in `vercel.json`
+- [x] D5 All browser tests pass against the container
+- [x] D6 The final image has no Node, no source code and no `.env` file
+- [x] D7 The `release-checklist` skill has the two commands, and they work as written
+- [x] D8 `npm run check` passes
+- [x] D9 `docker compose up --build --exit-code-from e2e` runs all browser tests against the image, here and in CI
 
 ## Verification
 

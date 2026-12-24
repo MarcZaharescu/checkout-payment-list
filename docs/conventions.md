@@ -20,7 +20,7 @@
 - Imports in `src/` and `e2e/`: an alias for a file in another folder, `./` for the same folder or below. ESLint rejects `../`.
   Each folder in `src/` has an alias with its name, such as `@features/` and `@constants/`. `src/types/` is
   `@app-types/`, because TypeScript reserves `@types/`. The aliases are in `vite.config.ts` and
-  `tsconfig.app.json`. `tsconfig.node.json` has the ones that `e2e/` uses.
+  `tsconfig.app.json`. `e2e/tsconfig.json` has the ones that `e2e/` uses.
 - Named exports. The only default export is `App` (the starter's tests import it as the default).
 - Comments only when the reason is not clear from the code.
 

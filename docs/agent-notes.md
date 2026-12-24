@@ -18,6 +18,7 @@ Standing facts for every task session. Correct or delete a line that is wrong. A
 - Vitest writes `junit.xml` in the root (ignored by git).
 - Node imports `.ts` files directly (type stripping), so scripts can import `src/constants/i18n.ts`.
 - Prettier formats each edited file (ADR 0006). `.prettierignore` lists the supplied files that it skips.
+- `e2e/` is its own package. `npm ci --prefix e2e` installs it, and `npm run test:e2e` also type-checks it. `npm run check` does not.
 - The browser tests in `e2e/` test the production build on port 4300. Import `test` from `e2e/fixtures.ts`: it adds the
   axe and console checks.
 - `.verify/` is a hidden folder, so the artifact upload in CI needs `include-hidden-files: true`.

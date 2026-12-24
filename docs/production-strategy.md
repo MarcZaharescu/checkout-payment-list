@@ -48,7 +48,7 @@ network and the region.
 
 | Item           | Vercel                         | Netlify                    | Docker + nginx                         | GitHub Pages              |
 | -------------- | ------------------------------ | -------------------------- | -------------------------------------- | ------------------------- |
-| Headers        | `vercel.json`                  | `public/_headers`          | `nginx.conf`                           | not possible              |
+| Headers        | `vercel.json`                  | `public/_headers`          | made from `vercel.json` in the build   | not possible              |
 | `/api` routing | rewrite in `vercel.json`       | rewrite in `_redirects`    | `proxy_pass` in `nginx.conf`           | not possible; needs CORS  |
 | HTTPS          | included                       | included                   | the load balancer or ingress           | included                  |
 | CDN            | included                       | included                   | add one in front                       | included                  |

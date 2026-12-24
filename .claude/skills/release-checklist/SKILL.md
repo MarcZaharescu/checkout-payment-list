@@ -45,9 +45,15 @@ Until these are Accepted, steps marked ⛔ cannot run: stop and tell the user.
 ## 2. Package
 
 - [ ] Static host: `dist/` is the artefact.
-- [ ] Container: `docker build -t payment-list:<git-sha> .` and
-      `docker run -p 8080:8080 payment-list:<git-sha>`; `GET /` returns 200; the headers of
-      `frontend-security` are present (`curl -I`).
+- [ ] Container: run the two commands, then open `http://localhost:8080`. The page shows 5 payments, and
+      `curl -I http://localhost:8080` shows the headers of `vercel.json`.
+
+      ```sh
+      docker build -t payment-list:$(git rev-parse --short HEAD) .
+      docker run --rm -p 8080:8080 payment-list:$(git rev-parse --short HEAD)
+      ```
+
+- [ ] Browser tests against the image: `docker compose up --build --exit-code-from e2e`.
 
 ## 3. Preview
 

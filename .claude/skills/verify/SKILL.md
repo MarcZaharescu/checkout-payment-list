@@ -6,7 +6,7 @@ description: Run the Playwright browser tests of this Vite app against its produ
 # verify
 
 The browser tests are in `e2e/`, with the Playwright test runner (ADR 0007). `npm run verify` is a second name for
-`npm run test:e2e`.
+`npm run test:e2e`. `e2e/` is its own package: install it with `npm ci --prefix e2e`.
 
 ## 1. Run
 
@@ -20,7 +20,7 @@ E2E_BASE_URL=http://localhost:3000 npm run test:e2e     # a server that you alre
 The build has `VITE_USE_MOCKS=true` and the headers of `vercel.json`, so the CSP is tested too. It has no Sentry DSN.
 Without `E2E_BASE_URL`, port 4300 must be free.
 
-If Playwright says that the browser is missing, that is a FAIL. Ask the owner to run `npx playwright install chromium`.
+If Playwright says that the browser is missing, that is a FAIL. Ask the owner to run `npx playwright install chromium` in `e2e/`.
 
 ## 2. Specs
 
@@ -51,9 +51,9 @@ task that builds the step removes the mark.
 
 Written to `.verify/` (git-ignored). Each run replaces the last one.
 
-- `.verify/report/`: the HTML report. Open it with `npx playwright show-report .verify/report`. It has the screenshot and
+- `.verify/report/`: the HTML report. Open it with `npx playwright show-report ../.verify/report` from `e2e/`. It has the screenshot and
   the axe result of each test.
-- `.verify/results/`: the screenshots, and `trace.zip` for each failed test (`npx playwright show-trace <file>`).
+- `.verify/results/`: the screenshots, and `trace.zip` for each failed test (`npx playwright show-trace <file>` from `e2e/`).
 
 In CI, a failed run keeps the report for 7 days: `gh run download <run-id> -n playwright-report`.
 

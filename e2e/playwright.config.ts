@@ -5,14 +5,14 @@ const externalUrl = process.env.E2E_BASE_URL;
 const isCI = Boolean(process.env.CI);
 
 export default defineConfig({
-  testDir: "e2e",
-  outputDir: ".verify/results",
+  testDir: ".",
+  outputDir: "../.verify/results",
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
   reporter: [
     ["list"],
-    ["html", { outputFolder: ".verify/report", open: "never" }],
+    ["html", { outputFolder: "../.verify/report", open: "never" }],
   ],
   use: {
     baseURL: externalUrl ?? `http://localhost:${PORT}`,
@@ -28,6 +28,7 @@ export default defineConfig({
     ? undefined
     : {
         command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
+        cwd: "..",
         url: `http://localhost:${PORT}`,
         // An empty DSN wins over a local .env file, so a test run never sends anything to Sentry.
         env: { VITE_USE_MOCKS: "true", VITE_SENTRY_DSN: "" },

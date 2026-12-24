@@ -11,10 +11,6 @@
     "isolatedModules": true,
     "moduleDetection": "force",
     "noEmit": true,
-    "paths": {
-      "@constants": ["./src/constants"],
-      "@constants/*": ["./src/constants/*"]
-    },
 
     /* Linting */
     "strict": true,
@@ -22,5 +18,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
   },
-  "include": ["vite.config.ts", "playwright.config.ts", "e2e"]
+  "include": ["vite.config.ts", "nginx-headers.test.ts"]
 }

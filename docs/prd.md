@@ -41,7 +41,7 @@ Setup tasks come before and after the features. They add no feature.
 | `docs/tasks/002-github-actions.md`       | Checks on each push                         | Built   |
 | `docs/tasks/003-sentry.md`               | Faults of the page in Sentry                | Built   |
 | `docs/tasks/004-e2e-playwright-setup.md` | Browser tests with the Playwright runner    | Built   |
-| `docs/tasks/013-docker.md`               | The same app as a Docker image              | Planned |
+| `docs/tasks/013-docker.md`               | The same app as a Docker image              | Built   |
 
 ### F1 Payment list table
 

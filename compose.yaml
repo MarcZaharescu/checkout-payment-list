@@ -1,0 +1,26 @@
+# Browser tests against the app image:
+# docker compose up --build --exit-code-from e2e
+services:
+  app:
+    build: .
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+      interval: 1s
+      retries: 30
+
+  e2e:
+    build:
+      context: .
+      dockerfile: e2e/Dockerfile
+    depends_on:
+      app:
+        condition: service_healthy
+    # The mock API needs localhost or HTTPS, so the browser cannot open http://app:8080.
+    network_mode: service:app
+    ipc: host
+    environment:
+      E2E_BASE_URL: http://localhost:8080
+      # Playwright is stricter in CI (e2e/playwright.config.ts).
+      CI: ${CI:-}
+    volumes:
+      - ./.verify:/app/.verify
