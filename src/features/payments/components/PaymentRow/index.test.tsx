@@ -48,3 +48,20 @@ test("shows the empty-value text for an empty customer and currency", () => {
   expect(texts[3]).toBe(I18N.EMPTY_CUSTOMER);
   expect(texts[4]).toBe(I18N.EMPTY_CURRENCY);
 });
+
+test("still shows the payment when the API sends no date and no amount", () => {
+  const texts = cellTextsOf({
+    ...payment,
+    date: null as unknown as string,
+    amount: null as unknown as number,
+  });
+
+  expect(texts).toEqual([
+    "pay_1",
+    I18N.EMPTY_CUSTOMER,
+    I18N.EMPTY_CUSTOMER,
+    "Test Customer",
+    "USD",
+    "completed",
+  ]);
+});

@@ -8,6 +8,7 @@
   `CURRENCIES`. Text from the URL or the select becomes a `CurrencyFilter` through `parseCurrency`.
 - Use a discriminated union, not several booleans (`kind: "loading" | "success" | "error"`).
 - Trust the API contract: the API client types the response and does not check its shape at runtime.
+  `formatDate` and `formatAmount` show `—` for a missing or wrong value, so that one bad payment does not break the page.
 - Pure logic goes in `src/features/payments/utils/` and gets unit tests. Components stay thin.
 - Effects live in a named hook (`usePayments`), never inline in a component. First ask if the effect is
   needed at all.

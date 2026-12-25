@@ -45,6 +45,7 @@ shows all controls.
 | Status   | lowercase text in a badge               | `completed`             |
 | Currency | three-letter code                       | `USD`                   |
 | Missing customer or currency | `I18N.EMPTY_CUSTOMER`, `I18N.EMPTY_CURRENCY` | `—` |
+| Missing or wrong date or amount | `I18N.EMPTY_CUSTOMER`, because there is no text of its own | `—` |
 
 Amounts have no thousands separator: `1234.50` (DC1 in `docs/prd.md`). No screenshot has an amount of 1,000 or
 more.
