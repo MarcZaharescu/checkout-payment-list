@@ -3,12 +3,12 @@ import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import { MAX_SEARCH_LENGTH } from "@constants";
 import { I18N } from "@constants/i18n";
-import { NO_FILTERS } from "@features/payments/utils/filters";
+import { FIRST_PAGE } from "@features/payments/utils/filters";
 import { PaymentFilters, type PaymentFiltersProps } from ".";
 
 function renderFilters(overrides: Partial<PaymentFiltersProps> = {}) {
   const props = {
-    filters: NO_FILTERS,
+    filters: FIRST_PAGE,
     onSearch: vi.fn(),
     onCurrencyChange: vi.fn(),
     onClear: vi.fn(),
@@ -22,7 +22,7 @@ const searchBox = () =>
   screen.getByRole("searchbox", { name: I18N.SEARCH_LABEL });
 
 test("shows the submitted search in a named search input with a placeholder", () => {
-  renderFilters({ filters: { search: "pay_1", currency: "", page: 1 } });
+  renderFilters({ filters: { search: "pay_1", currency: "" } });
 
   expect(searchBox()).toHaveValue("pay_1");
   expect(searchBox()).toHaveAttribute("placeholder", I18N.SEARCH_PLACEHOLDER);
@@ -82,7 +82,7 @@ test("has no Clear Filters button without an active filter", () => {
 
 test("clears with the Clear Filters button, does not search, and focuses the input", async () => {
   const { onClear, onSearch } = renderFilters({
-    filters: { search: "pay_1", currency: "", page: 1 },
+    filters: { search: "pay_1", currency: "" },
   });
 
   await userEvent.click(

@@ -1,11 +1,11 @@
 import { PAGE_SIZE } from "@constants";
-import type { Filters } from "./filters";
+import type { PaymentQuery } from "./filters";
 
 export function toQueryParams({
   search,
   currency,
   page,
-}: Filters): URLSearchParams {
+}: PaymentQuery): URLSearchParams {
   return new URLSearchParams({
     ...(search && { search }),
     ...(currency && { currency }),

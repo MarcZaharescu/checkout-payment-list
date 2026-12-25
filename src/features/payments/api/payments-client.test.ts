@@ -2,7 +2,7 @@ import { http, HttpResponse } from "msw";
 import { describe, expect, test } from "vitest";
 import { API_URL } from "@constants";
 import { server } from "@mocks/node";
-import { NO_FILTERS } from "@features/payments/utils/filters";
+import { FIRST_PAGE } from "@features/payments/utils/filters";
 import { captureLogsPerTest, requestIdOf } from "@test-utils/capture-logs";
 import { setupMockServer } from "@test-utils/mock-server";
 import { fetchPayments } from "./payments-client";
@@ -18,7 +18,7 @@ describe("fetchPayments", () => {
       url = request.url;
     });
 
-    const result = await fetchPayments(NO_FILTERS, signal);
+    const result = await fetchPayments(FIRST_PAGE, signal);
 
     expect(new URL(url).search).toBe("?page=1&pageSize=5");
     expect(result).toMatchObject({ total: 77, page: 1 });
@@ -30,7 +30,7 @@ describe("fetchPayments", () => {
       http.get(`*${API_URL}`, () => new HttpResponse(null, { status })),
     );
 
-    await expect(fetchPayments(NO_FILTERS, signal)).rejects.toMatchObject({
+    await expect(fetchPayments(FIRST_PAGE, signal)).rejects.toMatchObject({
       name: "PaymentsError",
       status,
     });
@@ -53,7 +53,7 @@ describe("fetchPayments", () => {
   test("throws with no status for a network error", async () => {
     server.use(http.get(`*${API_URL}`, () => HttpResponse.error()));
 
-    await expect(fetchPayments(NO_FILTERS, signal)).rejects.toMatchObject({
+    await expect(fetchPayments(FIRST_PAGE, signal)).rejects.toMatchObject({
       name: "PaymentsError",
       status: null,
     });
@@ -66,7 +66,7 @@ describe("fetchPayments", () => {
   test("throws with the HTTP status when the body is not JSON", async () => {
     server.use(http.get(`*${API_URL}`, () => HttpResponse.text("<html>")));
 
-    await expect(fetchPayments(NO_FILTERS, signal)).rejects.toMatchObject({
+    await expect(fetchPayments(FIRST_PAGE, signal)).rejects.toMatchObject({
       name: "PaymentsError",
       status: 200,
     });
@@ -78,7 +78,7 @@ describe("fetchPayments", () => {
 
   test("throws an AbortError when the request is cancelled, and does not log an error", async () => {
     const controller = new AbortController();
-    const request = fetchPayments(NO_FILTERS, controller.signal);
+    const request = fetchPayments(FIRST_PAGE, controller.signal);
 
     controller.abort();
 
@@ -89,7 +89,7 @@ describe("fetchPayments", () => {
 
 describe("telemetry", () => {
   test("logs payments.request and payments.response with the same requestId", async () => {
-    await fetchPayments({ ...NO_FILTERS, currency: "USD" }, signal);
+    await fetchPayments({ ...FIRST_PAGE, currency: "USD" }, signal);
 
     expect(entries).toMatchObject([
       {

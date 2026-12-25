@@ -3,7 +3,7 @@ import {
   useQuery,
   type UseQueryResult,
 } from "@tanstack/react-query";
-import type { Filters } from "@features/payments/utils/filters";
+import type { PaymentQuery } from "@features/payments/utils/filters";
 import type { PaymentSearchResponse } from "@app-types/payment";
 import { fetchPayments, PaymentsError } from "./payments-client";
 
@@ -26,7 +26,7 @@ function toFetchState(
   return { kind: "success", ...query.data };
 }
 
-export function usePayments(filters: Filters) {
+export function usePayments(filters: PaymentQuery) {
   const query = useQuery({
     queryKey: ["payments", filters],
     queryFn: ({ signal }) => fetchPayments(filters, signal),

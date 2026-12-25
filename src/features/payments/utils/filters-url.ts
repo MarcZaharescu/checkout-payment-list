@@ -1,8 +1,8 @@
 import { MAX_SEARCH_LENGTH } from "@constants";
-import { type Filters, parseCurrency } from "./filters";
+import { type PaymentQuery, parseCurrency } from "./filters";
 
 /** Anyone can edit the URL, so an invalid value becomes the default (ADR 0004). */
-export function parseFilters(queryString: string): Filters {
+export function parseFilters(queryString: string): PaymentQuery {
   const params = new URLSearchParams(queryString);
   const search = params.get("search")?.trim() ?? "";
   const page = Number(params.get("page"));
@@ -13,7 +13,7 @@ export function parseFilters(queryString: string): Filters {
   };
 }
 
-function toUrl({ search, currency, page }: Filters): string {
+function toUrl({ search, currency, page }: PaymentQuery): string {
   const params = new URLSearchParams();
   if (search) params.set("search", search);
   if (currency) params.set("currency", currency);
@@ -21,11 +21,11 @@ function toUrl({ search, currency, page }: Filters): string {
   return params.size > 0 ? `?${params}` : window.location.pathname;
 }
 
-export function readFilters(): Filters {
+export function readFilters(): PaymentQuery {
   return parseFilters(window.location.search);
 }
 
-export function pushFiltersIfChanged(filters: Filters) {
+export function pushFiltersIfChanged(filters: PaymentQuery) {
   const url = toUrl(filters);
   if (url !== toUrl(readFilters())) window.history.pushState(null, "", url);
 }

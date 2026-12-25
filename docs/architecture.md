@@ -48,7 +48,7 @@ src/
 		api/payments-client.ts           fetchPayments(filters, signal) → PaymentSearchResponse, throws PaymentsError
 		api/use-payments.ts              usePayments(filters) → { state, isShowingOldRows, refetch }
 		utils/format.ts                  formatAmount, formatDate
-		utils/filters.ts                 Filters, NO_FILTERS, parseCurrency, hasActiveFilters
+		utils/filters.ts                 Filters, PaymentQuery (filters + page), FIRST_PAGE, parseCurrency, hasActiveFilters
 		utils/query.ts                   toQueryParams(filters)
 		utils/filters-url.ts             reads, checks and writes the filters in the URL (ADR 0004)
 		utils/pagination.ts              hasPrevious, hasNext

@@ -4,7 +4,7 @@ import {
   type RequestLogger,
 } from "@observability/utils/request-logger";
 import type { PaymentSearchResponse } from "@app-types/payment";
-import type { Filters } from "@features/payments/utils/filters";
+import type { PaymentQuery } from "@features/payments/utils/filters";
 import { toQueryParams } from "@features/payments/utils/query";
 
 export class PaymentsError extends Error {
@@ -31,7 +31,7 @@ function handleFailure(
 }
 
 export async function fetchPayments(
-  filters: Filters,
+  filters: PaymentQuery,
   signal: AbortSignal,
 ): Promise<PaymentSearchResponse> {
   const logger = createRequestLogger();

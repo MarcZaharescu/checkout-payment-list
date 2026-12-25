@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import type { CurrencyFilter } from "@app-types/payment";
 import { logEvent, type LogEvents } from "@observability/logger";
-import { type Filters, NO_FILTERS } from "@features/payments/utils/filters";
+import {
+  FIRST_PAGE,
+  type PaymentQuery,
+} from "@features/payments/utils/filters";
 import {
   readFilters,
   pushFiltersIfChanged,
@@ -9,7 +12,7 @@ import {
 
 type FilterAction = LogEvents["ui.filter_changed"]["action"];
 
-function useOnBrowserNavigation(onFilters: (filters: Filters) => void) {
+function useOnBrowserNavigation(onFilters: (filters: PaymentQuery) => void) {
   useEffect(() => {
     const onPopState = () => onFilters(readFilters());
     window.addEventListener("popstate", onPopState);
@@ -22,7 +25,7 @@ export function useFilters() {
 
   useOnBrowserNavigation(setFilters);
 
-  const applyFilters = (next: Filters, action: FilterAction) => {
+  const applyFilters = (next: PaymentQuery, action: FilterAction) => {
     pushFiltersIfChanged(next);
     setFilters(next);
     logEvent({
@@ -35,7 +38,7 @@ export function useFilters() {
     applyFilters({ ...filters, search: term.trim(), page: 1 }, "search");
   const selectCurrency = (currency: CurrencyFilter) =>
     applyFilters({ ...filters, currency, page: 1 }, "currency");
-  const clearFilters = () => applyFilters(NO_FILTERS, "clear");
+  const clearFilters = () => applyFilters(FIRST_PAGE, "clear");
   const goToPage = (page: number) => applyFilters({ ...filters, page }, "page");
 
   return { filters, submitSearch, selectCurrency, clearFilters, goToPage };

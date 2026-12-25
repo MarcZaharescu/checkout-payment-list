@@ -51,7 +51,8 @@ src/features/payments/components/PaymentsTable/index.test.tsx  RTL + MSW (see fr
 - Model fetch state as a discriminated union (`loading | success | error`), not booleans.
   The API client throws a `PaymentsError` with the HTTP status, and `usePayments` turns it into that union (ADR 0011).
 - Components never call `fetch` or `axios`. Data comes through `src/features/payments/api/`.
-- Filters (`search`, `currency`, `page`) are one object of one type. Changing a filter sets `page` to 1.
+- `PaymentQuery` is one object with the filters (`search`, `currency`) and the `page`. `Filters` is the part without the page.
+  Changing a filter sets `page` to 1.
 - The search input is a draft. The query uses the submitted value (Search button or Enter), so typing does
   not send a request on each key.
 - Pure logic (format amount and date, build query params, page math) goes in `src/features/payments/utils/`
