@@ -10,6 +10,6 @@ export function formatAmount(amount: number | null): string {
 
 export function formatDate(date: string | null): string {
   // new Date() turns null into 1970 and 30 February into 1 March. parseISO rejects a wrong date.
-  const parsed = parseISO(date ?? "");
+  const parsed = parseISO(typeof date === "string" ? date : "");
   return isValid(parsed) ? format(parsed, "dd/MM/yyyy, HH:mm:ss") : NO_VALUE;
 }

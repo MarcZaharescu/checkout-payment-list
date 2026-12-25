@@ -21,9 +21,25 @@ describe("formatAmount", () => {
   test.each([null, NaN, Infinity])("shows no value for %s", (amount) => {
     expect(formatAmount(amount)).toBe(I18N.EMPTY_CUSTOMER);
   });
+
+  test.each([undefined, "250", "", {}])(
+    "shows no value for %j, which breaks the API contract",
+    (amount) => {
+      expect(formatAmount(amount as unknown as number)).toBe(
+        I18N.EMPTY_CUSTOMER,
+      );
+    },
+  );
 });
 
 describe("formatDate", () => {
+  test.each([undefined, 1713175200000, -1, {}])(
+    "shows no value for %j, which breaks the API contract",
+    (date) => {
+      expect(formatDate(date as unknown as string)).toBe(I18N.EMPTY_CUSTOMER);
+    },
+  );
+
   test.each([
     ["null", null],
     ["an empty text", ""],
