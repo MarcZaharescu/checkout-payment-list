@@ -20,7 +20,7 @@ Its README (now `docs/challenge.md`) and its contract tests are the requirements
 ## Features
 
 Each feature is one challenge step and one task. The task file holds the Definition of Done.
-Where the challenge left the behaviour open, we made a choice. See [Design choices](#design-choices), DC1 to DC15.
+Where the challenge left the behaviour open, we made a choice. See [Design choices](#design-choices), DC1 to DC16.
 
 | ID  | Feature                         | Task                                     | Contract test            | Status  |
 | --- | ------------------------------- | ---------------------------------------- | ------------------------ | ------- |
@@ -47,7 +47,7 @@ Setup tasks come before and after the features. They add no feature.
 
 - On load, the page requests `page=1` and `pageSize=5` and shows 5 rows.
 - Columns, in order: Payment ID, Date, Amount, Customer, Currency, Status. Headers come from `I18N`.
-- The amount shows two decimals and no symbol (`250.00`). The date shows `dd/MM/yyyy, HH:mm:ss` in local time.
+- The amount shows two decimals and no symbol (`250.00`). See [Amounts](#amounts). The date shows `dd/MM/yyyy, HH:mm:ss` in local time.
 - The status shows as a coloured badge with its text.
 
 ### F2 Search by payment ID
@@ -89,6 +89,51 @@ Setup tasks come before and after the features. They add no feature.
 - Each page shows different payments. Going back shows the earlier page again.
 - A page past the end shows "No payments found." and a button to page 1 (DC10).
 
+## Amounts
+
+### What the API sends
+
+- `amount` is a JSON number in the main unit of the currency: `150.5` with `EUR` is 150.50 euros. It is not in cents.
+- `currency` is a separate field. An amount has no meaning without it.
+- The app keeps the amount as a TypeScript `number`.
+
+### How the page shows it
+
+| The API sends                | The page shows | Rule                                                 |
+| ---------------------------- | -------------- | ---------------------------------------------------- |
+| `250`, `USD`                 | `250.00`       | Always two decimals                                  |
+| `1234.5`, `EUR`              | `1234.50`      | No thousands separator (DC1)                         |
+| `-25.5`, `GBP`               | `-25.50`       | A minus sign for a negative amount                   |
+| `200`, `JPY`                 | `200.00`       | The same two decimals (DC16)                         |
+| no amount, or not a number   | `—`            | One wrong payment does not break the page            |
+
+The code is in the Currency column, so the amount has no symbol. `formatAmount` in
+`src/features/payments/utils/format.ts` applies these rules.
+
+### What the app does not do
+
+The app only shows amounts. It does not add, compare, convert or round them for a calculation. For this reason a
+`number` is enough, although `0.1 + 0.2` is not exactly `0.3` in JavaScript.
+
+A feature that calculates, such as a total or a refund, needs two changes first:
+
+- The API sends whole numbers in the smallest unit of the currency: `25050` for 250.50 USD.
+- The server does the calculation, and the page shows the result.
+
+### Japanese yen
+
+Yen has no decimals, so the usual format is `200`, not `200.00`. The page shows `200.00`, for these reasons:
+
+- The screenshot of the challenge shows `200.00` for the yen payment `pay_134_4`, and step 1 asks for that format.
+- The value is still correct. Each yen amount in the mock data is a whole number, so the decimals are always `.00`.
+- One rule for all currencies is simpler. JPY is the only one of the 8 currencies in `CURRENCIES` with no decimals.
+
+Before real payments, the number of decimals must follow the currency. `Intl.NumberFormat` knows it: 0 for JPY, 2 for
+USD, 3 for KWD. This is in the checklist in `docs/production-strategy.md`.
+
+Be careful if the API changes to the smallest unit. `25000` is 250.00 USD, but 25,000 JPY. Code that always divides by
+100 shows a yen amount that is 100 times too small.
+
 ## Design choices
 
 The challenge does not say how to handle these cases. An ADR, where there is one, has the other options.
@@ -110,6 +155,7 @@ The challenge does not say how to handle these cases. An ADR, where there is one
 | DC13 | F6, F8     | The old rows stay, faded, until the new rows arrive.                          | The page does not jump, and the fade shows that the rows are old.                     | 0003 |
 | DC14 | F2, F6     | A slow old answer never replaces a newer one.                                 | The rows always match the filters on screen in the end.                               | 0003 |
 | DC15 | F4         | A search or filter with no match shows "Payment not found.". "No payments found." is only for a page past the end. | The API returns 404 for no match. A real API should return an empty list: see `docs/production-strategy.md`. | 0011 |
+| DC16 | F1         | Each amount has two decimals, also in JPY.                                    | The screenshot shows `200.00` for a JPY payment. See [Amounts](#amounts).             |      |
 
 ## Non-goals
 
