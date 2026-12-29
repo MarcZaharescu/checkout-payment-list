@@ -1,4 +1,5 @@
 import { MAX_SEARCH_LENGTH } from "@constants";
+import { isComplexQuery } from "./complex-query";
 import { type PaymentQuery, parseCurrency } from "./filters";
 
 /** Anyone can edit the URL, so an invalid value becomes the default (ADR 0004). */
@@ -26,6 +27,9 @@ export function readFilters(): PaymentQuery {
 }
 
 export function pushFiltersIfChanged(filters: PaymentQuery) {
-  const url = toUrl(filters);
+  // A complex query is not in the URL yet (ADR 0004).
+  const url = isComplexQuery(filters.search)
+    ? window.location.pathname
+    : toUrl(filters);
   if (url !== toUrl(readFilters())) window.history.pushState(null, "", url);
 }

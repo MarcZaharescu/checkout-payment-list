@@ -19,7 +19,7 @@ Its README (now `docs/challenge.md`) and its contract tests are the requirements
 
 ## Features
 
-Each feature is one challenge step and one task. The task file holds the Definition of Done.
+Each feature is one task. F1 to F8 are the challenge steps, and F9 is our addition. The task file holds the Definition of Done.
 Where the challenge left the behaviour open, we made a choice. See [Design choices](#design-choices), DC1 to DC16.
 
 | ID  | Feature                         | Task                                     | Contract test            | Status  |
@@ -32,6 +32,7 @@ Where the challenge left the behaviour open, we made a choice. See [Design choic
 | F6  | Currency filter                 | `docs/tasks/010-currency-filter.md`      | `npm run test:step6`     | Built   |
 | F7  | Combined search and currency    | `docs/tasks/011-combined-filters.md`     | `npm run test:step7`     | Built   |
 | F8  | Pagination                      | `docs/tasks/012-pagination.md`           | `npm run test:step8`     | Built   |
+| F9  | Complex search                  | `docs/tasks/014-complex-search.md`       | none                     | Built   |
 
 Setup tasks come before and after the features. They add no feature.
 
@@ -88,6 +89,14 @@ Setup tasks come before and after the features. They add no feature.
 - **◀ Previous** is disabled on page 1. **Next ▶** is disabled on the last page (`page * pageSize >= total`).
 - Each page shows different payments. Going back shows the earlier page again.
 - A page past the end shows "No payments found." and a button to page 1 (DC10).
+
+### F9 Complex search
+
+- `id:pay_12 AND currency:AUD` in the search input shows the payments that match both parts.
+- The only operator is ` AND `. Upper and lower case are the same, and the two parts can be in either order.
+- `id` matches as in F2: any part of the payment ID, status or currency.
+- An unknown ID or currency, a wrong query, or a different currency in the dropdown shows "Payment not found."
+- The query is not in the URL, so a refresh shows the full list (ADR 0004).
 
 ## Amounts
 

@@ -45,6 +45,8 @@ Option 2, from the first filter task.
   with no filters is `/`.
 - Not in the URL: the draft text in the search input. It follows the submitted search when the user goes
   back or forward.
+- Not in the URL: a complex query, such as `id:pay_12 AND currency:AUD` (task 014, 2026-12-29). While it is active, the
+  URL has no search, currency or page, so a refresh shows the full list. We will decide its URL form separately.
 - Each submit, currency change, clear and page change adds a history entry (`pushState`). A change to the
   same values adds none.
 - Invalid values become the default: `page` is a positive integer, `currency` is one of `CURRENCIES`, and
