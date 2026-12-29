@@ -58,6 +58,8 @@ docker run --rm -p 8080:8080 payment-list
 
 <https://checkout-payment-list.vercel.app/>
 
+Vercel builds and runs the same Docker setup, with nginx.
+
 The live app is private, so the link asks for a Vercel login. Without access, ask the owner of the repo for a
 shareable link. [ADR 0001](docs/adr/0001-hosting.md) says why.
 

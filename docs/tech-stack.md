@@ -31,7 +31,7 @@ The app is static files in `dist/`. MSW runs in the browser, so a static host ca
 | -------------------- | --------------------------------------------------------- | ------------------------------------------------ |
 | Vercel               | Preview URL for each push, zero config for Vite           | Vendor lock for headers config (`vercel.json`)   |
 | Netlify              | Same as Vercel; `_headers` file for security headers       | —                                                |
-| Docker + nginx       | Shows packaging: multi-stage build, one image, any cloud, headers from `vercel.json` | More to explain and keep; no preview URLs |
+| Docker + nginx       | Shows packaging: multi-stage build, one image, any cloud, headers from `vercel.json` | More to explain and keep; needs a host, such as Vercel, for preview URLs |
 | GitHub Pages         | Free, in the same repo                                    | No custom headers, so no CSP; SPA needs a 404 trick |
 
 Decision: Docker + nginx as the package, and a private Vercel deployment that runs it for the live demo, with

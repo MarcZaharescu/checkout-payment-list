@@ -4,7 +4,8 @@ Status: built. This page describes the app as it is. The ADRs in `docs/adr/` hol
 
 ## Shape of the app
 
-The app is one page: a Vite + React 19 single-page app. It has no server of its own. In development,
+The app is one page: a Vite + React 19 single-page app. It has no application server and no database: nginx
+only sends the built files (see [How it is served](#how-it-is-served)). In development,
 in tests and in the hosted demo, Mock Service Worker (MSW) answers `GET /api/payments`. The browser uses `src/mocks/browser.ts`,
 and Vitest uses `src/mocks/node.ts`. Both load the same handlers from `src/mocks/handlers.ts`.
 
@@ -17,6 +18,26 @@ flowchart LR
 	Obs -.->|if a DSN is set| Sentry[(Sentry)]
 	UI -.->|render errors| Obs
 ```
+
+## How it is served
+
+The app is a Docker image: nginx and the built files (ADR 0009). Vercel runs the image for the live demo (ADR 0001).
+
+```mermaid
+flowchart LR
+	subgraph Vercel
+		Nginx[nginx in a Docker container]
+	end
+	subgraph Browser
+		App[React app] -->|GET /api/payments| MSW[(MSW service worker)]
+	end
+	Nginx -->|HTML, CSS, JS| App
+```
+
+- nginx sends the files, the security headers and the cache rules. The headers are written in `vercel.json`, and
+  the image build makes the nginx rules from them.
+- In the demo, nginx gets no payment requests: MSW answers them in the browser (ADR 0012).
+- In development, the Vite server sends the files, not nginx.
 
 ## Layers
 
