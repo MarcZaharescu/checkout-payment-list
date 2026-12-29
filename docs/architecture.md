@@ -71,6 +71,7 @@ src/
 		utils/format.ts                  formatAmount, formatDate
 		utils/filters.ts                 Filters, PaymentQuery (filters + page), FIRST_PAGE, parseCurrency, hasActiveFilters
 		utils/query.ts                   toQueryParams(filters)
+		utils/complex-query.ts           parseComplexQuery: reads `id:pay_12 AND currency:AUD`
 		utils/filters-url.ts             reads, checks and writes the filters in the URL (ADR 0004)
 		utils/pagination.ts              hasPrevious, hasNext
 		hooks/use-filters.ts             useFilters() → submitted filters; follows back and forward
@@ -133,6 +134,8 @@ The mock is the API. The client treats it like a real service.
 **Request:** `GET /api/payments?search=<term>&currency=<code>&page=<n>&pageSize=5`
 
 - `toQueryParams` leaves out empty values, so the URL has no `search=` with no value.
+- `toQueryParams` turns the search `id:pay_12 AND currency:AUD` into `search=pay_12&currency=AUD`. It sends an invalid
+  query as it was typed, and the API returns 404.
 - The client always sends `pageSize`. The mock defaults to 10 when it is missing, and the challenge brief says 5.
 
 **Response 200:** `{ payments: Payment[], total: number, page: number, pageSize: number }`
